@@ -77,7 +77,7 @@ Local copies go in `.env` (ignored) or the shell environment. Do not commit toke
 
 `npm run build` requires Python 3 and the packages in `requirements-seo.txt`; if `easeo` is unavailable, the prebuild script falls back to the committed SEO artifacts.
 
-**Optional: Docker.** The image serves the static build through nginx. It does not run Cloudflare Functions, so `/api/katib` is the build-time snapshot and activity may be stale. The `Deploy container` workflow publishes `ghcr.io/emiliano-go/portfolio` on pushes to `master`.
+**Optional: Docker.** The image builds the site and serves it from a Rust (axum) server. It does not run Cloudflare Functions, so `/api/katib` is the build-time snapshot and activity may be stale. The `Deploy container` workflow publishes `ghcr.io/emiliano-go/portfolio` on pushes to `master`.
 
 ## Repository layout
 

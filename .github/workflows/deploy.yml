@@ -51,8 +51,8 @@ jobs:
         run: |
           docker run -d --rm --name portfolio-smoke -p 8080:80 \
             "${{ fromJSON(steps.meta.outputs.json).tags[0] }}"
-          # nginx needs a moment to bind; connecting while it starts gets reset, which
-          # curl reports as exit 56 (recv error) rather than a status code.
+          # The server needs a moment to bind; connecting while it starts gets reset,
+          # which curl reports as exit 56 (recv error) rather than a status code.
           for attempt in $(seq 1 30); do
             if curl -sf -o /dev/null http://127.0.0.1:8080/; then break; fi
             sleep 1

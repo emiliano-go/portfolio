@@ -9,3 +9,5 @@ public/i18n
 data
 *.log
 .npmrc
+rust/app/target
+rust/app-cases

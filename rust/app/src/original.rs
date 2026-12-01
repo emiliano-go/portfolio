@@ -56,6 +56,14 @@ pub struct Original {
 
 impl Original {
     pub async fn start() -> Self {
+        // A completed port needs no original: nothing is proxied, nothing starts.
+        if std::env::var_os("SELF_CONTAINED").is_some() {
+            return Original {
+                base: String::new(),
+                client: reqwest::Client::new(),
+                child: Arc::new(Mutex::new(None)),
+            };
+        }
         let port = TcpListener::bind("127.0.0.1:0")
             .and_then(|l| l.local_addr())
             .map(|a| a.port())
@@ -145,6 +153,9 @@ pub async fn proxy(State(original): State<Original>, req: Request) -> Response {
         .path_and_query()
         .map_or("/", |p| p.as_str())
         .to_string();
+    if original.base.is_empty() {
+        return (StatusCode::SERVICE_UNAVAILABLE, "no original configured").into_response();
+    }
     if let Some(mut file) = log() {
         let _ = writeln!(file, "{} {target}", parts.method);
     }
