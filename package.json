@@ -1,6 +1,6 @@
 {
   "name": "portfolio",
-  "description": "Personal portfolio for Emiliano G.O. \u2014 projects, writing and engineering work.",
+  "description": "Personal portfolio for Emiliano G.O. — projects, writing and engineering work.",
   "license": "MIT",
   "repository": "github:emiliano-go/portfolio",
   "type": "module",
@@ -17,7 +17,7 @@
     "postbuild": "sh scripts/postbuild.sh",
     "preview": "NODE_OPTIONS='--no-deprecation' astro preview",
     "check": "astro check",
-    "test": "python3 scripts/check_content.py && python3 scripts/check_contrast.py && python3 scripts/check_discovery.py && node scripts/check_functions.mjs",
+    "test": "python3 scripts/check_content.py && python3 scripts/check_contrast.py && python3 scripts/check_discovery.py && python3 scripts/check_fonts.py && node scripts/check_functions.mjs",
     "astro": "astro"
   },
   "dependencies": {

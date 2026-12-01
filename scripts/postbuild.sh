@@ -17,4 +17,5 @@ if ! command -v "$PY" >/dev/null 2>&1; then
   exit 0
 fi
 
-exec "$PY" scripts/generate_markdown.py
+"$PY" scripts/generate_markdown.py
+"$PY" scripts/subset_fonts.py
