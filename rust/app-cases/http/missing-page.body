@@ -1,0 +1,540 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0a0c0e"><link rel="manifest" href="/site.webmanifest"><link rel="preload" href="/_astro/barlow-condensed-latin-700-normal.v1xN8_Wq.69fa7164.woff2" as="font" type="font/woff2" crossorigin><link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt"><link rel="alternate" type="text/markdown" href="/en/404/index.md" title="Markdown"><link rel="ai-catalog" href="/.well-known/ai-catalog.json"><link rel="api-catalog" href="/.well-known/api-catalog"><link rel="service-doc" type="text/markdown" href="/api.md"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><title>404: Page Not Found</title><meta name="description" content="Page not found."><link rel="canonical" href="https://emiliano-go.com/en/404/"><meta name="robots" content="noindex,nofollow"><!-- hreflang alternates --><link rel="alternate" hreflang="en" href="https://emiliano-go.com/en/404/"><link rel="alternate" hreflang="es" href="https://emiliano-go.com/es/404/"><link rel="alternate" hreflang="fr" href="https://emiliano-go.com/fr/404/"><link rel="alternate" hreflang="x-default" href="https://emiliano-go.com/404/"><meta property="og:type" content="website"><meta property="og:title" content="404: Page Not Found"><meta property="og:description" content="Page not found."><meta property="og:url" content="https://emiliano-go.com/en/404/"><meta property="og:image" content="https://emiliano-go.com/og-image.png"><meta property="og:image:alt" content="Emiliano G.O. - portfolio preview card"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="Emiliano G.O."><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="fr_FR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="404: Page Not Found"><meta name="twitter:description" content="Page not found."><meta name="twitter:image" content="https://emiliano-go.com/og-image.png"><meta name="twitter:site" content="@emiliano_gando"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","description":"Page not found.","image":"https://emiliano-go.com/og-image.png","name":"404: Page Not Found","publisher":{"@id":"https://emiliano-go.com/#person"},"url":"https://emiliano-go.com/en/404/","@id":"https://emiliano-go.com/en/404/#webpage","inLanguage":"en","isPartOf":{"@id":"https://emiliano-go.com/#website"},"author":{"@id":"https://emiliano-go.com/#person"},"dateModified":"2026-10-23"},{"@context":"https://schema.org","@type":"Person","name":"Emiliano Gandini Outeda","givenName":"Emiliano","familyName":"Gandini Outeda","jobTitle":"Systems & Infrastructure Engineer","url":"https://emiliano-go.com/","image":"https://emiliano-go.com/og-image.png","sameAs":["https://github.com/emiliano-go","https://www.linkedin.com/in/emiliano-go"],"knowsAbout":["Distributed systems","Database internals","Developer tooling","Security engineering","Data engineering"],"worksFor":{"@type":"Organization","name":"Independent"},"alumniOf":{"@type":"EducationalOrganization","name":"Universidad de la Republica"},"address":{"@type":"PostalAddress","addressLocality":"Montevideo","addressCountry":"UY"},"@id":"https://emiliano-go.com/#person"}]</script><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="preconnect" href="https://challenges.cloudflare.com"><link rel="preconnect" href="https://blog.emiliano-go.com"><script>
+      (function() {
+        var stored = localStorage.getItem('theme');
+        var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+        if (stored === 'light' || (!stored && prefersLight)) {
+          document.documentElement.classList.add('light');
+        } else {
+          document.documentElement.classList.remove('light');
+        }
+        var a11y = localStorage.getItem('a11y');
+        if (a11y) {
+          try {
+            var s = JSON.parse(a11y);
+            if (s.contrast === 'high') document.documentElement.setAttribute('data-contrast', 'high');
+            if (s.fontsize === 'large' || s.fontsize === 'xlarge') document.documentElement.setAttribute('data-fontsize', s.fontsize);
+          } catch(e) {}
+        }
+        // Remember the effective language: the edge redirect on /, /projects and
+        // /about honours this cookie over Accept-Language, so an explicit choice
+        // through the switcher is never overridden by a guessed locale.
+        function syncLangCookie() {
+          try {
+            document.cookie = 'lang=' + (document.documentElement.lang || 'en')
+              + '; path=/; max-age=31536000; samesite=lax';
+          } catch (e) {}
+        }
+        syncLangCookie();
+        document.addEventListener('astro:page-load', syncLangCookie);
+        if (!window.__astroThemeInit) {
+          window.__astroThemeInit = true;
+          document.addEventListener('astro:page-load', function() {
+            var stored = localStorage.getItem('theme');
+            var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+            if (stored === 'light' || (!stored && prefersLight)) {
+              document.documentElement.classList.add('light');
+            } else {
+              document.documentElement.classList.remove('light');
+            }
+            var a11y = localStorage.getItem('a11y');
+            if (a11y) {
+              try {
+                var s = JSON.parse(a11y);
+                if (s.contrast === 'high') document.documentElement.setAttribute('data-contrast', 'high');
+                if (s.fontsize === 'large' || s.fontsize === 'xlarge') document.documentElement.setAttribute('data-fontsize', s.fontsize);
+              } catch(e) {}
+            }
+          });
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/Layout.EItZR3Ib.410d902a.css"><style>@keyframes nav-fade-in{0%{opacity:0}to{opacity:1}}#nav[data-astro-cid-wpvy4v7s]{animation:.6s ease-out .3s forwards nav-fade-in}
+</style></head><body class="bg-(--color-bg) font-[family-name:var(--font-body)] text-(--color-text-base) antialiased" data-copied-label="Copied email:" data-copy-failed-label="Copy failed:" data-close-label="Close"><a class="skip-link" href="#main">Skip to content</a><div id="i18n-wrapper" class="i18n-show"><header data-astro-cid-wpvy4v7s><nav id="nav" aria-label="Main" class="fixed top-0 left-0 right-0 z-50 border-b border-transparent opacity-0" data-astro-cid-wpvy4v7s><div class="mx-auto w-[85%] md:w-[60%] max-w-none min-w-0 flex items-center justify-between py-5" data-astro-cid-wpvy4v7s><a href="/en" class="font-[family-name:var(--font-display)] text-xl font-bold tracking-widest uppercase text-(--color-text-head)" data-astro-cid-wpvy4v7s>EMILIANO G.O.</a><ul class="hidden md:flex md:gap-5 lg:gap-7 list-none" data-astro-cid-wpvy4v7s><li data-astro-cid-wpvy4v7s><a href="/en/about" class="text-[13px] font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>About</a></li><li data-astro-cid-wpvy4v7s><a href="/en/#engineering" class="text-[13px] font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Engineering</a></li><li data-astro-cid-wpvy4v7s><a href="/en/projects" class="text-[13px] font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Projects</a></li><li data-astro-cid-wpvy4v7s><a href="/en/#studies" class="text-[13px] font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Studies</a></li><li data-astro-cid-wpvy4v7s><a href="https://github.com/emiliano-go" target="_blank" rel="noopener noreferrer" class="text-[13px] font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>GitHub</a></li><li class="flex items-center gap-2" data-astro-cid-wpvy4v7s><div class="relative" id="lang-dd-wrap" data-astro-cid-wpvy4v7s><button type="button" id="lang-dd-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-dd-desk" aria-label="Language" class="flex items-center gap-1 px-2 py-1 border border-(--color-border) rounded text-xs font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100 cursor-pointer" data-astro-cid-wpvy4v7s>EN <span class="text-xs" aria-hidden="true" data-astro-cid-wpvy4v7s>▾</span></button><div class="absolute right-0 top-full mt-1 min-w-[68px] bg-(--color-bg) border border-(--color-border) shadow-lg opacity-0 pointer-events-none transition-opacity duration-75 z-50" id="lang-dd-desk" inert data-astro-cid-wpvy4v7s><a href="/es" hreflang="es" lang="es" aria-label="Español" data-lang="es" class="block px-3 py-1.5 text-xs font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) hover:bg-(--color-border-subtle) transition-colors duration-75" data-astro-cid-wpvy4v7s>ES</a><a href="/fr" hreflang="fr" lang="fr" aria-label="Français" data-lang="fr" class="block px-3 py-1.5 text-xs font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) hover:bg-(--color-border-subtle) transition-colors duration-75" data-astro-cid-wpvy4v7s>FR</a></div></div><button id="theme-toggle-desktop" class="flex items-center px-2 py-1 border border-(--color-border) rounded text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100 cursor-pointer" aria-label="Toggle theme" data-astro-cid-wpvy4v7s><svg id="sun-icon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><circle cx="12" cy="12" r="5" data-astro-cid-wpvy4v7s></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" data-astro-cid-wpvy4v7s></path></svg><svg id="moon-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" data-astro-cid-wpvy4v7s></path></svg></button><div class="relative" id="a11y-dd-wrap" data-astro-cid-wpvy4v7s><button id="a11y-btn" class="flex items-center px-2 py-1 border border-(--color-border) rounded text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100 cursor-pointer" aria-label="Accessibility settings" aria-haspopup="true" aria-expanded="false" data-astro-cid-wpvy4v7s><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-wpvy4v7s><circle cx="12" cy="4.5" r="2.5" data-astro-cid-wpvy4v7s></circle><path d="M12 7v5m0 0l-3 7m3-7l3 7M6 10.5h12" data-astro-cid-wpvy4v7s></path></svg></button><div id="a11y-dd" class="absolute right-0 top-full mt-1 w-40 bg-(--color-bg) border border-(--color-border) shadow-lg opacity-0 pointer-events-none transition-opacity duration-75 z-50" data-astro-cid-wpvy4v7s><div class="p-2.5 space-y-2.5" data-astro-cid-wpvy4v7s><button id="a11y-toggle-contrast" class="flex items-center justify-between w-full text-xs font-mono text-(--color-text-muted) hover:text-(--color-text-bright) cursor-pointer" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>High contrast</span><span id="a11y-contrast-dot" class="w-2 h-2 rounded-full bg-(--color-border)" data-astro-cid-wpvy4v7s></span></button><button id="a11y-toggle-font" class="flex items-center justify-between w-full text-xs font-mono text-(--color-text-muted) hover:text-(--color-text-bright) cursor-pointer" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>Larger text</span><span id="a11y-font-dot" class="w-2 h-2 rounded-full bg-(--color-border)" data-astro-cid-wpvy4v7s></span></button></div></div></div></li></ul><div class="md:hidden flex items-center gap-2" data-astro-cid-wpvy4v7s><button id="theme-toggle-mobile" class="text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100 cursor-pointer" aria-label="Toggle theme" data-astro-cid-wpvy4v7s><svg id="sun-icon-mobile" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><circle cx="12" cy="12" r="5" data-astro-cid-wpvy4v7s></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" data-astro-cid-wpvy4v7s></path></svg><svg id="moon-icon-mobile" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" data-astro-cid-wpvy4v7s></path></svg></button><button id="a11y-btn-mobile" class="text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100 cursor-pointer" aria-label="Accessibility settings" data-astro-cid-wpvy4v7s><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-wpvy4v7s><circle cx="12" cy="4.5" r="2.5" data-astro-cid-wpvy4v7s></circle><path d="M12 7v5m0 0l-3 7m3-7l3 7M6 10.5h12" data-astro-cid-wpvy4v7s></path></svg></button><button id="menu-btn" class="flex flex-col gap-1.5 p-2 cursor-pointer relative z-10" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-label-open="Open menu" data-label-close="Close menu" data-astro-cid-wpvy4v7s><span class="block w-5 h-px bg-(--color-text-muted) transition-[transform,background-color] duration-100" data-astro-cid-wpvy4v7s></span><span class="block w-5 h-px bg-(--color-text-muted) transition-[transform,background-color] duration-100" data-astro-cid-wpvy4v7s></span><span class="block w-5 h-px bg-(--color-text-muted) transition-[transform,background-color] duration-100" data-astro-cid-wpvy4v7s></span></button></div></div></nav><div id="a11y-dd-mobile" class="hidden fixed bottom-20 left-4 right-4 bg-(--color-bg) border border-(--color-border) shadow-lg z-50 p-3" data-astro-cid-wpvy4v7s><p class="text-xs font-mono uppercase tracking-[0.1em] text-(--color-text-dim) mb-2" data-astro-cid-wpvy4v7s>Accessibility</p><button id="a11y-toggle-contrast-m" class="flex items-center justify-between w-full text-xs font-mono text-(--color-text-muted) py-1.5 cursor-pointer" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>High contrast</span><span id="a11y-contrast-dot-m" class="w-2.5 h-2.5 rounded-full bg-(--color-border)" data-astro-cid-wpvy4v7s></span></button><button id="a11y-toggle-font-m" class="flex items-center justify-between w-full text-xs font-mono text-(--color-text-muted) py-1.5 cursor-pointer" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>Larger text</span><span id="a11y-font-dot-m" class="w-2.5 h-2.5 rounded-full bg-(--color-border)" data-astro-cid-wpvy4v7s></span></button></div><div id="mobile-menu" class="md:hidden fixed inset-0 z-40 pt-20 opacity-0 pointer-events-none transition-opacity duration-300 bg-(--color-bg)" inert data-astro-cid-wpvy4v7s><button id="menu-close" class="absolute top-6 right-[7.5%] md:hidden text-(--color-text-muted) hover:text-(--color-text-bright) text-2xl cursor-pointer" aria-label="Close menu" data-astro-cid-wpvy4v7s>✕</button><ul class="flex flex-col items-center gap-8 pt-16 list-none" data-astro-cid-wpvy4v7s><li data-astro-cid-wpvy4v7s><a href="/en/about" class="text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>About</a></li><li data-astro-cid-wpvy4v7s><a href="/en/#engineering" class="text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Engineering</a></li><li data-astro-cid-wpvy4v7s><a href="/en/projects" class="text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Projects</a></li><li data-astro-cid-wpvy4v7s><a href="/en/#studies" class="text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Studies</a></li><li data-astro-cid-wpvy4v7s><a href="https://github.com/emiliano-go" target="_blank" rel="noopener noreferrer" class="text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>GitHub</a></li><li class="flex items-center justify-center gap-4" data-astro-cid-wpvy4v7s><div class="flex items-center gap-2" id="mobile-lang-links" data-astro-cid-wpvy4v7s><a href="/en" hreflang="en" lang="en" aria-label="English" aria-current="true" class="inline-flex items-center min-h-[44px] px-3 py-1.5 text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-lang="en" data-astro-cid-wpvy4v7s>EN</a><a href="/es" hreflang="es" lang="es" aria-label="Español" class="inline-flex items-center min-h-[44px] px-3 py-1.5 text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-lang="es" data-astro-cid-wpvy4v7s>ES</a><a href="/fr" hreflang="fr" lang="fr" aria-label="Français" class="inline-flex items-center min-h-[44px] px-3 py-1.5 text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-lang="fr" data-astro-cid-wpvy4v7s>FR</a></div><button id="theme-toggle-overlay" class="flex items-center gap-2 text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100 cursor-pointer" aria-label="Toggle theme" data-astro-cid-wpvy4v7s><svg id="sun-icon-overlay" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><circle cx="12" cy="12" r="5" data-astro-cid-wpvy4v7s></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" data-astro-cid-wpvy4v7s></path></svg><svg id="moon-icon-overlay" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" data-astro-cid-wpvy4v7s></path></svg></button></li></ul></div></header><script>
+if (!window.__astroNavInit) {
+window.__astroNavInit = true;
+
+  function currentPath() {
+    var p = location.pathname;
+    var m = p.match(/^\/(en|es|fr)(\/.*)?$/);
+    return m ? (m[2] || '/') : p;
+  }
+
+  function retargetLangLinks(root) {
+    if (!root) return;
+    var cp = currentPath();
+    root.querySelectorAll('a[data-lang]').forEach(function(a) {
+      a.href = '/' + a.getAttribute('data-lang') + cp;
+    });
+  }
+
+  function updateIcons() {
+    var isLight = document.documentElement.classList.contains('light');
+    document.querySelectorAll('[id^="sun-icon"]').forEach(function(el) { el.classList.toggle('hidden', !isLight); });
+    document.querySelectorAll('[id^="moon-icon"]').forEach(function(el) { el.classList.toggle('hidden', isLight); });
+  }
+
+  function setTheme(light) {
+    if (light) {
+      document.documentElement.classList.add('light');
+      localStorage.setItem('theme', 'light');
+    } else {
+      document.documentElement.classList.remove('light');
+      localStorage.setItem('theme', 'dark');
+    }
+    updateIcons();
+  }
+
+  function updateDots() {
+    var c = document.documentElement.getAttribute('data-contrast') === 'high';
+    var f = document.documentElement.getAttribute('data-fontsize');
+    var d1 = document.getElementById('a11y-contrast-dot');
+    var d2 = document.getElementById('a11y-font-dot');
+    var d1m = document.getElementById('a11y-contrast-dot-m');
+    var d2m = document.getElementById('a11y-font-dot-m');
+    if (d1) d1.style.background = c ? 'var(--color-accent)' : 'var(--color-border)';
+    if (d2) d2.style.background = f ? 'var(--color-accent)' : 'var(--color-border)';
+    if (d1m) d1m.style.background = c ? 'var(--color-accent)' : 'var(--color-border)';
+    if (d2m) d2m.style.background = f ? 'var(--color-accent)' : 'var(--color-border)';
+  }
+
+  function saveA11y() {
+    localStorage.setItem('a11y', JSON.stringify({
+      contrast: document.documentElement.getAttribute('data-contrast') || 'normal',
+      fontsize: document.documentElement.getAttribute('data-fontsize') || 'normal'
+    }));
+  }
+
+  function toggleContrast() {
+    var el = document.documentElement;
+    if (el.getAttribute('data-contrast') === 'high') el.removeAttribute('data-contrast');
+    else el.setAttribute('data-contrast', 'high');
+    saveA11y(); updateDots();
+  }
+
+  function toggleFont() {
+    var el = document.documentElement;
+    var cur = el.getAttribute('data-fontsize');
+    if (!cur) el.setAttribute('data-fontsize', 'large');
+    else if (cur === 'large') el.setAttribute('data-fontsize', 'xlarge');
+    else el.removeAttribute('data-fontsize');
+    saveA11y(); updateDots();
+  }
+
+  function setMenu(open) {
+    var menuBtn = document.getElementById('menu-btn');
+    var mobileMenu = document.getElementById('mobile-menu');
+    var menuClose = document.getElementById('menu-close');
+    if (!menuBtn || !mobileMenu) return;
+    var bars = menuBtn.querySelectorAll('span');
+    mobileMenu.classList.toggle('opacity-100', open);
+    mobileMenu.classList.toggle('pointer-events-auto', open);
+    mobileMenu.classList.toggle('opacity-0', !open);
+    mobileMenu.classList.toggle('pointer-events-none', !open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', menuBtn.getAttribute(open ? 'data-label-close' : 'data-label-open'));
+    if (open) mobileMenu.removeAttribute('inert');
+    else mobileMenu.setAttribute('inert', '');
+    if (open) {
+      bars[0].style.transform = 'translateY(7px) rotate(45deg)';
+      bars[1].style.transform = 'scaleX(0)';
+      bars[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+      if (menuClose) menuClose.focus();
+    } else {
+      bars.forEach(function(b) { b.style.transform = ''; b.style.backgroundColor = ''; });
+    }
+  }
+
+  function setDesktopDD(open) {
+    var desktopDD = document.getElementById('lang-dd-desk');
+    var ddBtn = document.getElementById('lang-dd-btn');
+    if (!desktopDD || !ddBtn) return;
+    desktopDD.classList.toggle('opacity-100', open);
+    desktopDD.classList.toggle('pointer-events-auto', open);
+    desktopDD.classList.toggle('opacity-0', !open);
+    desktopDD.classList.toggle('pointer-events-none', !open);
+    ddBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) desktopDD.removeAttribute('inert');
+    else desktopDD.setAttribute('inert', '');
+  }
+
+  // Single delegated click handler for ALL interactive elements
+  document.addEventListener('click', function(e) {
+    var t = e.target;
+
+    // Theme toggle (any)
+    if (t.closest('[id^="theme-toggle"]')) {
+      setTheme(!document.documentElement.classList.contains('light'));
+      return;
+    }
+
+    // Desktop language dropdown button
+    if (t.closest('#lang-dd-btn')) {
+      e.stopPropagation();
+      var ddBtn = document.getElementById('lang-dd-btn');
+      setDesktopDD(ddBtn.getAttribute('aria-expanded') !== 'true');
+      return;
+    }
+
+    // Desktop language dropdown: click outside closes
+    var ddWrap = document.getElementById('lang-dd-wrap');
+    if (ddWrap && !ddWrap.contains(t)) {
+      setDesktopDD(false);
+    }
+
+    // Desktop a11y button
+    if (t.closest('#a11y-btn')) {
+      e.stopPropagation();
+      var btn = document.getElementById('a11y-btn');
+      var dd = document.getElementById('a11y-dd');
+      if (btn && dd) {
+        var open = dd.style.opacity === '1';
+        dd.style.opacity = open ? '0' : '1';
+        dd.style.pointerEvents = open ? 'none' : 'auto';
+        btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      }
+      return;
+    }
+
+    // Desktop a11y: click outside closes
+    var a11yDd = document.getElementById('a11y-dd');
+    var a11yBtn = document.getElementById('a11y-btn');
+    if (a11yBtn && a11yDd && !a11yBtn.contains(t) && !a11yDd.contains(t)) {
+      a11yDd.style.opacity = '0';
+      a11yDd.style.pointerEvents = 'none';
+      a11yBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    // Mobile a11y button
+    if (t.closest('#a11y-btn-mobile')) {
+      var ddM = document.getElementById('a11y-dd-mobile');
+      if (ddM) ddM.classList.toggle('hidden');
+      return;
+    }
+
+    // Mobile a11y: click outside closes
+    var btnM = document.getElementById('a11y-btn-mobile');
+    var ddM2 = document.getElementById('a11y-dd-mobile');
+    if (btnM && ddM2 && !btnM.contains(t) && !ddM2.contains(t)) {
+      ddM2.classList.add('hidden');
+    }
+
+    // A11y toggle buttons
+    if (t.closest('#a11y-toggle-contrast') || t.closest('#a11y-toggle-contrast-m')) {
+      toggleContrast();
+      return;
+    }
+    if (t.closest('#a11y-toggle-font') || t.closest('#a11y-toggle-font-m')) {
+      toggleFont();
+      return;
+    }
+
+    // Mobile menu open
+    if (t.closest('#menu-btn')) {
+      var menuBtn = document.getElementById('menu-btn');
+      setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
+      return;
+    }
+
+    // Mobile menu close
+    if (t.closest('#menu-close')) {
+      var menuBtn2 = document.getElementById('menu-btn');
+      setMenu(false);
+      if (menuBtn2) menuBtn2.focus();
+      return;
+    }
+  });
+
+  // Mobile menu links close the menu
+  document.getElementById('mobile-menu')?.addEventListener('click', function(e) {
+    if (e.target.closest('a')) setMenu(false);
+  });
+
+  // Keyboard: Escape closes things
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      var menuBtn = document.getElementById('menu-btn');
+      if (menuBtn && menuBtn.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        menuBtn.focus();
+      }
+      var ddBtn = document.getElementById('lang-dd-btn');
+      if (ddBtn && ddBtn.getAttribute('aria-expanded') === 'true') {
+        setDesktopDD(false);
+        ddBtn.focus();
+      }
+      var a11yDd = document.getElementById('a11y-dd');
+      var a11yBtn = document.getElementById('a11y-btn');
+      if (a11yBtn && a11yDd && a11yBtn.getAttribute('aria-expanded') === 'true') {
+        a11yDd.style.opacity = '0';
+        a11yDd.style.pointerEvents = 'none';
+        a11yBtn.setAttribute('aria-expanded', 'false');
+      }
+    }
+  });
+
+  // At the top the header is fully transparent; it gets a surface and a
+  // hairline once the content scrolls under it.
+  function updateNav() {
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    var scrolled = (window.scrollY || window.pageYOffset) > 40;
+    nav.style.backgroundColor = scrolled ? 'var(--color-bg)' : 'transparent';
+    nav.style.borderBottomColor = scrolled ? 'var(--color-border)' : 'transparent';
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  // Language dropdown focusout
+  var ddWrap = document.getElementById('lang-dd-wrap');
+  if (ddWrap) {
+    ddWrap.addEventListener('focusout', function(e) {
+      if (!ddWrap.contains(e.relatedTarget)) setDesktopDD(false);
+    });
+  }
+
+  // State updates that run on every page load
+  document.addEventListener('astro:page-load', function() {
+    var desktopDD = document.getElementById('lang-dd-desk');
+    retargetLangLinks(desktopDD);
+    var mobileLinks = document.getElementById('mobile-lang-links');
+    retargetLangLinks(mobileLinks);
+    var curLang = document.documentElement.lang || 'en';
+    if (mobileLinks) {
+      mobileLinks.querySelectorAll('a').forEach(function(a) {
+        a.style.fontWeight = a.getAttribute('data-lang') === curLang ? 'bold' : '';
+      });
+    }
+    updateIcons();
+    updateDots();
+    updateNav();
+  });
+}
+</script><main id="main" class="min-h-[100svh] flex items-center justify-center"><div class="mx-auto w-[85%] md:w-[60%] max-w-none min-w-0 text-center"><h1 class="font-[family-name:var(--font-display)] text-[clamp(72px,12vw,120px)] font-bold uppercase leading-[0.92] tracking-wide text-(--color-text-head) mb-4">404</h1><p class="text-sm text-(--color-text-muted) mb-8">Page not found.</p><a href="/en" class="inline-flex items-center gap-1.5 text-[13px] px-5 py-2.5 border border-(--color-border) rounded text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100">Back home</a></div></main><footer class="py-8 border-t border-(--color-border-subtle)"><div class="mx-auto w-[85%] md:w-[60%] max-w-none min-w-0"><div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4"><div><p class="text-sm text-(--color-text-head) mb-1">Emiliano G.O.</p><p class="text-xs font-mono text-(--color-text-dim)">Systems / Backend / Data Engineering</p></div><div class="flex flex-wrap gap-3"><a href="https://github.com/emiliano-go" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100">GitHub ↗</a><a href="https://www.linkedin.com/in/emiliano-go" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100">LinkedIn ↗</a><a href="https://blog.emiliano-go.com" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100">Blog ↗</a></div></div><p class="text-xs font-mono text-(--color-text-dim) mt-6">© 2026 Emiliano G.O.</p></div></footer></div><script>
+      (function () {
+        if (window.__astroEmailToast) return;
+        window.__astroEmailToast = true;
+
+        function copyText(text, done) {
+          function fallback() {
+            var area = document.createElement('textarea');
+            area.value = text;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.top = '-1000px';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            var ok = false;
+            try {
+              ok = document.execCommand('copy');
+            } catch (error) {
+              ok = false;
+            }
+            document.body.removeChild(area);
+            done(ok);
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(function () {
+              done(true);
+            }, fallback);
+          } else {
+            fallback();
+          }
+        }
+
+        function showToast(email, ok) {
+          var toast = document.getElementById('copy-email-toast');
+          if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'copy-email-toast';
+            toast.className = 'copy-toast fixed bottom-4 left-4 right-4 z-[60] flex items-start gap-3 border border-(--color-border-subtle) border-l-2 bg-(--color-surface)/85 backdrop-blur-md px-4 py-3 text-xs text-(--color-text-muted) shadow-lg sm:bottom-6 sm:left-auto sm:right-6 sm:max-w-[380px]';
+            toast.style.borderLeftColor = 'var(--color-accent)';
+            toast.setAttribute('role', 'status');
+            toast.setAttribute('aria-live', 'polite');
+            toast.innerHTML = '<p class="min-w-0 flex-1 break-all"><span data-toast-label></span> <span class="font-mono text-(--color-text-bright)" data-toast-email></span></p>'
+              + '<button type="button" data-toast-close class="shrink-0 cursor-pointer text-(--color-text-dim) transition-colors duration-150 hover:text-(--color-text-bright)">'
+              + '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>'
+              + '</button>';
+            document.body.appendChild(toast);
+            toast.querySelector('[data-toast-close]').addEventListener('click', function () {
+              toast.remove();
+            });
+          }
+
+          var copiedLabel = document.body.getAttribute('data-copied-label') || '';
+          var failedLabel = document.body.getAttribute('data-copy-failed-label') || '';
+          var closeLabel = document.body.getAttribute('data-close-label') || '';
+          toast.querySelector('[data-toast-label]').textContent = ok ? copiedLabel : failedLabel;
+          var closeButton = toast.querySelector('[data-toast-close]');
+          if (closeButton && closeLabel) closeButton.setAttribute('aria-label', closeLabel);
+          toast.querySelector('[data-toast-email]').textContent = email;
+          var close = toast.querySelector('[data-toast-close]');
+          if (close) close.focus({ preventScroll: true });
+        }
+
+        document.addEventListener('click', function (event) {
+          var target = event.target instanceof Element ? event.target.closest('[data-copy-email-token]') : null;
+          if (!target) return;
+          var token = target.getAttribute('data-copy-email-token') || '';
+          if (!token) return;
+          var email = '';
+          try {
+            email = atob(token);
+          } catch (error) {
+            return;
+          }
+          if (!email) return;
+          event.preventDefault();
+          copyText(email, function (ok) {
+            showToast(email, ok);
+          });
+        });
+      })();
+    </script><!-- WebMCP: expose the site's read-only actions to browser agents. The API is
+         feature-detected (document.modelContext, older builds navigator.modelContext);
+         nothing runs when it is absent. Data comes from /mcp/catalog.json and
+         /llms.txt, the same sources the MCP endpoint uses. --><script>
+      (function () {
+        var mc = (typeof document !== 'undefined' && document.modelContext)
+          || (typeof navigator !== 'undefined' && navigator.modelContext);
+        if (!mc || typeof mc.registerTool !== 'function') return;
+        if (window.__webmcpRegistered) return;
+        window.__webmcpRegistered = true;
+
+        // One signal for the page lifetime (it unregisters the tools when the page
+        // goes away) combined with a per-request deadline via AbortSignal.any.
+        var lifetime = typeof AbortController === 'function' ? new AbortController() : null;
+        if (lifetime) {
+          window.addEventListener('pagehide', function () {
+            lifetime.abort(new DOMException('Page hidden', 'AbortError'));
+          }, { once: true });
+        }
+        var lang = document.documentElement.lang || 'en';
+        var SECTIONS = ['work', 'about', 'engineering', 'studies', 'opensource', 'references'];
+
+        function requestSignal(ms) {
+          if (!lifetime) return AbortSignal.timeout(ms);
+          return AbortSignal.any([lifetime.signal, AbortSignal.timeout(ms)]);
+        }
+
+        function failure(error) {
+          return { ok: false, error: String((error && error.message) || error || 'unknown error') };
+        }
+
+        function register(tool) {
+          function fallback() {
+            try {
+              Promise.resolve(mc.registerTool(tool)).catch(function () {});
+            } catch (error) {}
+          }
+          try {
+            var result = lifetime ? mc.registerTool(tool, { signal: lifetime.signal }) : mc.registerTool(tool);
+            if (result && typeof result.catch === 'function') result.catch(fallback);
+          } catch (error) {
+            fallback();
+          }
+        }
+
+        function catalog() {
+          return fetch('/mcp/catalog.json', {
+            headers: { Accept: 'application/json' },
+            signal: requestSignal(5000)
+          })
+            .then(function (response) {
+              if (!response.ok) throw new Error('catalog request failed: HTTP ' + response.status);
+              return response.json();
+            })
+            .catch(function (error) {
+              throw new Error('Could not load /mcp/catalog.json', { cause: error });
+            });
+        }
+
+        register({
+          name: 'go_to_section',
+          description: 'Scroll the landing page to one section: work, about, engineering, studies, opensource or references.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              section: { type: 'string', enum: SECTIONS, description: 'Section id to scroll to.' }
+            },
+            required: ['section'],
+            additionalProperties: false
+          },
+          execute: function (args) {
+            var section = args && args.section;
+            if (SECTIONS.indexOf(section) === -1) return { ok: false, error: 'Unknown section: ' + section };
+            var target = document.getElementById(section);
+            if (!target) {
+              location.href = '/' + lang + '/#' + section;
+              return { ok: true, navigated: true, url: location.href };
+            }
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            history.replaceState(null, '', '#' + section);
+            return { ok: true, section: section };
+          }
+        });
+
+        register({
+          name: 'list_projects',
+          description: 'List every featured case study and secondary package with its id, name and canonical URL.',
+          inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+          execute: function () {
+            return catalog().then(function (data) {
+              return {
+                ok: true,
+                count: data.projects.length,
+                projects: data.projects.map(function (project) {
+                  return { id: project.id, name: project.name, url: project.url || null, tier: project.tier };
+                })
+              };
+            }).catch(failure);
+          }
+        });
+
+        register({
+          name: 'open_project',
+          description: 'Navigate to the case study of one project, by id or name (for example "trustsight").',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              id: { type: 'string', description: 'Project id, e.g. "trustsight".' }
+            },
+            required: ['id'],
+            additionalProperties: false
+          },
+          execute: function (args) {
+            var wanted = String((args && args.id) || '').trim().toLowerCase();
+            if (!wanted) return { ok: false, error: 'Missing required argument "id".' };
+            return catalog().then(function (data) {
+              var project = data.projects.find(function (item) {
+                return item.id.toLowerCase() === wanted || item.name.toLowerCase() === wanted;
+              });
+              if (!project) return { ok: false, error: 'No project with id ' + wanted };
+              if (!project.url) return { ok: false, error: project.name + ' has no case study page', links: project.links };
+              location.href = project.url;
+              return { ok: true, navigated: true, url: project.url };
+            }).catch(failure);
+          }
+        });
+
+        register({
+          name: 'read_summary',
+          description: 'Return the site summary an agent should read first (llms.txt), with the canonical URLs of the main sections.',
+          inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+          execute: function () {
+            return fetch('/llms.txt', {
+              headers: { Accept: 'text/plain' },
+              signal: requestSignal(5000)
+            })
+              .then(function (response) {
+                if (!response.ok) throw new Error('llms.txt request failed: HTTP ' + response.status);
+                return response.text();
+              })
+              .then(function (text) {
+                return { ok: Boolean(text), url: location.origin + '/llms.txt', text: text };
+              })
+              .catch(failure);
+          }
+        });
+      })();
+    </script></body></html>

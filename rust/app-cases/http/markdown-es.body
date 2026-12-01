@@ -1,0 +1,280 @@
+---
+title: "Emiliano G.O. > Ingeniero de Sistemas e Infraestructura"
+description: "Ingeniero de sistemas e infraestructura construyendo herramientas confiables de datos, bases de datos y seguridad. Montevideo, Uruguay."
+image: "https://emiliano-go.com/og-image.png"
+canonical: "https://emiliano-go.com/es/"
+---
+
+# Emiliano G.O.
+
+Ingeniero de sistemas e infraestructura construyendo herramientas confiables de datos, bases de datos y seguridad.
+
+Rust · Python · SQL · Go · Sistemas de datos · Seguridad · Infraestructura distribuida
+
+Montevideo, Uruguay
+
+[Proyectos destacados →](/es/work/trustsight)
+
+Commits recientes
+
+Distribución de lenguajes en commits rastreados
+
+Estadística de actividad, no refleja dominio.
+
+scroll
+
+## Sobre mí
+
+Me gusta resolver problemas y uso el código para expresar las soluciones. Ya sea en arquitectura, diseño de sistemas o algoritmos, busco que las soluciones sean deterministas, seguras y con fallos explícitos y visibles.
+
+Actualmente
+
+Liderando [LibreCourseUY](https://librecourse.uy), construyendo herramientas para desarrolladores y creciendo todo lo posible.
+
+Hobbies
+
+Leer e ir al gimnasio son los pilares de mi día a día que me permiten mantenerme centrado entre el trabajo.
+
+Intereses
+
+Sistemas de datos · bases de datos · compiladores · seguridad · infraestructura de desarrollo
+
+[GitHub ↗](https://github.com/emiliano-go) [LinkedIn ↗](https://www.linkedin.com/in/emiliano-go) [Blog ↗](https://blog.emiliano-go.com)
+
+Tecnologías
+
+Rust
+
+Python
+
+SQL
+
+Go
+
+PostgreSQL
+
+SQLite
+
+ClickHouse
+
+Docker
+
+FastAPI
+
+Arrow
+
+TaskIQ
+
+Redis
+
+## Ingeniería
+
+Tiende a construir sistemas alrededor de algunos principios.
+
+### Estado explícito
+
+El estado importante debe ser inspeccionable en lugar de implícito.
+
+### Determinismo
+
+Las mismas entradas deben producir el mismo resultado siempre que sea práctico.
+
+### Modo a prueba de fallos
+
+La evidencia incompleta no debe convertirse silenciosamente en confianza.
+
+### Reproducibilidad
+
+Una afirmación debe ser medible y reejecutable.
+
+### Separación de responsabilidades
+
+El comportamiento específico del formato pertenece al límite; la maquinaria genérica pertenece al núcleo.
+
+### Mostrar evidencia
+
+Las afirmaciones sin mediciones son marketing. Mostrar los datos.
+
+## Proyectos
+
+01
+
+Seguridad · Análisis estático
+
+### TrustSight
+
+Análisis de seguridad basado en evidencia para paquetes AUR. Nunca ejecuta código, nunca recupera fuentes y aplica fail-closed cuando la cobertura está incompleta.
+
+PKGBUILD / diff → Análisis estático → Evidencia + cobertura → Evaluación de riesgos → Veredicto
+
+~7K pruebas 257 reglas documentadas Líneas de base firmadas Federación IOC
+
+GitHub ↗ Documentación ↗ trustsight.org ↗
+
+02
+
+Datos · Marco de ingesta
+
+### rypipe
+
+Marco de ingestión reutilizable. Núcleo Rust, bindings de Python. Añade un nuevo formato implementando dos traits.
+
+Adaptador de formato (Splitter + RecordParser) → Motor paralelo → Plan fusionado → Arrow
+
+476 tests 7,63 GB/s acotado 4,23 GB/s RAM completa 2,12 GB/s xmlstreamer-ng
+
+GitHub ↗ Documentación ↗ PyPI ↗
+
+03
+
+Distribución Linux · Sistemas de escritorio
+
+### Kestrel
+
+Distribución Linux independiente basada en Arch, con Hyprland + Quickshell y un puente de planificación por tarea a nivel de kernel.
+
+Apps / Hyprland / foot → libkestrel-hint → kestrel-broker cgroups → linux-kestrel → scx\_kestrel
+
+Basada en Arch Hyprland + Quickshell pista sched\_ext 0–1024 MIT
+
+GitHub ↗ ISO ↗ Kernel ↗
+
+04
+
+Infraestructura de base de datos
+
+### DBWarden
+
+Compilador de esquemas declarativos que deriva migraciones de bases de datos deterministas a partir de modelos SQLAlchemy.
+
+Modelos → IR → Diff → SQL → Verificación
+
+63K LOC de código 5 bases de datos Alpha estable Arnés de release
+
+GitHub ↗ Documentación ↗ PyPI ↗
+
+05
+
+Datos · Transmisión XML
+
+### xmlstreamer-ng
+
+Streamer de feeds XML con aislamiento de fallos construido sobre rypipe, adaptado de carlosplanchon/xmlstreamer. Memoria acotada, recuperación conservadora y fallos parciales explícitos.
+
+HTTP / GZIP / archivo → tokenizador de bytes → analizador Rust por elemento → registros planos o lotes Arrow
+
+15,8M filas/s 2,12 GB/s 10,2M filas/s acotado PyPI
+
+GitHub ↗ PyPI ↗ rypipe ↗
+
+06
+
+ML · Investigación sobre destilación
+
+### eclipse
+
+Equipo de destilación a nivel de bytes para Ornith 1.5 9B. Objetivos EOT exactos, un estudiante de 48 millones de bytes y un estudio de viabilidad reproducible.
+
+Logits de profesor (llama.cpp) → byte trie → objetivos exactos de EOT → estudiante de 48 M bytes → evaluación BPB / KL
+
+BPB 0.818 KL 0.317 top-1 0.865 26,2M posiciones
+
+GitHub ↗
+
+→
+
+### Todos los proyectos
+
+DBWarden, postal, neurafly, easeo, ClickVault, dsig y todos los demás proyectos públicos.
+
+Ver todos →
+
+## Formación
+
+2026 - Actualidad
+
+Títulos
+
+### Licenciatura en Estadística
+
+UdelaR / FCEA · Orientación Tecnológica
+
+2025 - Actualidad
+
+Títulos
+
+### Ingeniería en Computación
+
+UdelaR / FING
+
+2026
+
+Programas
+
+### Ciencia de Datos y Aprendizaje Automático
+
+Universidad de Tokio · GCI World 2026
+
+2026
+
+Programas
+
+### Análisis de Datos
+
+CoderHouse
+
+2024
+
+Certificaciones
+
+### HTML, CSS and Javascript for Web Development
+
+Coursera · Johns Hopkins University
+
+## Código Abierto
+
+OPEN SOURCE · URUGUAY
+
+### LibreCourseUY
+
+Director
+
+Organización open source dedicada a promover el ecosistema FOSS en Uruguay. Más de 400 miembros. Construimos y mantenemos herramientas, servicios e infraestructura libres para la comunidad de desarrollo uruguaya.
+
+[GitHub ↗](https://github.com/LibreCourseUY) [Sitio web ↗](https://librecourse.uy)
+
+OPEN SOURCE · PYTHON
+
+### FastAPI-boilerplate
+
+Co-mantenedor
+
+Starter async de FastAPI con baterías incluidas. Auth (sesiones, OAuth, API keys), FastCRUD, Alembic, workers Taskiq, caché Redis y rate limiting por nivel. Co-mantenedor nombrado en v0.18.0, la release de reestructuración pluggable.
+
+[GitHub ↗](https://github.com/benavlabs/FastAPI-boilerplate)
+
+## Referencias
+
+### Igor Benav
+
+Fundador, Benav Labs
+
+Co-mantenedor, 2025 - Presente
+
+[LinkedIn](https://www.linkedin.com/in/igor-benav/)
+
+### Carlos A. Planchon
+
+Líder técnico, Busco Jobs
+
+Colega, 2025 - Presente
+
+[LinkedIn](https://www.linkedin.com/in/carlosplanchon/)
+
+### Maximiliano Schmidt
+
+Desarrollador full-stack, Casas Y Mas
+
+Colega, 2026 - Presente
+
+[LinkedIn](https://www.linkedin.com/in/maximiliano-schmidt/)

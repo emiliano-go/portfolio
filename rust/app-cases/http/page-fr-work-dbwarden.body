@@ -1,0 +1,644 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0a0c0e"><link rel="manifest" href="/site.webmanifest"><link rel="preload" href="/_astro/barlow-condensed-latin-700-normal.v1xN8_Wq.69fa7164.woff2" as="font" type="font/woff2" crossorigin><link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt"><link rel="alternate" type="text/markdown" href="/fr/work/dbwarden/index.md" title="Markdown"><link rel="ai-catalog" href="/.well-known/ai-catalog.json"><link rel="api-catalog" href="/.well-known/api-catalog"><link rel="service-doc" type="text/markdown" href="/api.md"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><title>DBWarden | Emiliano G.O.</title><meta name="description" content="Compilateur de schémas déclaratifs pour SQLAlchemy. SQL et rollbacks déterministes, génération hors ligne en CI et analyse d'impact."><link rel="canonical" href="https://emiliano-go.com/fr/work/dbwarden/"><meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"><!-- hreflang alternates --><link rel="alternate" hreflang="en" href="https://emiliano-go.com/en/work/dbwarden/"><link rel="alternate" hreflang="es" href="https://emiliano-go.com/es/work/dbwarden/"><link rel="alternate" hreflang="fr" href="https://emiliano-go.com/fr/work/dbwarden/"><link rel="alternate" hreflang="x-default" href="https://emiliano-go.com/en/work/dbwarden/"><meta property="og:type" content="website"><meta property="og:title" content="DBWarden | Emiliano G.O."><meta property="og:description" content="Compilateur de schémas déclaratifs pour SQLAlchemy. SQL et rollbacks déterministes, génération hors ligne en CI et analyse d'impact."><meta property="og:url" content="https://emiliano-go.com/fr/work/dbwarden/"><meta property="og:image" content="https://emiliano-go.com/og-image.png"><meta property="og:image:alt" content="Emiliano G.O. - portfolio preview card"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="Emiliano G.O."><meta property="og:locale" content="fr_FR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="es_ES"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="DBWarden | Emiliano G.O."><meta name="twitter:description" content="Compilateur de schémas déclaratifs pour SQLAlchemy. SQL et rollbacks déterministes, génération hors ligne en CI et analyse d'impact."><meta name="twitter:image" content="https://emiliano-go.com/og-image.png"><meta name="twitter:site" content="@emiliano_gando"><meta name="twitter:creator" content="@emiliano_gando"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","description":"Compilateur de schémas déclaratifs pour SQLAlchemy. SQL et rollbacks déterministes, génération hors ligne en CI et analyse d'impact.","image":"https://emiliano-go.com/og-image.png","name":"DBWarden | Emiliano G.O.","publisher":{"@id":"https://emiliano-go.com/#person"},"url":"https://emiliano-go.com/fr/work/dbwarden/","@id":"https://emiliano-go.com/fr/work/dbwarden/#webpage","inLanguage":"fr","isPartOf":{"@id":"https://emiliano-go.com/#website"},"author":{"@id":"https://emiliano-go.com/#person"},"dateModified":"2026-11-18","breadcrumb":{"@id":"https://emiliano-go.com/fr/work/dbwarden/#breadcrumb"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://emiliano-go.com/fr/","name":"EMILIANO G.O.","position":1},{"@type":"ListItem","item":"https://emiliano-go.com/fr/projects/","name":"Projets","position":2},{"@type":"ListItem","item":"https://emiliano-go.com/fr/work/dbwarden/","name":"DBWarden","position":3}],"@id":"https://emiliano-go.com/fr/work/dbwarden/#breadcrumb"},{"@context":"https://schema.org","@type":"Person","name":"Emiliano Gandini Outeda","givenName":"Emiliano","familyName":"Gandini Outeda","jobTitle":"Ingénieur Systèmes & Infrastructure","url":"https://emiliano-go.com/","image":"https://emiliano-go.com/og-image.png","sameAs":["https://github.com/emiliano-go","https://www.linkedin.com/in/emiliano-go"],"knowsAbout":["Distributed systems","Database internals","Developer tooling","Security engineering","Data engineering"],"worksFor":{"@type":"Organization","name":"Indépendant"},"alumniOf":{"@type":"EducationalOrganization","name":"Universidad de la Republica"},"address":{"@type":"PostalAddress","addressLocality":"Montevideo","addressCountry":"UY"},"@id":"https://emiliano-go.com/#person"}]</script><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="preconnect" href="https://challenges.cloudflare.com"><link rel="preconnect" href="https://blog.emiliano-go.com"><script>
+      (function() {
+        var stored = localStorage.getItem('theme');
+        var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+        if (stored === 'light' || (!stored && prefersLight)) {
+          document.documentElement.classList.add('light');
+        } else {
+          document.documentElement.classList.remove('light');
+        }
+        var a11y = localStorage.getItem('a11y');
+        if (a11y) {
+          try {
+            var s = JSON.parse(a11y);
+            if (s.contrast === 'high') document.documentElement.setAttribute('data-contrast', 'high');
+            if (s.fontsize === 'large' || s.fontsize === 'xlarge') document.documentElement.setAttribute('data-fontsize', s.fontsize);
+          } catch(e) {}
+        }
+        // Remember the effective language: the edge redirect on /, /projects and
+        // /about honours this cookie over Accept-Language, so an explicit choice
+        // through the switcher is never overridden by a guessed locale.
+        function syncLangCookie() {
+          try {
+            document.cookie = 'lang=' + (document.documentElement.lang || 'en')
+              + '; path=/; max-age=31536000; samesite=lax';
+          } catch (e) {}
+        }
+        syncLangCookie();
+        document.addEventListener('astro:page-load', syncLangCookie);
+        if (!window.__astroThemeInit) {
+          window.__astroThemeInit = true;
+          document.addEventListener('astro:page-load', function() {
+            var stored = localStorage.getItem('theme');
+            var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+            if (stored === 'light' || (!stored && prefersLight)) {
+              document.documentElement.classList.add('light');
+            } else {
+              document.documentElement.classList.remove('light');
+            }
+            var a11y = localStorage.getItem('a11y');
+            if (a11y) {
+              try {
+                var s = JSON.parse(a11y);
+                if (s.contrast === 'high') document.documentElement.setAttribute('data-contrast', 'high');
+                if (s.fontsize === 'large' || s.fontsize === 'xlarge') document.documentElement.setAttribute('data-fontsize', s.fontsize);
+              } catch(e) {}
+            }
+          });
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/Layout.EItZR3Ib.410d902a.css"><style>@keyframes nav-fade-in{0%{opacity:0}to{opacity:1}}#nav[data-astro-cid-wpvy4v7s]{animation:.6s ease-out .3s forwards nav-fade-in}
+</style></head><body class="bg-(--color-bg) font-[family-name:var(--font-body)] text-(--color-text-base) antialiased" data-copied-label="E-mail copié :" data-copy-failed-label="Copie impossible :" data-close-label="Fermer"><a class="skip-link" href="#main">Aller au contenu</a><div id="i18n-wrapper" class="i18n-show"><header data-astro-cid-wpvy4v7s><nav id="nav" aria-label="Principal" class="fixed top-0 left-0 right-0 z-50 border-b border-transparent opacity-0" data-astro-cid-wpvy4v7s><div class="mx-auto w-[85%] md:w-[60%] max-w-none min-w-0 flex items-center justify-between py-5" data-astro-cid-wpvy4v7s><a href="/fr" class="font-[family-name:var(--font-display)] text-xl font-bold tracking-widest uppercase text-(--color-text-head)" data-astro-cid-wpvy4v7s>EMILIANO G.O.</a><ul class="hidden md:flex md:gap-5 lg:gap-7 list-none" data-astro-cid-wpvy4v7s><li data-astro-cid-wpvy4v7s><a href="/fr/about" class="text-[13px] font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>À propos</a></li><li data-astro-cid-wpvy4v7s><a href="/fr/#engineering" class="text-[13px] font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Ingénierie</a></li><li data-astro-cid-wpvy4v7s><a href="/fr/projects" class="text-[13px] font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Projets</a></li><li data-astro-cid-wpvy4v7s><a href="/fr/#studies" class="text-[13px] font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Formation</a></li><li data-astro-cid-wpvy4v7s><a href="https://github.com/emiliano-go" target="_blank" rel="noopener noreferrer" class="text-[13px] font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>GitHub</a></li><li class="flex items-center gap-2" data-astro-cid-wpvy4v7s><div class="relative" id="lang-dd-wrap" data-astro-cid-wpvy4v7s><button type="button" id="lang-dd-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-dd-desk" aria-label="Langue" class="flex items-center gap-1 px-2 py-1 border border-(--color-border) rounded text-xs font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100 cursor-pointer" data-astro-cid-wpvy4v7s>FR <span class="text-xs" aria-hidden="true" data-astro-cid-wpvy4v7s>▾</span></button><div class="absolute right-0 top-full mt-1 min-w-[68px] bg-(--color-bg) border border-(--color-border) shadow-lg opacity-0 pointer-events-none transition-opacity duration-75 z-50" id="lang-dd-desk" inert data-astro-cid-wpvy4v7s><a href="/en" hreflang="en" lang="en" aria-label="English" data-lang="en" class="block px-3 py-1.5 text-xs font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) hover:bg-(--color-border-subtle) transition-colors duration-75" data-astro-cid-wpvy4v7s>EN</a><a href="/es" hreflang="es" lang="es" aria-label="Español" data-lang="es" class="block px-3 py-1.5 text-xs font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) hover:bg-(--color-border-subtle) transition-colors duration-75" data-astro-cid-wpvy4v7s>ES</a></div></div><button id="theme-toggle-desktop" class="flex items-center px-2 py-1 border border-(--color-border) rounded text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100 cursor-pointer" aria-label="Changer de thème" data-astro-cid-wpvy4v7s><svg id="sun-icon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><circle cx="12" cy="12" r="5" data-astro-cid-wpvy4v7s></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" data-astro-cid-wpvy4v7s></path></svg><svg id="moon-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" data-astro-cid-wpvy4v7s></path></svg></button><div class="relative" id="a11y-dd-wrap" data-astro-cid-wpvy4v7s><button id="a11y-btn" class="flex items-center px-2 py-1 border border-(--color-border) rounded text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100 cursor-pointer" aria-label="Réglages d'accessibilité" aria-haspopup="true" aria-expanded="false" data-astro-cid-wpvy4v7s><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-wpvy4v7s><circle cx="12" cy="4.5" r="2.5" data-astro-cid-wpvy4v7s></circle><path d="M12 7v5m0 0l-3 7m3-7l3 7M6 10.5h12" data-astro-cid-wpvy4v7s></path></svg></button><div id="a11y-dd" class="absolute right-0 top-full mt-1 w-40 bg-(--color-bg) border border-(--color-border) shadow-lg opacity-0 pointer-events-none transition-opacity duration-75 z-50" data-astro-cid-wpvy4v7s><div class="p-2.5 space-y-2.5" data-astro-cid-wpvy4v7s><button id="a11y-toggle-contrast" class="flex items-center justify-between w-full text-xs font-mono text-(--color-text-muted) hover:text-(--color-text-bright) cursor-pointer" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>Contraste élevé</span><span id="a11y-contrast-dot" class="w-2 h-2 rounded-full bg-(--color-border)" data-astro-cid-wpvy4v7s></span></button><button id="a11y-toggle-font" class="flex items-center justify-between w-full text-xs font-mono text-(--color-text-muted) hover:text-(--color-text-bright) cursor-pointer" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>Texte plus grand</span><span id="a11y-font-dot" class="w-2 h-2 rounded-full bg-(--color-border)" data-astro-cid-wpvy4v7s></span></button></div></div></div></li></ul><div class="md:hidden flex items-center gap-2" data-astro-cid-wpvy4v7s><button id="theme-toggle-mobile" class="text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100 cursor-pointer" aria-label="Changer de thème" data-astro-cid-wpvy4v7s><svg id="sun-icon-mobile" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><circle cx="12" cy="12" r="5" data-astro-cid-wpvy4v7s></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" data-astro-cid-wpvy4v7s></path></svg><svg id="moon-icon-mobile" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" data-astro-cid-wpvy4v7s></path></svg></button><button id="a11y-btn-mobile" class="text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100 cursor-pointer" aria-label="Réglages d'accessibilité" data-astro-cid-wpvy4v7s><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-wpvy4v7s><circle cx="12" cy="4.5" r="2.5" data-astro-cid-wpvy4v7s></circle><path d="M12 7v5m0 0l-3 7m3-7l3 7M6 10.5h12" data-astro-cid-wpvy4v7s></path></svg></button><button id="menu-btn" class="flex flex-col gap-1.5 p-2 cursor-pointer relative z-10" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu" data-label-open="Ouvrir le menu" data-label-close="Fermer le menu" data-astro-cid-wpvy4v7s><span class="block w-5 h-px bg-(--color-text-muted) transition-[transform,background-color] duration-100" data-astro-cid-wpvy4v7s></span><span class="block w-5 h-px bg-(--color-text-muted) transition-[transform,background-color] duration-100" data-astro-cid-wpvy4v7s></span><span class="block w-5 h-px bg-(--color-text-muted) transition-[transform,background-color] duration-100" data-astro-cid-wpvy4v7s></span></button></div></div></nav><div id="a11y-dd-mobile" class="hidden fixed bottom-20 left-4 right-4 bg-(--color-bg) border border-(--color-border) shadow-lg z-50 p-3" data-astro-cid-wpvy4v7s><p class="text-xs font-mono uppercase tracking-[0.1em] text-(--color-text-dim) mb-2" data-astro-cid-wpvy4v7s>Accessibilité</p><button id="a11y-toggle-contrast-m" class="flex items-center justify-between w-full text-xs font-mono text-(--color-text-muted) py-1.5 cursor-pointer" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>Contraste élevé</span><span id="a11y-contrast-dot-m" class="w-2.5 h-2.5 rounded-full bg-(--color-border)" data-astro-cid-wpvy4v7s></span></button><button id="a11y-toggle-font-m" class="flex items-center justify-between w-full text-xs font-mono text-(--color-text-muted) py-1.5 cursor-pointer" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>Texte plus grand</span><span id="a11y-font-dot-m" class="w-2.5 h-2.5 rounded-full bg-(--color-border)" data-astro-cid-wpvy4v7s></span></button></div><div id="mobile-menu" class="md:hidden fixed inset-0 z-40 pt-20 opacity-0 pointer-events-none transition-opacity duration-300 bg-(--color-bg)" inert data-astro-cid-wpvy4v7s><button id="menu-close" class="absolute top-6 right-[7.5%] md:hidden text-(--color-text-muted) hover:text-(--color-text-bright) text-2xl cursor-pointer" aria-label="Fermer le menu" data-astro-cid-wpvy4v7s>✕</button><ul class="flex flex-col items-center gap-8 pt-16 list-none" data-astro-cid-wpvy4v7s><li data-astro-cid-wpvy4v7s><a href="/fr/about" class="text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>À propos</a></li><li data-astro-cid-wpvy4v7s><a href="/fr/#engineering" class="text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Ingénierie</a></li><li data-astro-cid-wpvy4v7s><a href="/fr/projects" class="text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Projets</a></li><li data-astro-cid-wpvy4v7s><a href="/fr/#studies" class="text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Formation</a></li><li data-astro-cid-wpvy4v7s><a href="https://github.com/emiliano-go" target="_blank" rel="noopener noreferrer" class="text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>GitHub</a></li><li class="flex items-center justify-center gap-4" data-astro-cid-wpvy4v7s><div class="flex items-center gap-2" id="mobile-lang-links" data-astro-cid-wpvy4v7s><a href="/en" hreflang="en" lang="en" aria-label="English" class="inline-flex items-center min-h-[44px] px-3 py-1.5 text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-lang="en" data-astro-cid-wpvy4v7s>EN</a><a href="/es" hreflang="es" lang="es" aria-label="Español" class="inline-flex items-center min-h-[44px] px-3 py-1.5 text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-lang="es" data-astro-cid-wpvy4v7s>ES</a><a href="/fr" hreflang="fr" lang="fr" aria-label="Français" aria-current="true" class="inline-flex items-center min-h-[44px] px-3 py-1.5 text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-lang="fr" data-astro-cid-wpvy4v7s>FR</a></div><button id="theme-toggle-overlay" class="flex items-center gap-2 text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100 cursor-pointer" aria-label="Changer de thème" data-astro-cid-wpvy4v7s><svg id="sun-icon-overlay" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><circle cx="12" cy="12" r="5" data-astro-cid-wpvy4v7s></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" data-astro-cid-wpvy4v7s></path></svg><svg id="moon-icon-overlay" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" data-astro-cid-wpvy4v7s></path></svg></button></li></ul></div></header><script>
+if (!window.__astroNavInit) {
+window.__astroNavInit = true;
+
+  function currentPath() {
+    var p = location.pathname;
+    var m = p.match(/^\/(en|es|fr)(\/.*)?$/);
+    return m ? (m[2] || '/') : p;
+  }
+
+  function retargetLangLinks(root) {
+    if (!root) return;
+    var cp = currentPath();
+    root.querySelectorAll('a[data-lang]').forEach(function(a) {
+      a.href = '/' + a.getAttribute('data-lang') + cp;
+    });
+  }
+
+  function updateIcons() {
+    var isLight = document.documentElement.classList.contains('light');
+    document.querySelectorAll('[id^="sun-icon"]').forEach(function(el) { el.classList.toggle('hidden', !isLight); });
+    document.querySelectorAll('[id^="moon-icon"]').forEach(function(el) { el.classList.toggle('hidden', isLight); });
+  }
+
+  function setTheme(light) {
+    if (light) {
+      document.documentElement.classList.add('light');
+      localStorage.setItem('theme', 'light');
+    } else {
+      document.documentElement.classList.remove('light');
+      localStorage.setItem('theme', 'dark');
+    }
+    updateIcons();
+  }
+
+  function updateDots() {
+    var c = document.documentElement.getAttribute('data-contrast') === 'high';
+    var f = document.documentElement.getAttribute('data-fontsize');
+    var d1 = document.getElementById('a11y-contrast-dot');
+    var d2 = document.getElementById('a11y-font-dot');
+    var d1m = document.getElementById('a11y-contrast-dot-m');
+    var d2m = document.getElementById('a11y-font-dot-m');
+    if (d1) d1.style.background = c ? 'var(--color-accent)' : 'var(--color-border)';
+    if (d2) d2.style.background = f ? 'var(--color-accent)' : 'var(--color-border)';
+    if (d1m) d1m.style.background = c ? 'var(--color-accent)' : 'var(--color-border)';
+    if (d2m) d2m.style.background = f ? 'var(--color-accent)' : 'var(--color-border)';
+  }
+
+  function saveA11y() {
+    localStorage.setItem('a11y', JSON.stringify({
+      contrast: document.documentElement.getAttribute('data-contrast') || 'normal',
+      fontsize: document.documentElement.getAttribute('data-fontsize') || 'normal'
+    }));
+  }
+
+  function toggleContrast() {
+    var el = document.documentElement;
+    if (el.getAttribute('data-contrast') === 'high') el.removeAttribute('data-contrast');
+    else el.setAttribute('data-contrast', 'high');
+    saveA11y(); updateDots();
+  }
+
+  function toggleFont() {
+    var el = document.documentElement;
+    var cur = el.getAttribute('data-fontsize');
+    if (!cur) el.setAttribute('data-fontsize', 'large');
+    else if (cur === 'large') el.setAttribute('data-fontsize', 'xlarge');
+    else el.removeAttribute('data-fontsize');
+    saveA11y(); updateDots();
+  }
+
+  function setMenu(open) {
+    var menuBtn = document.getElementById('menu-btn');
+    var mobileMenu = document.getElementById('mobile-menu');
+    var menuClose = document.getElementById('menu-close');
+    if (!menuBtn || !mobileMenu) return;
+    var bars = menuBtn.querySelectorAll('span');
+    mobileMenu.classList.toggle('opacity-100', open);
+    mobileMenu.classList.toggle('pointer-events-auto', open);
+    mobileMenu.classList.toggle('opacity-0', !open);
+    mobileMenu.classList.toggle('pointer-events-none', !open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', menuBtn.getAttribute(open ? 'data-label-close' : 'data-label-open'));
+    if (open) mobileMenu.removeAttribute('inert');
+    else mobileMenu.setAttribute('inert', '');
+    if (open) {
+      bars[0].style.transform = 'translateY(7px) rotate(45deg)';
+      bars[1].style.transform = 'scaleX(0)';
+      bars[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+      if (menuClose) menuClose.focus();
+    } else {
+      bars.forEach(function(b) { b.style.transform = ''; b.style.backgroundColor = ''; });
+    }
+  }
+
+  function setDesktopDD(open) {
+    var desktopDD = document.getElementById('lang-dd-desk');
+    var ddBtn = document.getElementById('lang-dd-btn');
+    if (!desktopDD || !ddBtn) return;
+    desktopDD.classList.toggle('opacity-100', open);
+    desktopDD.classList.toggle('pointer-events-auto', open);
+    desktopDD.classList.toggle('opacity-0', !open);
+    desktopDD.classList.toggle('pointer-events-none', !open);
+    ddBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) desktopDD.removeAttribute('inert');
+    else desktopDD.setAttribute('inert', '');
+  }
+
+  // Single delegated click handler for ALL interactive elements
+  document.addEventListener('click', function(e) {
+    var t = e.target;
+
+    // Theme toggle (any)
+    if (t.closest('[id^="theme-toggle"]')) {
+      setTheme(!document.documentElement.classList.contains('light'));
+      return;
+    }
+
+    // Desktop language dropdown button
+    if (t.closest('#lang-dd-btn')) {
+      e.stopPropagation();
+      var ddBtn = document.getElementById('lang-dd-btn');
+      setDesktopDD(ddBtn.getAttribute('aria-expanded') !== 'true');
+      return;
+    }
+
+    // Desktop language dropdown: click outside closes
+    var ddWrap = document.getElementById('lang-dd-wrap');
+    if (ddWrap && !ddWrap.contains(t)) {
+      setDesktopDD(false);
+    }
+
+    // Desktop a11y button
+    if (t.closest('#a11y-btn')) {
+      e.stopPropagation();
+      var btn = document.getElementById('a11y-btn');
+      var dd = document.getElementById('a11y-dd');
+      if (btn && dd) {
+        var open = dd.style.opacity === '1';
+        dd.style.opacity = open ? '0' : '1';
+        dd.style.pointerEvents = open ? 'none' : 'auto';
+        btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      }
+      return;
+    }
+
+    // Desktop a11y: click outside closes
+    var a11yDd = document.getElementById('a11y-dd');
+    var a11yBtn = document.getElementById('a11y-btn');
+    if (a11yBtn && a11yDd && !a11yBtn.contains(t) && !a11yDd.contains(t)) {
+      a11yDd.style.opacity = '0';
+      a11yDd.style.pointerEvents = 'none';
+      a11yBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    // Mobile a11y button
+    if (t.closest('#a11y-btn-mobile')) {
+      var ddM = document.getElementById('a11y-dd-mobile');
+      if (ddM) ddM.classList.toggle('hidden');
+      return;
+    }
+
+    // Mobile a11y: click outside closes
+    var btnM = document.getElementById('a11y-btn-mobile');
+    var ddM2 = document.getElementById('a11y-dd-mobile');
+    if (btnM && ddM2 && !btnM.contains(t) && !ddM2.contains(t)) {
+      ddM2.classList.add('hidden');
+    }
+
+    // A11y toggle buttons
+    if (t.closest('#a11y-toggle-contrast') || t.closest('#a11y-toggle-contrast-m')) {
+      toggleContrast();
+      return;
+    }
+    if (t.closest('#a11y-toggle-font') || t.closest('#a11y-toggle-font-m')) {
+      toggleFont();
+      return;
+    }
+
+    // Mobile menu open
+    if (t.closest('#menu-btn')) {
+      var menuBtn = document.getElementById('menu-btn');
+      setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
+      return;
+    }
+
+    // Mobile menu close
+    if (t.closest('#menu-close')) {
+      var menuBtn2 = document.getElementById('menu-btn');
+      setMenu(false);
+      if (menuBtn2) menuBtn2.focus();
+      return;
+    }
+  });
+
+  // Mobile menu links close the menu
+  document.getElementById('mobile-menu')?.addEventListener('click', function(e) {
+    if (e.target.closest('a')) setMenu(false);
+  });
+
+  // Keyboard: Escape closes things
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      var menuBtn = document.getElementById('menu-btn');
+      if (menuBtn && menuBtn.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        menuBtn.focus();
+      }
+      var ddBtn = document.getElementById('lang-dd-btn');
+      if (ddBtn && ddBtn.getAttribute('aria-expanded') === 'true') {
+        setDesktopDD(false);
+        ddBtn.focus();
+      }
+      var a11yDd = document.getElementById('a11y-dd');
+      var a11yBtn = document.getElementById('a11y-btn');
+      if (a11yBtn && a11yDd && a11yBtn.getAttribute('aria-expanded') === 'true') {
+        a11yDd.style.opacity = '0';
+        a11yDd.style.pointerEvents = 'none';
+        a11yBtn.setAttribute('aria-expanded', 'false');
+      }
+    }
+  });
+
+  // At the top the header is fully transparent; it gets a surface and a
+  // hairline once the content scrolls under it.
+  function updateNav() {
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    var scrolled = (window.scrollY || window.pageYOffset) > 40;
+    nav.style.backgroundColor = scrolled ? 'var(--color-bg)' : 'transparent';
+    nav.style.borderBottomColor = scrolled ? 'var(--color-border)' : 'transparent';
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  // Language dropdown focusout
+  var ddWrap = document.getElementById('lang-dd-wrap');
+  if (ddWrap) {
+    ddWrap.addEventListener('focusout', function(e) {
+      if (!ddWrap.contains(e.relatedTarget)) setDesktopDD(false);
+    });
+  }
+
+  // State updates that run on every page load
+  document.addEventListener('astro:page-load', function() {
+    var desktopDD = document.getElementById('lang-dd-desk');
+    retargetLangLinks(desktopDD);
+    var mobileLinks = document.getElementById('mobile-lang-links');
+    retargetLangLinks(mobileLinks);
+    var curLang = document.documentElement.lang || 'en';
+    if (mobileLinks) {
+      mobileLinks.querySelectorAll('a').forEach(function(a) {
+        a.style.fontWeight = a.getAttribute('data-lang') === curLang ? 'bold' : '';
+      });
+    }
+    updateIcons();
+    updateDots();
+    updateNav();
+  });
+}
+</script><main id="main" class="project-main pt-24" style="--project-accent: #b39d6a; --project-accent-light: #705f2f;"><!-- Dossier hero --><section class="relative overflow-hidden border-b border-(--color-border-subtle)"><div class="project-grid absolute inset-0 opacity-50" aria-hidden="true"></div><div class="pointer-events-none absolute -top-40 right-[4%] h-80 w-80 rounded-full opacity-20 blur-[130px]" style="background: #b39d6a;" aria-hidden="true"></div><div class="relative mx-auto w-[85%] md:w-[72%] xl:w-[66%] min-w-0 pb-0 pt-8 md:pt-10"><nav aria-label="Fil d’Ariane" class="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.1em] text-(--color-text-dim)"><a href="/fr" class="hover:text-(--color-text-bright) transition-colors duration-100">Accueil</a><span aria-hidden="true">/</span><a href="/fr/projects" class="hover:text-(--color-text-bright) transition-colors duration-100">Projets</a><span aria-hidden="true">/</span><span class="text-(--color-text-muted)" aria-current="page">DBWarden</span></nav><div class="project-rise mt-8 grid items-start gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-14"><div class="min-w-0"><div class="mb-4 flex items-center gap-3"><span class="font-mono text-[10px] text-(--color-accent)">01</span><span class="h-px w-10 bg-(--color-accent)" aria-hidden="true"></span><span class="font-mono text-[10px] uppercase tracking-[0.16em] text-(--color-text-dim)">Infrastructure de base de données</span></div><h1 class="mb-5 text-balance font-[family-name:var(--font-display)] text-[clamp(44px,7vw,84px)] font-bold uppercase leading-[0.9] tracking-wide text-(--color-accent)">DBWarden</h1><p class="mb-3 max-w-[560px] text-pretty text-sm leading-relaxed text-(--color-text-muted)">Compilateur de schéma déclaratif qui dérive des migrations de bases de données déterministes à partir de modèles SQLAlchemy.</p><p class="mb-6 max-w-[560px] text-pretty text-xs leading-relaxed text-(--color-text-dim)">Vos modèles sont le code source. SQL est la sortie.</p><div class="mb-6 flex flex-wrap gap-1.5"><span class="border border-(--color-border) px-2 py-0.5 font-mono text-[10px] text-(--color-text-dim)">Python 3.12+</span><span class="border border-(--color-border) px-2 py-0.5 font-mono text-[10px] text-(--color-text-dim)">SQLAlchemy 2.0</span><span class="border border-(--color-border) px-2 py-0.5 font-mono text-[10px] text-(--color-text-dim)">PostgreSQL</span><span class="border border-(--color-border) px-2 py-0.5 font-mono text-[10px] text-(--color-text-dim)">MySQL</span><span class="border border-(--color-border) px-2 py-0.5 font-mono text-[10px] text-(--color-text-dim)">MariaDB</span><span class="border border-(--color-border) px-2 py-0.5 font-mono text-[10px] text-(--color-text-dim)">SQLite</span><span class="border border-(--color-border) px-2 py-0.5 font-mono text-[10px] text-(--color-text-dim)">ClickHouse</span></div><div class="flex flex-wrap gap-2"><a href="https://github.com/dbwarden-org/dbwarden" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 border px-3 py-1.5 font-mono text-[10px] transition-colors duration-100 border-(--color-accent) text-(--color-accent) hover:bg-(--color-accent) hover:text-(--color-bg)">GitHub <span class="text-[8px]" aria-hidden="true">↗</span></a><a href="https://docs.dbwarden.org" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 border px-3 py-1.5 font-mono text-[10px] transition-colors duration-100 border-(--color-border) text-(--color-text-muted) hover:border-(--color-text-muted) hover:text-(--color-text-bright)">Documentation <span class="text-[8px]" aria-hidden="true">↗</span></a><a href="https://pypi.org/project/dbwarden/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 border px-3 py-1.5 font-mono text-[10px] transition-colors duration-100 border-(--color-border) text-(--color-text-muted) hover:border-(--color-text-muted) hover:text-(--color-text-bright)">PyPI <span class="text-[8px]" aria-hidden="true">↗</span></a><a href="https://harness.dbwarden.org" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 border px-3 py-1.5 font-mono text-[10px] transition-colors duration-100 border-(--color-border) text-(--color-text-muted) hover:border-(--color-text-muted) hover:text-(--color-text-bright)">Harnais <span class="text-[8px]" aria-hidden="true">↗</span></a></div><p class="mt-4 font-mono text-[10px] text-(--color-text-dim)">Mis à jour le <time datetime="2026-11-18">18 novembre 2026</time></p></div><div class="w-full min-w-0"><aside class="dossier w-full"><div class="flex items-center justify-between border-b border-(--color-border-subtle) px-4 py-3"><span class="font-mono text-[9px] uppercase tracking-[0.16em] text-(--color-text-dim)">Architecture</span><span class="font-mono text-[9px] text-(--color-accent)">01</span></div><div class="p-4"><pre class="whitespace-pre-wrap break-words font-[family-name:var(--font-mono)] text-[10px] leading-relaxed text-(--color-text-muted)">Modèles → IR → Diff → SQL → Vérification</pre></div><div class="flex items-center justify-between border-t border-(--color-border-subtle) px-4 py-2.5 font-mono text-[9px] uppercase tracking-[0.1em] text-(--color-text-dim)"><span>Licence · MIT</span><span>7 technologies</span></div></aside><section class="dossier mt-3 w-full" data-project-activity data-repos="dbwarden-org/dbwarden,dbwarden-org/wlite,dbwarden-org/libwlite,dbwarden-org/dbwarden-harness,dbwarden-org/dbwarden-redis,dbwarden-org/dbwarden-fastapi,dbwarden-org/dbwarden-ch-rbac,dbwarden-org/dbwarden-pgsql-types,dbwarden-org/dbwarden-pgsql-rbac,dbwarden-org/dbwarden-pgsql-extensions,dbwarden-org/dbwarden-plugin-template,dbwarden-org/dbwarden-seeds" data-loading="Chargement des derniers commits…" data-empty="Aucune donnée de commit." data-error="Activité des commits indisponible." data-lang="fr" aria-labelledby="project-activity-heading"><div class="flex items-center justify-between border-b border-(--color-border-subtle) px-4 py-3"><span id="project-activity-heading" class="font-mono text-[9px] uppercase tracking-[0.16em] text-(--color-text-muted)">Dernier commit du dépôt</span></div><div id="project-activity-list" class="max-h-80 overflow-y-auto px-4 py-2" aria-live="polite"><p class="py-2 text-[11px] text-(--color-text-muted)">Chargement des derniers commits…</p></div></section><script data-astro-rerun>
+(function () {
+  var root = document.querySelector('[data-project-activity]');
+  if (!root || !root.dataset.repos || root.dataset.bound) return;
+  root.dataset.bound = '1';
+
+  var list = root.querySelector('[id="project-activity-list"]');
+  var repos = root.dataset.repos.split(',').filter(Boolean);
+  if (!list) return;
+  if (!repos.length) {
+    list.textContent = root.dataset.empty;
+    return;
+  }
+
+  var lang = root.dataset.lang || document.documentElement.lang || 'en';
+  var rtf;
+  try {
+    rtf = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
+  } catch (err) {
+    rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+  }
+
+  function ago(iso) {
+    if (!iso) return '';
+    var diff = (new Date(iso).getTime() - Date.now()) / 1000;
+    var abs = Math.abs(diff);
+    if (abs < 60) return rtf.format(Math.round(diff), 'second');
+    if (abs < 3600) return rtf.format(Math.round(diff / 60), 'minute');
+    if (abs < 86400) return rtf.format(Math.round(diff / 3600), 'hour');
+    if (abs < 2592000) return rtf.format(Math.round(diff / 86400), 'day');
+    if (abs < 31536000) return rtf.format(Math.round(diff / 2592000), 'month');
+    return rtf.format(Math.round(diff / 31536000), 'year');
+  }
+
+  function renderRow(item) {
+    var link = document.createElement('a');
+    link.href = item.url || 'https://github.com/' + item.repo;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.className = 'block border-b border-(--color-border-subtle) py-2.5 last:border-0 hover:bg-(--color-surface) -mx-2 px-2 transition-colors';
+
+    var top = document.createElement('div');
+    top.className = 'mb-0.5 flex items-baseline justify-between gap-2';
+
+    var repo = document.createElement('span');
+    repo.className = 'truncate font-mono text-[10px] text-(--color-accent)';
+    repo.textContent = item.repo;
+
+    var time = document.createElement('span');
+    time.className = 'whitespace-nowrap font-mono text-[9px] text-(--color-text-muted)';
+    time.textContent = item.error ? '' : ago(item.date);
+
+    top.append(repo, time);
+
+    var message = document.createElement('p');
+    message.className = 'truncate text-[11px] leading-snug text-(--color-text-muted)';
+    message.textContent = item.error ? root.dataset.error : item.message;
+
+    link.append(top, message);
+    return link;
+  }
+
+  fetch('/api/katib?endpoint=repo-commits&repos=' + encodeURIComponent(repos.join(',')))
+    .then(function (response) {
+      if (!response.ok) throw new Error('Request failed');
+      return response.json();
+    })
+    .then(function (data) {
+      if (!data || !Array.isArray(data.repos) || !data.repos.length) {
+        list.textContent = root.dataset.empty;
+        return;
+      }
+      var commits = data.repos
+        .filter(function (item) { return !item.error && item.date; })
+        .sort(function (a, b) { return new Date(b.date).getTime() - new Date(a.date).getTime(); });
+      if (!commits.length) {
+        list.textContent = root.dataset.error;
+        return;
+      }
+      list.replaceChildren(renderRow(commits[0]));
+    })
+    .catch(function () {
+      list.textContent = root.dataset.error;
+    });
+})();
+</script></div></div><div class="mt-10 grid grid-cols-2 gap-px border-t border-(--color-border-subtle) bg-(--color-border-subtle) md:grid-cols-4"><div class="bg-(--color-bg) px-4 py-5"><p class="mb-1 font-mono text-[9px] uppercase tracking-[0.12em] text-(--color-text-dim)">Backends de base de données</p><p class="font-[family-name:var(--font-display)] text-2xl font-bold leading-none text-(--color-text-dim)">5</p></div><div class="bg-(--color-bg) px-4 py-5"><p class="mb-1 font-mono text-[9px] uppercase tracking-[0.12em] text-(--color-text-dim)">Plugins officiels</p><p class="font-[family-name:var(--font-display)] text-2xl font-bold leading-none text-(--color-text-dim)">7</p></div><div class="bg-(--color-bg) px-4 py-5"><p class="mb-1 font-mono text-[9px] uppercase tracking-[0.12em] text-(--color-text-dim)">Fichiers de tests</p><p class="font-[family-name:var(--font-display)] text-2xl font-bold leading-none text-(--color-text-dim)">166</p></div><div class="bg-(--color-bg) px-4 py-5"><p class="mb-1 font-mono text-[9px] uppercase tracking-[0.12em] text-(--color-text-dim)">Version</p><p class="font-[family-name:var(--font-display)] text-2xl font-bold leading-none text-(--color-text-dim)" data-release-repo="dbwarden-org/dbwarden">v0.20.10</p></div></div></div></section><!-- Body --><div class="mx-auto w-[85%] md:w-[72%] xl:w-[66%] min-w-0"><nav aria-label="Sections" class="no-scrollbar flex gap-1 overflow-x-auto border-b border-(--color-border-subtle) py-2.5 lg:hidden"><a href="#probl-me" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">01 Problème</a><a href="#pourquoi-c-est-dur" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">02 Pourquoi c&#39;est dur</a><a href="#capacit-s" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">03 Capacités</a><a href="#flux-de-travail" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">04 Flux de travail</a><a href="#d-cisions-cl-s" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">05 Décisions clés</a><a href="#mod-le-de-s-curit" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">06 Modèle de sécurité</a><a href="#contraintes" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">07 Contraintes</a><a href="#bases-de-donn-es-prises-en-charge" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">08 Bases de données prises en charge</a><a href="#tat" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">09 État</a><a href="#harnais-de-test" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">10 Harnais de test</a><a href="#cosyst-me" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">11 Écosystème</a><a href="#compromis" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">12 Compromis</a></nav><div class="grid lg:grid-cols-[220px_1fr] lg:gap-10"><aside class="hidden py-12 lg:block"><div class="sticky top-28"><p class="mb-4 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-(--color-text-bright)">Index</p><ol class="border-l border-(--color-border-subtle)"><li><a href="#probl-me" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">01</span>Problème</a></li><li><a href="#pourquoi-c-est-dur" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">02</span>Pourquoi c&#39;est dur</a></li><li><a href="#capacit-s" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">03</span>Capacités</a></li><li><a href="#flux-de-travail" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">04</span>Flux de travail</a></li><li><a href="#d-cisions-cl-s" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">05</span>Décisions clés</a></li><li><a href="#mod-le-de-s-curit" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">06</span>Modèle de sécurité</a></li><li><a href="#contraintes" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">07</span>Contraintes</a></li><li><a href="#bases-de-donn-es-prises-en-charge" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">08</span>Bases de données prises en charge</a></li><li><a href="#tat" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">09</span>État</a></li><li><a href="#harnais-de-test" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">10</span>Harnais de test</a></li><li><a href="#cosyst-me" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">11</span>Écosystème</a></li><li><a href="#compromis" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">12</span>Compromis</a></li></ol><a href="/fr/projects" class="mt-6 inline-flex items-center gap-1.5 font-mono text-[13px] text-(--color-text-bright) underline underline-offset-2 transition-colors duration-100 hover:text-(--color-accent)"><span aria-hidden="true">←</span> Tous les projets</a></div></aside><div class="min-w-0 divide-y divide-(--color-border-subtle)"><section id="probl-me" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">01</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Problème</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><div class="max-w-[640px] space-y-3"><p class="text-pretty text-sm leading-relaxed text-(--color-text-muted)">Les outils de gestion de schéma se répartissent en deux camps. Des outils impératifs vous permettent de créer des modifications : des scripts de révision qui décrivent comment passer d&#39;une version de schéma à la suivante. Les outils déclaratifs vous permettent de créer l&#39;état souhaité et d&#39;en dériver les modifications pour vous. La plupart des outils impératifs vous demandent de conserver deux représentations de votre schéma : vos modèles ORM et vos fichiers de migration. Lorsqu&#39;ils dérivent, vous le découvrez au moment du déploiement.</p></div></section><section id="pourquoi-c-est-dur" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">02</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Pourquoi c&#39;est dur</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><div class="max-w-[640px] space-y-3"><p class="text-pretty text-sm leading-relaxed text-(--color-text-muted)">La dérive des schémas est le principal ennemi. Rendre cela déterministe nécessite un moteur de comparaison qui gère les renommages, les modifications de type, les modifications de contraintes et le classement sur cinq backends de bases de données avec différents dialectes DDL. Chaque migration doit comporter à la fois une mise à niveau et une restauration SQL, et la restauration doit être testée par rapport à la base de données réelle.</p></div></section><section id="capacit-s" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">03</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Capacités</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"><div class="border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><h3 class="mb-1.5 font-mono text-xs font-medium text-(--color-text-head)">Analyse d&#39;impact</h3><p class="text-[11px] leading-relaxed text-(--color-text-muted)">dbwarden check-impact scanne le code avec une analyse AST et un fallback grep, puis liste chaque référence à une colonne ou table modifiée par une migration avant le déploiement.</p></div><div class="border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><h3 class="mb-1.5 font-mono text-xs font-medium text-(--color-text-head)">Génération hors ligne</h3><p class="text-[11px] leading-relaxed text-(--color-text-muted)">Exportez l&#39;état des modèles une fois, puis générez des migrations en CI ou sur une machine sans base de données avec make-migrations --offline.</p></div><div class="border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><h3 class="mb-1.5 font-mono text-xs font-medium text-(--color-text-head)">Snapshots de schéma</h3><p class="text-[11px] leading-relaxed text-(--color-text-muted)">Chaque migration écrit un snapshot JSON avec checksum. Les snapshots alimentent la détection de renommages, les diffs hors ligne et les comparaisons au niveau colonne.</p></div><div class="border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><h3 class="mb-1.5 font-mono text-xs font-medium text-(--color-text-head)">Meta typé</h3><p class="text-[11px] leading-relaxed text-(--color-text-muted)">Une métaclasse valide chaque attribut de class Meta à l&#39;import ; les fautes de frappe qui produiraient un DDL incorrect lèvent DBWardenConfigError immédiatement.</p></div><div class="border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><h3 class="mb-1.5 font-mono text-xs font-medium text-(--color-text-head)">Ingénierie inverse</h3><p class="text-[11px] leading-relaxed text-(--color-text-muted)">Générez des modèles SQLAlchemy depuis une base vivante avec generate-models, métadonnées backend et import --base personnalisé inclus.</p></div><div class="border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><h3 class="mb-1.5 font-mono text-xs font-medium text-(--color-text-head)">Multi-base</h3><p class="text-[11px] leading-relaxed text-(--color-text-muted)">Un projet peut cibler plusieurs bases avec des configurations isolées, une propriété de tables par base et des bases optionnelles ignorées si absentes.</p></div></div></section><section id="flux-de-travail" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">04</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Flux de travail</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><ol class="max-w-[640px] space-y-6"><li class="flex gap-4"><span class="shrink-0 pt-1 font-mono text-[10px] text-(--color-accent)">01</span><div class="min-w-0 border-l border-(--color-border-subtle) pl-4"><h3 class="mb-1 font-mono text-xs font-medium text-(--color-text-head)">Pointez sur les modèles existants</h3><p class="text-[11px] leading-relaxed text-(--color-text-muted)">DBWarden lit vos modèles SQLAlchemy comme source unique de vérité.</p></div></li><li class="flex gap-4"><span class="shrink-0 pt-1 font-mono text-[10px] text-(--color-accent)">02</span><div class="min-w-0 border-l border-(--color-border-subtle) pl-4"><h3 class="mb-1 font-mono text-xs font-medium text-(--color-text-head)">faire des migrations</h3><p class="text-[11px] leading-relaxed text-(--color-text-muted)">Génère un schéma de base ou des différences par rapport à l&#39;état actuel de la base de données.</p></div></li><li class="flex gap-4"><span class="shrink-0 pt-1 font-mono text-[10px] text-(--color-accent)">03</span><div class="min-w-0 border-l border-(--color-border-subtle) pl-4"><h3 class="mb-1 font-mono text-xs font-medium text-(--color-text-head)">Validation générée SQL</h3><p class="text-[11px] leading-relaxed text-(--color-text-muted)">Fichiers SQL simples : révisables, validables, exécutables n&#39;importe où.</p></div></li><li class="flex gap-4"><span class="shrink-0 pt-1 font-mono text-[10px] text-(--color-accent)">04</span><div class="min-w-0 border-l border-(--color-border-subtle) pl-4"><h3 class="mb-1 font-mono text-xs font-medium text-(--color-text-head)">émigrer</h3><p class="text-[11px] leading-relaxed text-(--color-text-muted)">S&#39;applique aux migrations en attente avec vérification de convergence.</p></div></li><li class="flex gap-4"><span class="shrink-0 pt-1 font-mono text-[10px] text-(--color-accent)">05</span><div class="min-w-0 border-l border-(--color-border-subtle) pl-4"><h3 class="mb-1 font-mono text-xs font-medium text-(--color-text-head)">En option : analyse d&#39;impact, mode hors ligne, plugins</h3><p class="text-[11px] leading-relaxed text-(--color-text-muted)">Détection des changements de rupture basée sur AST, CI sans base de données, intégration seed/RBAC/FastAPI.</p></div></li></ol></section><section id="d-cisions-cl-s" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">05</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Décisions clés</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><div class="grid gap-3 sm:grid-cols-2"><div class="border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><h3 class="mb-1.5 font-mono text-xs font-medium text-(--color-text-head)">SQL-première sortie</h3><p class="text-[11px] leading-relaxed text-(--color-text-muted)">Les migrations sont de simples fichiers SQL. Pas de runtime, pas de Python généré. Révisable, validable, exécutable n’importe où.</p></div><div class="border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><h3 class="mb-1.5 font-mono text-xs font-medium text-(--color-text-head)">Différence déterministe</h3><p class="text-[11px] leading-relaxed text-(--color-text-muted)">Mêmes modèles + même instantané = même migration. Toujours. Pas d&#39;état caché, pas de dépendances d&#39;ordre.</p></div><div class="border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><h3 class="mb-1.5 font-mono text-xs font-medium text-(--color-text-head)">Contrat de restauration strict</h3><p class="text-[11px] leading-relaxed text-(--color-text-muted)">Chaque migration implique une mise à niveau + une restauration SQL. Restauration de l&#39;espace réservé refusée par défaut.</p></div><div class="border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><h3 class="mb-1.5 font-mono text-xs font-medium text-(--color-text-head)">Architecture des plugins</h3><p class="text-[11px] leading-relaxed text-(--color-text-muted)">7 plugins officiels pour les graines, RBAC, FastAPI, les tests sandbox et les extensions PostgreSQL/ClickHouse.</p></div></div></section><section id="mod-le-de-s-curit" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">06</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Modèle de sécurité</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><div class="max-w-[640px] space-y-3"><p class="text-pretty text-sm leading-relaxed text-(--color-text-muted)">La génération de migrations classe chaque opération, découpe les changements de type en étapes expand-contract et attribue une sévérité. La CLI ajoute des plafonds d&#39;exécution, des contrôles de plans en attente et des rapports d&#39;impact structurés, pour arrêter un changement destructif avant la production.</p><p class="text-pretty text-sm leading-relaxed text-(--color-text-muted)">L&#39;historique reste auditable : snapshots avec checksum, migrations répétables, réconciliation de merges et support du rebase. Les rollbacks sont générés lorsqu&#39;ils sont sûrs ; les changements irréversibles exigent une déclaration explicite au lieu d&#39;un placeholder.</p></div></section><section id="contraintes" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">07</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Contraintes</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><ul class="max-w-[640px] space-y-2"><li class="flex gap-3 text-sm leading-relaxed text-(--color-text-muted)"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-(--color-accent)" aria-hidden="true"></span><span class="text-pretty">Aucun runtime de migration à installer ou à versionner</span></li><li class="flex gap-3 text-sm leading-relaxed text-(--color-text-muted)"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-(--color-accent)" aria-hidden="true"></span><span class="text-pretty">Aucun script Python généré qui fait discrètement la mauvaise chose</span></li><li class="flex gap-3 text-sm leading-relaxed text-(--color-text-muted)"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-(--color-accent)" aria-hidden="true"></span><span class="text-pretty">Aucune dérive de schéma découverte en production</span></li><li class="flex gap-3 text-sm leading-relaxed text-(--color-text-muted)"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-(--color-accent)" aria-hidden="true"></span><span class="text-pretty">Migrations pouvant être générées dans CI sans connexion à une base de données</span></li></ul></section><section id="bases-de-donn-es-prises-en-charge" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">08</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Bases de données prises en charge</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><div class="max-w-[760px] overflow-x-auto"><table class="w-full border-collapse text-left text-[11px]"><caption class="sr-only">Bases de données prises en charge</caption><thead><tr class="border-b border-(--color-border)"><th scope="col" class="whitespace-nowrap px-2 py-2 font-mono text-[9px] uppercase tracking-[0.1em] text-(--color-text-muted)">Base de données</th><th scope="col" class="whitespace-nowrap px-2 py-2 font-mono text-[9px] uppercase tracking-[0.1em] text-(--color-text-muted)">Round-trip</th><th scope="col" class="whitespace-nowrap px-2 py-2 font-mono text-[9px] uppercase tracking-[0.1em] text-(--color-text-muted)">Notes</th></tr></thead><tbody><tr class="border-b border-(--color-border-subtle)"><th scope="row" class="whitespace-nowrap px-2 py-2 font-mono font-medium text-(--color-text-bright)">PostgreSQL</th><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">Full</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">Colonnes identity/générées, partitioning, héritage, contraintes d’exclusion, types enum et index avancés.</td></tr><tr class="border-b border-(--color-border-subtle)"><th scope="row" class="whitespace-nowrap px-2 py-2 font-mono font-medium text-(--color-text-bright)">MySQL</th><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">Full</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">Parité DDL, options engine/charset/collation, colonnes unsigned et on-update.</td></tr><tr class="border-b border-(--color-border-subtle)"><th scope="row" class="whitespace-nowrap px-2 py-2 font-mono font-medium text-(--color-text-bright)">ClickHouse</th><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">Full</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">Famille MergeTree, moteurs répliqués, projections, dictionnaires, vues matérialisées et index skip.</td></tr><tr class="border-b border-(--color-border-subtle)"><th scope="row" class="whitespace-nowrap px-2 py-2 font-mono font-medium text-(--color-text-bright)">SQLite</th><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">Full</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">WITHOUT ROWID/STRICT, colonnes générées et reconstruction de tables pour les ALTER non pris en charge.</td></tr><tr class="border-b border-(--color-border-subtle)"><th scope="row" class="whitespace-nowrap px-2 py-2 font-mono font-medium text-(--color-text-bright)">MariaDB</th><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">Partial</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">Couche de schéma complète ; des lacunes subsistent pour les snapshots et l’ingénierie inverse.</td></tr></tbody></table><p class="mt-2 text-[10px] leading-relaxed text-(--color-text-muted)">Round-trip signifie modèle → SQL → base vivante → validation du modèle.</p></div></section><section id="tat" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">09</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">État</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><div class="max-w-[640px] space-y-3"><p class="text-pretty text-sm leading-relaxed text-(--color-text-muted)">Alpha stable : pré-1.0 mais prêt pour la production. Aucun changement incompatible n&#39;est publié sans une fenêtre de dépréciation de 3 mois.</p></div></section><section id="harnais-de-test" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">10</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Harnais de test</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><div class="max-w-[640px]"><p class="mb-5 text-pretty text-xs leading-relaxed text-(--color-text-muted)">Le harnais de tests dbwarden-harness est une suite de validation autonome en boîte noire. Il installe DBWarden en tant que consommateur, appelle son CLI public, crée des instances de base de données réelles jetables via Testcontainers et vérifie que le SQL compilé produit le schéma correct. Il ne s&#39;agit pas d&#39;une suite de tests unitaires ; il s&#39;agit d&#39;une limite de certification de version.</p><div class="proof-panel max-w-[440px]"><div class="label">Couverture du harnais</div><div class="item"><span class="key">Installation de PyPI</span><span class="text-(--color-success)">PASS</span></div><div class="item"><span class="key">Contrat CLI</span><span class="text-(--color-success)">PASS</span></div><div class="item"><span class="key">5 fournisseurs de bases de données</span><span class="text-(--color-success)">PASS</span></div><div class="item"><span class="key">Demande de migration</span><span class="text-(--color-success)">PASS</span></div><div class="item"><span class="key">Application des contraintes</span><span class="text-(--color-success)">PASS</span></div><div class="item"><span class="key">Silence de régénération</span><span class="text-(--color-success)">PASS</span></div><div class="item"><span class="key">Restauration/récupération</span><span class="text-(--color-success)">PASS</span></div><div class="item"><span class="key">Découverte de plugins</span><span class="text-(--color-success)">PASS</span></div></div></div></section><section id="cosyst-me" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">11</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Écosystème</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><div><p class="mb-5 max-w-[640px] text-pretty text-xs leading-relaxed text-(--color-text-muted)">Le compilateur est au centre d’un ensemble d’outils versionnés indépendamment.</p><div class="grid gap-3 sm:grid-cols-2"><a href="https://github.com/dbwarden-org/wlite" target="_blank" rel="noopener noreferrer" class="group flex flex-col border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><div class="mb-2 flex items-start justify-between gap-2"><h3 class="font-mono text-xs font-medium text-(--color-text-bright) transition-colors duration-100 group-hover:text-(--color-accent)">wlite</h3><span class="shrink-0 border border-(--color-border) px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.1em] text-(--color-text-dim)">CLI + fixations</span></div><p class="mb-3 flex-1 text-[11px] leading-relaxed text-(--color-text-muted)">Gestion déclarative du schéma SQLite sans la surcharge Python. La même philosophie que DBWarden, réduite à ce que SQLite et C peuvent faire seuls.</p><div class="mb-3 flex flex-wrap gap-1.5"><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">C++</span><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">Rust</span><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">Python</span><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">Go</span><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">C#</span><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">Zig</span></div><span class="font-mono text-[10px] text-(--color-accent)">Source ↗</span></a><a href="https://github.com/dbwarden-org/libwlite" target="_blank" rel="noopener noreferrer" class="group flex flex-col border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><div class="mb-2 flex items-start justify-between gap-2"><h3 class="font-mono text-xs font-medium text-(--color-text-bright) transition-colors duration-100 group-hover:text-(--color-accent)">libwlite</h3><span class="shrink-0 border border-(--color-border) px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.1em] text-(--color-text-dim)">bibliothèque C</span></div><p class="mb-3 flex-1 text-[11px] leading-relaxed text-(--color-text-muted)">Moteur SQLite de DBWarden extrait en tant que bibliothèque C autonome. Analyse les fichiers de modèle .wlite, gère les bases de données, compare les schémas et génère des migrations.</p><div class="mb-3 flex flex-wrap gap-1.5"><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">C11</span><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">SQLite3</span></div><span class="font-mono text-[10px] text-(--color-accent)">Source ↗</span></a><a href="https://github.com/dbwarden-org/dbwarden-harness" target="_blank" rel="noopener noreferrer" class="group flex flex-col border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><div class="mb-2 flex items-start justify-between gap-2"><h3 class="font-mono text-xs font-medium text-(--color-text-bright) transition-colors duration-100 group-hover:text-(--color-accent)">dbwarden-harness</h3><span class="shrink-0 border border-(--color-border) px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.1em] text-(--color-text-dim)">Certification de sortie</span></div><p class="mb-3 flex-1 text-[11px] leading-relaxed text-(--color-text-muted)">Validation boîte noire autonome sur cinq bases de données réelles : installation PyPI, contrat CLI, application de migration, restauration et découverte de plugins.</p><div class="mb-3 flex flex-wrap gap-1.5"><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">Python</span><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">Docker</span><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">Testcontainers</span></div><span class="font-mono text-[10px] text-(--color-accent)">Source ↗</span></a><a href="https://github.com/dbwarden-org/dbwarden-redis" target="_blank" rel="noopener noreferrer" class="group flex flex-col border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><div class="mb-2 flex items-start justify-between gap-2"><h3 class="font-mono text-xs font-medium text-(--color-text-bright) transition-colors duration-100 group-hover:text-(--color-accent)">dbwarden-redis</h3><span class="shrink-0 border border-(--color-border) px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.1em] text-(--color-text-dim)">Verrouillage des migrations</span></div><p class="mb-3 flex-1 text-[11px] leading-relaxed text-(--color-text-muted)">Verrouillage distribué des migrations avec Redis pour les déploiements concurrents.</p><div class="mb-3 flex flex-wrap gap-1.5"><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">Python</span><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">Redis</span></div><span class="font-mono text-[10px] text-(--color-accent)">Source ↗</span></a><a href="https://github.com/dbwarden-org/dbwarden-fastapi" target="_blank" rel="noopener noreferrer" class="group flex flex-col border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><div class="mb-2 flex items-start justify-between gap-2"><h3 class="font-mono text-xs font-medium text-(--color-text-bright) transition-colors duration-100 group-hover:text-(--color-accent)">dbwarden-fastapi</h3><span class="shrink-0 border border-(--color-border) px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.1em] text-(--color-text-dim)">Intégration web</span></div><p class="mb-3 flex-1 text-[11px] leading-relaxed text-(--color-text-muted)">Dépendances de session FastAPI, health endpoints et routes de migration.</p><div class="mb-3 flex flex-wrap gap-1.5"><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">Python</span><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">FastAPI</span></div><span class="font-mono text-[10px] text-(--color-accent)">Source ↗</span></a><a href="https://github.com/dbwarden-org/dbwarden-ch-rbac" target="_blank" rel="noopener noreferrer" class="group flex flex-col border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><div class="mb-2 flex items-start justify-between gap-2"><h3 class="font-mono text-xs font-medium text-(--color-text-bright) transition-colors duration-100 group-hover:text-(--color-accent)">dbwarden-ch-rbac</h3><span class="shrink-0 border border-(--color-border) px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.1em] text-(--color-text-dim)">RBAC ClickHouse</span></div><p class="mb-3 flex-1 text-[11px] leading-relaxed text-(--color-text-muted)">Rôles, utilisateurs, grants, politiques de lignes, quotas et profils de settings pour ClickHouse.</p><div class="mb-3 flex flex-wrap gap-1.5"><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">Python</span><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">ClickHouse</span></div><span class="font-mono text-[10px] text-(--color-accent)">Source ↗</span></a><a href="https://github.com/dbwarden-org/dbwarden-pgsql-types" target="_blank" rel="noopener noreferrer" class="group flex flex-col border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><div class="mb-2 flex items-start justify-between gap-2"><h3 class="font-mono text-xs font-medium text-(--color-text-bright) transition-colors duration-100 group-hover:text-(--color-accent)">dbwarden-pgsql-types</h3><span class="shrink-0 border border-(--color-border) px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.1em] text-(--color-text-dim)">Types Postgres</span></div><p class="mb-3 flex-1 text-[11px] leading-relaxed text-(--color-text-muted)">ENUMs, domaines, types composites et séquences personnalisées.</p><div class="mb-3 flex flex-wrap gap-1.5"><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">Python</span><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">PostgreSQL</span></div><span class="font-mono text-[10px] text-(--color-accent)">Source ↗</span></a><a href="https://github.com/dbwarden-org/dbwarden-pgsql-rbac" target="_blank" rel="noopener noreferrer" class="group flex flex-col border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><div class="mb-2 flex items-start justify-between gap-2"><h3 class="font-mono text-xs font-medium text-(--color-text-bright) transition-colors duration-100 group-hover:text-(--color-accent)">dbwarden-pgsql-rbac</h3><span class="shrink-0 border border-(--color-border) px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.1em] text-(--color-text-dim)">RBAC Postgres</span></div><p class="mb-3 flex-1 text-[11px] leading-relaxed text-(--color-text-muted)">Rôles, grants, privilèges par défaut et politiques de sécurité au niveau des lignes.</p><div class="mb-3 flex flex-wrap gap-1.5"><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">Python</span><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">PostgreSQL</span></div><span class="font-mono text-[10px] text-(--color-accent)">Source ↗</span></a><a href="https://github.com/dbwarden-org/dbwarden-pgsql-extensions" target="_blank" rel="noopener noreferrer" class="group flex flex-col border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><div class="mb-2 flex items-start justify-between gap-2"><h3 class="font-mono text-xs font-medium text-(--color-text-bright) transition-colors duration-100 group-hover:text-(--color-accent)">dbwarden-pgsql-extensions</h3><span class="shrink-0 border border-(--color-border) px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.1em] text-(--color-text-dim)">Extensions Postgres</span></div><p class="mb-3 flex-1 text-[11px] leading-relaxed text-(--color-text-muted)">Extensions, event triggers, fonctions, triggers et paramètres de stockage.</p><div class="mb-3 flex flex-wrap gap-1.5"><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">Python</span><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">PostgreSQL</span></div><span class="font-mono text-[10px] text-(--color-accent)">Source ↗</span></a><a href="https://github.com/dbwarden-org/dbwarden-plugin-template" target="_blank" rel="noopener noreferrer" class="group flex flex-col border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><div class="mb-2 flex items-start justify-between gap-2"><h3 class="font-mono text-xs font-medium text-(--color-text-bright) transition-colors duration-100 group-hover:text-(--color-accent)">dbwarden-plugin-template</h3><span class="shrink-0 border border-(--color-border) px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.1em] text-(--color-text-dim)">Modèle de plugin</span></div><p class="mb-3 flex-1 text-[11px] leading-relaxed text-(--color-text-muted)">Échafaudage pour construire et tester de nouveaux plugins DBWarden.</p><div class="mb-3 flex flex-wrap gap-1.5"><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">Python</span></div><span class="font-mono text-[10px] text-(--color-accent)">Source ↗</span></a><a href="https://github.com/dbwarden-org/dbwarden-seeds" target="_blank" rel="noopener noreferrer" class="group flex flex-col border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><div class="mb-2 flex items-start justify-between gap-2"><h3 class="font-mono text-xs font-medium text-(--color-text-bright) transition-colors duration-100 group-hover:text-(--color-accent)">dbwarden-seeds</h3><span class="shrink-0 border border-(--color-border) px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.1em] text-(--color-text-dim)">Données de seed</span></div><p class="mb-3 flex-1 text-[11px] leading-relaxed text-(--color-text-muted)">Gestion de seeds par code et fichiers avec apply et rollback.</p><div class="mb-3 flex flex-wrap gap-1.5"><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">Python</span></div><span class="font-mono text-[10px] text-(--color-accent)">Source ↗</span></a><a href="https://github.com/dbwarden-org/dbwarden-sandbox" target="_blank" rel="noopener noreferrer" class="group flex flex-col border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><div class="mb-2 flex items-start justify-between gap-2"><h3 class="font-mono text-xs font-medium text-(--color-text-bright) transition-colors duration-100 group-hover:text-(--color-accent)">dbwarden-sandbox</h3><span class="shrink-0 border border-(--color-border) px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.1em] text-(--color-text-dim)">Tests sandbox</span></div><p class="mb-3 flex-1 text-[11px] leading-relaxed text-(--color-text-muted)">Fournisseurs Testcontainers pour rejouer les migrations en sécurité.</p><div class="mb-3 flex flex-wrap gap-1.5"><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">Python</span><span class="border border-(--color-border) px-1.5 py-0.5 font-mono text-[9px] text-(--color-text-dim)">Docker</span></div><span class="font-mono text-[10px] text-(--color-accent)">Source ↗</span></a></div></div></section><section id="compromis" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">12</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Compromis</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><ul class="max-w-[640px] space-y-2"><li class="flex gap-3 text-sm leading-relaxed text-(--color-text-muted)"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-(--color-accent)" aria-hidden="true"></span><span class="text-pretty">Nécessite SQLAlchemy 2.0+ (non compatible avec les anciens modèles)</span></li><li class="flex gap-3 text-sm leading-relaxed text-(--color-text-muted)"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-(--color-accent)" aria-hidden="true"></span><span class="text-pretty">La compilation de schéma ajoute une étape de construction par rapport à la migration d&#39;exécution</span></li><li class="flex gap-3 text-sm leading-relaxed text-(--color-text-muted)"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-(--color-accent)" aria-hidden="true"></span><span class="text-pretty">L’approche déclarative signifie moins de contrôle sur l’ordre des migrations</span></li></ul></section></div></div></div><!-- Prev / next --><nav aria-label="Navigation entre projets" class="border-t border-(--color-border-subtle)"><div class="mx-auto grid w-[85%] md:w-[72%] xl:w-[66%] sm:grid-cols-2"><a href="/fr/work/eclipse" class="group flex flex-col gap-1 border-b border-(--color-border-subtle) py-6 sm:border-b-0 sm:border-r sm:pr-6"><span class="font-mono text-[9px] uppercase tracking-[0.16em] text-(--color-text-dim)">← Précédent</span><span class="font-[family-name:var(--font-display)] text-xl font-bold uppercase tracking-wide text-(--color-text-muted) transition-colors duration-100 group-hover:text-(--color-accent)">eclipse</span></a><a href="/fr/work/trustsight" class="group flex flex-col items-start gap-1 py-6 sm:items-end sm:pl-6"><span class="font-mono text-[9px] uppercase tracking-[0.16em] text-(--color-text-dim)">Suivant →</span><span class="font-[family-name:var(--font-display)] text-xl font-bold uppercase tracking-wide text-(--color-text-muted) transition-colors duration-100 group-hover:text-(--color-accent)">TrustSight</span></a></div></nav><script data-astro-rerun>
+      (function () {
+        var nodes = document.querySelectorAll('[data-release-repo]');
+        for (var i = 0; i < nodes.length; i++) {
+          var node = nodes[i];
+          if (node.dataset.releaseBound) continue;
+          node.dataset.releaseBound = '1';
+          var repo = node.dataset.releaseRepo;
+          fetch('/api/katib?endpoint=latest-release&repo=' + encodeURIComponent(repo))
+            .then(function (response) {
+              if (!response.ok) throw new Error('Request failed');
+              return response.json();
+            })
+            .then(function (data) {
+              if (data && data.tag) node.textContent = data.tag;
+            })
+            .catch(function () {});
+        }
+      })();
+    </script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","@id":"https://emiliano-go.com/fr/work/dbwarden/#software","name":"DBWarden","description":"Compilateur de schémas déclaratifs pour SQLAlchemy. SQL et rollbacks déterministes, génération hors ligne en CI et analyse d'impact.","codeRepository":"https://github.com/dbwarden-org/dbwarden","programmingLanguage":["Python 3.12+"],"keywords":"Python 3.12+, SQLAlchemy 2.0, PostgreSQL, MySQL, MariaDB, SQLite, ClickHouse","license":"https://opensource.org/licenses/MIT","author":{"@id":"https://emiliano-go.com/#person"},"dateModified":"2026-11-18"}</script></main><footer class="py-8 border-t border-(--color-border-subtle)"><div class="mx-auto w-[85%] md:w-[60%] max-w-none min-w-0"><div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4"><div><p class="text-sm text-(--color-text-head) mb-1">Emiliano G.O.</p><p class="text-xs font-mono text-(--color-text-dim)">Systèmes / Backend / Ingénierie des données</p></div><div class="flex flex-wrap gap-3"><a href="https://github.com/emiliano-go" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100">GitHub ↗</a><a href="https://www.linkedin.com/in/emiliano-go" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100">LinkedIn ↗</a><a href="https://blog.emiliano-go.com" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100">Blog ↗</a></div></div><p class="text-xs font-mono text-(--color-text-dim) mt-6">© 2026 Emiliano G.O.</p></div></footer></div><script>
+      (function () {
+        if (window.__astroEmailToast) return;
+        window.__astroEmailToast = true;
+
+        function copyText(text, done) {
+          function fallback() {
+            var area = document.createElement('textarea');
+            area.value = text;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.top = '-1000px';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            var ok = false;
+            try {
+              ok = document.execCommand('copy');
+            } catch (error) {
+              ok = false;
+            }
+            document.body.removeChild(area);
+            done(ok);
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(function () {
+              done(true);
+            }, fallback);
+          } else {
+            fallback();
+          }
+        }
+
+        function showToast(email, ok) {
+          var toast = document.getElementById('copy-email-toast');
+          if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'copy-email-toast';
+            toast.className = 'copy-toast fixed bottom-4 left-4 right-4 z-[60] flex items-start gap-3 border border-(--color-border-subtle) border-l-2 bg-(--color-surface)/85 backdrop-blur-md px-4 py-3 text-xs text-(--color-text-muted) shadow-lg sm:bottom-6 sm:left-auto sm:right-6 sm:max-w-[380px]';
+            toast.style.borderLeftColor = 'var(--color-accent)';
+            toast.setAttribute('role', 'status');
+            toast.setAttribute('aria-live', 'polite');
+            toast.innerHTML = '<p class="min-w-0 flex-1 break-all"><span data-toast-label></span> <span class="font-mono text-(--color-text-bright)" data-toast-email></span></p>'
+              + '<button type="button" data-toast-close class="shrink-0 cursor-pointer text-(--color-text-dim) transition-colors duration-150 hover:text-(--color-text-bright)">'
+              + '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>'
+              + '</button>';
+            document.body.appendChild(toast);
+            toast.querySelector('[data-toast-close]').addEventListener('click', function () {
+              toast.remove();
+            });
+          }
+
+          var copiedLabel = document.body.getAttribute('data-copied-label') || '';
+          var failedLabel = document.body.getAttribute('data-copy-failed-label') || '';
+          var closeLabel = document.body.getAttribute('data-close-label') || '';
+          toast.querySelector('[data-toast-label]').textContent = ok ? copiedLabel : failedLabel;
+          var closeButton = toast.querySelector('[data-toast-close]');
+          if (closeButton && closeLabel) closeButton.setAttribute('aria-label', closeLabel);
+          toast.querySelector('[data-toast-email]').textContent = email;
+          var close = toast.querySelector('[data-toast-close]');
+          if (close) close.focus({ preventScroll: true });
+        }
+
+        document.addEventListener('click', function (event) {
+          var target = event.target instanceof Element ? event.target.closest('[data-copy-email-token]') : null;
+          if (!target) return;
+          var token = target.getAttribute('data-copy-email-token') || '';
+          if (!token) return;
+          var email = '';
+          try {
+            email = atob(token);
+          } catch (error) {
+            return;
+          }
+          if (!email) return;
+          event.preventDefault();
+          copyText(email, function (ok) {
+            showToast(email, ok);
+          });
+        });
+      })();
+    </script><!-- WebMCP: expose the site's read-only actions to browser agents. The API is
+         feature-detected (document.modelContext, older builds navigator.modelContext);
+         nothing runs when it is absent. Data comes from /mcp/catalog.json and
+         /llms.txt, the same sources the MCP endpoint uses. --><script>
+      (function () {
+        var mc = (typeof document !== 'undefined' && document.modelContext)
+          || (typeof navigator !== 'undefined' && navigator.modelContext);
+        if (!mc || typeof mc.registerTool !== 'function') return;
+        if (window.__webmcpRegistered) return;
+        window.__webmcpRegistered = true;
+
+        // One signal for the page lifetime (it unregisters the tools when the page
+        // goes away) combined with a per-request deadline via AbortSignal.any.
+        var lifetime = typeof AbortController === 'function' ? new AbortController() : null;
+        if (lifetime) {
+          window.addEventListener('pagehide', function () {
+            lifetime.abort(new DOMException('Page hidden', 'AbortError'));
+          }, { once: true });
+        }
+        var lang = document.documentElement.lang || 'en';
+        var SECTIONS = ['work', 'about', 'engineering', 'studies', 'opensource', 'references'];
+
+        function requestSignal(ms) {
+          if (!lifetime) return AbortSignal.timeout(ms);
+          return AbortSignal.any([lifetime.signal, AbortSignal.timeout(ms)]);
+        }
+
+        function failure(error) {
+          return { ok: false, error: String((error && error.message) || error || 'unknown error') };
+        }
+
+        function register(tool) {
+          function fallback() {
+            try {
+              Promise.resolve(mc.registerTool(tool)).catch(function () {});
+            } catch (error) {}
+          }
+          try {
+            var result = lifetime ? mc.registerTool(tool, { signal: lifetime.signal }) : mc.registerTool(tool);
+            if (result && typeof result.catch === 'function') result.catch(fallback);
+          } catch (error) {
+            fallback();
+          }
+        }
+
+        function catalog() {
+          return fetch('/mcp/catalog.json', {
+            headers: { Accept: 'application/json' },
+            signal: requestSignal(5000)
+          })
+            .then(function (response) {
+              if (!response.ok) throw new Error('catalog request failed: HTTP ' + response.status);
+              return response.json();
+            })
+            .catch(function (error) {
+              throw new Error('Could not load /mcp/catalog.json', { cause: error });
+            });
+        }
+
+        register({
+          name: 'go_to_section',
+          description: 'Scroll the landing page to one section: work, about, engineering, studies, opensource or references.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              section: { type: 'string', enum: SECTIONS, description: 'Section id to scroll to.' }
+            },
+            required: ['section'],
+            additionalProperties: false
+          },
+          execute: function (args) {
+            var section = args && args.section;
+            if (SECTIONS.indexOf(section) === -1) return { ok: false, error: 'Unknown section: ' + section };
+            var target = document.getElementById(section);
+            if (!target) {
+              location.href = '/' + lang + '/#' + section;
+              return { ok: true, navigated: true, url: location.href };
+            }
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            history.replaceState(null, '', '#' + section);
+            return { ok: true, section: section };
+          }
+        });
+
+        register({
+          name: 'list_projects',
+          description: 'List every featured case study and secondary package with its id, name and canonical URL.',
+          inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+          execute: function () {
+            return catalog().then(function (data) {
+              return {
+                ok: true,
+                count: data.projects.length,
+                projects: data.projects.map(function (project) {
+                  return { id: project.id, name: project.name, url: project.url || null, tier: project.tier };
+                })
+              };
+            }).catch(failure);
+          }
+        });
+
+        register({
+          name: 'open_project',
+          description: 'Navigate to the case study of one project, by id or name (for example "trustsight").',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              id: { type: 'string', description: 'Project id, e.g. "trustsight".' }
+            },
+            required: ['id'],
+            additionalProperties: false
+          },
+          execute: function (args) {
+            var wanted = String((args && args.id) || '').trim().toLowerCase();
+            if (!wanted) return { ok: false, error: 'Missing required argument "id".' };
+            return catalog().then(function (data) {
+              var project = data.projects.find(function (item) {
+                return item.id.toLowerCase() === wanted || item.name.toLowerCase() === wanted;
+              });
+              if (!project) return { ok: false, error: 'No project with id ' + wanted };
+              if (!project.url) return { ok: false, error: project.name + ' has no case study page', links: project.links };
+              location.href = project.url;
+              return { ok: true, navigated: true, url: project.url };
+            }).catch(failure);
+          }
+        });
+
+        register({
+          name: 'read_summary',
+          description: 'Return the site summary an agent should read first (llms.txt), with the canonical URLs of the main sections.',
+          inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+          execute: function () {
+            return fetch('/llms.txt', {
+              headers: { Accept: 'text/plain' },
+              signal: requestSignal(5000)
+            })
+              .then(function (response) {
+                if (!response.ok) throw new Error('llms.txt request failed: HTTP ' + response.status);
+                return response.text();
+              })
+              .then(function (text) {
+                return { ok: Boolean(text), url: location.origin + '/llms.txt', text: text };
+              })
+              .catch(failure);
+          }
+        });
+      })();
+    </script></body></html>

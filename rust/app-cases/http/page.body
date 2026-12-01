@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0a0c0e"><link rel="manifest" href="/site.webmanifest"><link rel="preload" href="/_astro/barlow-condensed-latin-700-normal.v1xN8_Wq.69fa7164.woff2" as="font" type="font/woff2" crossorigin><link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt"><link rel="alternate" type="text/markdown" href="/index.md" title="Markdown"><link rel="ai-catalog" href="/.well-known/ai-catalog.json"><link rel="api-catalog" href="/.well-known/api-catalog"><link rel="service-doc" type="text/markdown" href="/api.md"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><title>Emiliano G.O. &gt; Systems &amp; Infrastructure Engineer</title><meta name="description" content="Systems and infrastructure engineer building reliable data, database, and security tooling. Based in Montevideo, Uruguay."><link rel="canonical" href="https://emiliano-go.com/"><meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"><!-- hreflang alternates --><link rel="alternate" hreflang="en" href="https://emiliano-go.com/en/"><link rel="alternate" hreflang="es" href="https://emiliano-go.com/es/"><link rel="alternate" hreflang="fr" href="https://emiliano-go.com/fr/"><link rel="alternate" hreflang="x-default" href="https://emiliano-go.com/"><meta property="og:type" content="website"><meta property="og:title" content="Emiliano G.O. > Systems &amp; Infrastructure Engineer"><meta property="og:description" content="Systems and infrastructure engineer building reliable data, database, and security tooling. Based in Montevideo, Uruguay."><meta property="og:url" content="https://emiliano-go.com/"><meta property="og:image" content="https://emiliano-go.com/og-image.png"><meta property="og:image:alt" content="Emiliano G.O. - portfolio preview card"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="Emiliano G.O."><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="fr_FR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Emiliano G.O. > Systems &amp; Infrastructure Engineer"><meta name="twitter:description" content="Systems and infrastructure engineer building reliable data, database, and security tooling. Based in Montevideo, Uruguay."><meta name="twitter:image" content="https://emiliano-go.com/og-image.png"><meta name="twitter:site" content="@emiliano_gando"><meta name="twitter:creator" content="@emiliano_gando"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","description":"Systems and infrastructure engineer building reliable data, database, and security tooling. Based in Montevideo, Uruguay.","image":"https://emiliano-go.com/og-image.png","name":"Emiliano G.O. > Systems & Infrastructure Engineer","publisher":{"@id":"https://emiliano-go.com/#person"},"url":"https://emiliano-go.com/","@id":"https://emiliano-go.com/#website","inLanguage":"en"},{"@context":"https://schema.org","@type":"Person","name":"Emiliano Gandini Outeda","givenName":"Emiliano","familyName":"Gandini Outeda","jobTitle":"Systems & Infrastructure Engineer","url":"https://emiliano-go.com/","image":"https://emiliano-go.com/og-image.png","sameAs":["https://github.com/emiliano-go","https://www.linkedin.com/in/emiliano-go"],"knowsAbout":["Distributed systems","Database internals","Developer tooling","Security engineering","Data engineering"],"worksFor":{"@type":"Organization","name":"Independent"},"alumniOf":{"@type":"EducationalOrganization","name":"Universidad de la Republica"},"address":{"@type":"PostalAddress","addressLocality":"Montevideo","addressCountry":"UY"},"@id":"https://emiliano-go.com/#person"},{"@context":"https://schema.org","@type":"WebPage","@id":"https://emiliano-go.com/#webpage","url":"https://emiliano-go.com/","inLanguage":"en","isPartOf":{"@id":"https://emiliano-go.com/#website"},"publisher":{"@id":"https://emiliano-go.com/#person"},"author":{"@id":"https://emiliano-go.com/#person"},"dateModified":"2026-11-18"}]</script><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="preconnect" href="https://challenges.cloudflare.com"><link rel="preconnect" href="https://blog.emiliano-go.com"><script>
+      (function() {
+        var stored = localStorage.getItem('theme');
+        var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+        if (stored === 'light' || (!stored && prefersLight)) {
+          document.documentElement.classList.add('light');
+        } else {
+          document.documentElement.classList.remove('light');
+        }
+        var a11y = localStorage.getItem('a11y');
+        if (a11y) {
+          try {
+            var s = JSON.parse(a11y);
+            if (s.contrast === 'high') document.documentElement.setAttribute('data-contrast', 'high');
+            if (s.fontsize === 'large' || s.fontsize === 'xlarge') document.documentElement.setAttribute('data-fontsize', s.fontsize);
+          } catch(e) {}
+        }
+        // Remember the effective language: the edge redirect on /, /projects and
+        // /about honours this cookie over Accept-Language, so an explicit choice
+        // through the switcher is never overridden by a guessed locale.
+        function syncLangCookie() {
+          try {
+            document.cookie = 'lang=' + (document.documentElement.lang || 'en')
+              + '; path=/; max-age=31536000; samesite=lax';
+          } catch (e) {}
+        }
+        syncLangCookie();
+        document.addEventListener('astro:page-load', syncLangCookie);
+        if (!window.__astroThemeInit) {
+          window.__astroThemeInit = true;
+          document.addEventListener('astro:page-load', function() {
+            var stored = localStorage.getItem('theme');
+            var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+            if (stored === 'light' || (!stored && prefersLight)) {
+              document.documentElement.classList.add('light');
+            } else {
+              document.documentElement.classList.remove('light');
+            }
+            var a11y = localStorage.getItem('a11y');
+            if (a11y) {
+              try {
+                var s = JSON.parse(a11y);
+                if (s.contrast === 'high') document.documentElement.setAttribute('data-contrast', 'high');
+                if (s.fontsize === 'large' || s.fontsize === 'xlarge') document.documentElement.setAttribute('data-fontsize', s.fontsize);
+              } catch(e) {}
+            }
+          });
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/Layout.EItZR3Ib.410d902a.css"></head><body class="bg-(--color-bg) font-[family-name:var(--font-body)] text-(--color-text-base) antialiased" data-copied-label="Copied email:" data-copy-failed-label="Copy failed:" data-close-label="Close"><a class="skip-link" href="#main">Skip to content</a><div id="i18n-wrapper" class="i18n-show"><script>
+    (function () {
+      var stored = localStorage.getItem('lang');
+      var browser = (navigator.language || '').slice(0, 2);
+      var lang = stored || (browser === 'es' || browser === 'fr' ? browser : 'en');
+      location.replace('/' + lang + location.search + location.hash);
+    })();
+  </script><main id="main" class="min-h-[100svh] flex items-center justify-center py-16"><div class="mx-auto w-[85%] md:w-[60%] max-w-none min-w-0 text-center"><p class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-accent) mb-6">EMILIANO G.O.</p><h1 class="font-[family-name:var(--font-display)] text-[clamp(32px,7vw,64px)] font-bold uppercase leading-[0.92] tracking-wide text-(--color-text-head) mb-5">Emiliano G.O. &gt; Systems &amp; Infrastructure Engineer</h1><p class="text-sm leading-relaxed text-(--color-text-muted) max-w-[520px] mx-auto mb-10">Systems and infrastructure engineer building reliable data, database, and security tooling. Based in Montevideo, Uruguay.</p><nav aria-label="Choose a language"><ul class="flex flex-wrap items-center justify-center gap-3 list-none"><li><a href="/en" hreflang="en" lang="en" class="inline-flex items-center min-h-[44px] px-5 py-2 text-sm tracking-wide border border-(--color-border) rounded text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100">English</a></li><li><a href="/es" hreflang="es" lang="es" class="inline-flex items-center min-h-[44px] px-5 py-2 text-sm tracking-wide border border-(--color-border) rounded text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100">Español</a></li><li><a href="/fr" hreflang="fr" lang="fr" class="inline-flex items-center min-h-[44px] px-5 py-2 text-sm tracking-wide border border-(--color-border) rounded text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100">Français</a></li></ul></nav></div></main></div><script>
+      (function () {
+        if (window.__astroEmailToast) return;
+        window.__astroEmailToast = true;
+
+        function copyText(text, done) {
+          function fallback() {
+            var area = document.createElement('textarea');
+            area.value = text;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.top = '-1000px';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            var ok = false;
+            try {
+              ok = document.execCommand('copy');
+            } catch (error) {
+              ok = false;
+            }
+            document.body.removeChild(area);
+            done(ok);
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(function () {
+              done(true);
+            }, fallback);
+          } else {
+            fallback();
+          }
+        }
+
+        function showToast(email, ok) {
+          var toast = document.getElementById('copy-email-toast');
+          if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'copy-email-toast';
+            toast.className = 'copy-toast fixed bottom-4 left-4 right-4 z-[60] flex items-start gap-3 border border-(--color-border-subtle) border-l-2 bg-(--color-surface)/85 backdrop-blur-md px-4 py-3 text-xs text-(--color-text-muted) shadow-lg sm:bottom-6 sm:left-auto sm:right-6 sm:max-w-[380px]';
+            toast.style.borderLeftColor = 'var(--color-accent)';
+            toast.setAttribute('role', 'status');
+            toast.setAttribute('aria-live', 'polite');
+            toast.innerHTML = '<p class="min-w-0 flex-1 break-all"><span data-toast-label></span> <span class="font-mono text-(--color-text-bright)" data-toast-email></span></p>'
+              + '<button type="button" data-toast-close class="shrink-0 cursor-pointer text-(--color-text-dim) transition-colors duration-150 hover:text-(--color-text-bright)">'
+              + '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>'
+              + '</button>';
+            document.body.appendChild(toast);
+            toast.querySelector('[data-toast-close]').addEventListener('click', function () {
+              toast.remove();
+            });
+          }
+
+          var copiedLabel = document.body.getAttribute('data-copied-label') || '';
+          var failedLabel = document.body.getAttribute('data-copy-failed-label') || '';
+          var closeLabel = document.body.getAttribute('data-close-label') || '';
+          toast.querySelector('[data-toast-label]').textContent = ok ? copiedLabel : failedLabel;
+          var closeButton = toast.querySelector('[data-toast-close]');
+          if (closeButton && closeLabel) closeButton.setAttribute('aria-label', closeLabel);
+          toast.querySelector('[data-toast-email]').textContent = email;
+          var close = toast.querySelector('[data-toast-close]');
+          if (close) close.focus({ preventScroll: true });
+        }
+
+        document.addEventListener('click', function (event) {
+          var target = event.target instanceof Element ? event.target.closest('[data-copy-email-token]') : null;
+          if (!target) return;
+          var token = target.getAttribute('data-copy-email-token') || '';
+          if (!token) return;
+          var email = '';
+          try {
+            email = atob(token);
+          } catch (error) {
+            return;
+          }
+          if (!email) return;
+          event.preventDefault();
+          copyText(email, function (ok) {
+            showToast(email, ok);
+          });
+        });
+      })();
+    </script><!-- WebMCP: expose the site's read-only actions to browser agents. The API is
+         feature-detected (document.modelContext, older builds navigator.modelContext);
+         nothing runs when it is absent. Data comes from /mcp/catalog.json and
+         /llms.txt, the same sources the MCP endpoint uses. --><script>
+      (function () {
+        var mc = (typeof document !== 'undefined' && document.modelContext)
+          || (typeof navigator !== 'undefined' && navigator.modelContext);
+        if (!mc || typeof mc.registerTool !== 'function') return;
+        if (window.__webmcpRegistered) return;
+        window.__webmcpRegistered = true;
+
+        // One signal for the page lifetime (it unregisters the tools when the page
+        // goes away) combined with a per-request deadline via AbortSignal.any.
+        var lifetime = typeof AbortController === 'function' ? new AbortController() : null;
+        if (lifetime) {
+          window.addEventListener('pagehide', function () {
+            lifetime.abort(new DOMException('Page hidden', 'AbortError'));
+          }, { once: true });
+        }
+        var lang = document.documentElement.lang || 'en';
+        var SECTIONS = ['work', 'about', 'engineering', 'studies', 'opensource', 'references'];
+
+        function requestSignal(ms) {
+          if (!lifetime) return AbortSignal.timeout(ms);
+          return AbortSignal.any([lifetime.signal, AbortSignal.timeout(ms)]);
+        }
+
+        function failure(error) {
+          return { ok: false, error: String((error && error.message) || error || 'unknown error') };
+        }
+
+        function register(tool) {
+          function fallback() {
+            try {
+              Promise.resolve(mc.registerTool(tool)).catch(function () {});
+            } catch (error) {}
+          }
+          try {
+            var result = lifetime ? mc.registerTool(tool, { signal: lifetime.signal }) : mc.registerTool(tool);
+            if (result && typeof result.catch === 'function') result.catch(fallback);
+          } catch (error) {
+            fallback();
+          }
+        }
+
+        function catalog() {
+          return fetch('/mcp/catalog.json', {
+            headers: { Accept: 'application/json' },
+            signal: requestSignal(5000)
+          })
+            .then(function (response) {
+              if (!response.ok) throw new Error('catalog request failed: HTTP ' + response.status);
+              return response.json();
+            })
+            .catch(function (error) {
+              throw new Error('Could not load /mcp/catalog.json', { cause: error });
+            });
+        }
+
+        register({
+          name: 'go_to_section',
+          description: 'Scroll the landing page to one section: work, about, engineering, studies, opensource or references.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              section: { type: 'string', enum: SECTIONS, description: 'Section id to scroll to.' }
+            },
+            required: ['section'],
+            additionalProperties: false
+          },
+          execute: function (args) {
+            var section = args && args.section;
+            if (SECTIONS.indexOf(section) === -1) return { ok: false, error: 'Unknown section: ' + section };
+            var target = document.getElementById(section);
+            if (!target) {
+              location.href = '/' + lang + '/#' + section;
+              return { ok: true, navigated: true, url: location.href };
+            }
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            history.replaceState(null, '', '#' + section);
+            return { ok: true, section: section };
+          }
+        });
+
+        register({
+          name: 'list_projects',
+          description: 'List every featured case study and secondary package with its id, name and canonical URL.',
+          inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+          execute: function () {
+            return catalog().then(function (data) {
+              return {
+                ok: true,
+                count: data.projects.length,
+                projects: data.projects.map(function (project) {
+                  return { id: project.id, name: project.name, url: project.url || null, tier: project.tier };
+                })
+              };
+            }).catch(failure);
+          }
+        });
+
+        register({
+          name: 'open_project',
+          description: 'Navigate to the case study of one project, by id or name (for example "trustsight").',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              id: { type: 'string', description: 'Project id, e.g. "trustsight".' }
+            },
+            required: ['id'],
+            additionalProperties: false
+          },
+          execute: function (args) {
+            var wanted = String((args && args.id) || '').trim().toLowerCase();
+            if (!wanted) return { ok: false, error: 'Missing required argument "id".' };
+            return catalog().then(function (data) {
+              var project = data.projects.find(function (item) {
+                return item.id.toLowerCase() === wanted || item.name.toLowerCase() === wanted;
+              });
+              if (!project) return { ok: false, error: 'No project with id ' + wanted };
+              if (!project.url) return { ok: false, error: project.name + ' has no case study page', links: project.links };
+              location.href = project.url;
+              return { ok: true, navigated: true, url: project.url };
+            }).catch(failure);
+          }
+        });
+
+        register({
+          name: 'read_summary',
+          description: 'Return the site summary an agent should read first (llms.txt), with the canonical URLs of the main sections.',
+          inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+          execute: function () {
+            return fetch('/llms.txt', {
+              headers: { Accept: 'text/plain' },
+              signal: requestSignal(5000)
+            })
+              .then(function (response) {
+                if (!response.ok) throw new Error('llms.txt request failed: HTTP ' + response.status);
+                return response.text();
+              })
+              .then(function (text) {
+                return { ok: Boolean(text), url: location.origin + '/llms.txt', text: text };
+              })
+              .catch(failure);
+          }
+        });
+      })();
+    </script></body></html>

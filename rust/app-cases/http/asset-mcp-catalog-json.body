@@ -1,0 +1,738 @@
+{
+  "site": "https://emiliano-go.com",
+  "generatedFrom": "src/data/projects.ts, src/data/catalog.ts",
+  "profile": {
+    "name": "Emiliano G.O.",
+    "role": "Systems & Infrastructure Engineer",
+    "location": "Montevideo, Uruguay",
+    "languages": [
+      "Spanish (native)",
+      "English (fluent)",
+      "French (working)"
+    ],
+    "links": [
+      {
+        "label": "Portfolio",
+        "href": "https://emiliano-go.com/"
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com/emiliano-go"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/emiliano-go"
+      },
+      {
+        "label": "Blog",
+        "href": "https://blog.emiliano-go.com/"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "dbwarden",
+      "name": "DBWarden",
+      "category": "Database infrastructure",
+      "summary": "Declarative schema compiler that derives deterministic database migrations from SQLAlchemy models.",
+      "stack": [
+        "Python 3.12+",
+        "SQLAlchemy 2.0",
+        "PostgreSQL",
+        "MySQL",
+        "MariaDB",
+        "SQLite",
+        "ClickHouse"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/dbwarden-org/dbwarden"
+        },
+        {
+          "label": "Docs",
+          "href": "https://docs.dbwarden.org"
+        },
+        {
+          "label": "PyPI",
+          "href": "https://pypi.org/project/dbwarden/"
+        },
+        {
+          "label": "Harness",
+          "href": "https://harness.dbwarden.org"
+        }
+      ],
+      "url": "https://emiliano-go.com/en/work/dbwarden/",
+      "tier": "featured"
+    },
+    {
+      "id": "trustsight",
+      "name": "TrustSight",
+      "category": "Security · Static analysis",
+      "summary": "Evidence-driven security analysis for AUR packages. It never executes code, never fetches sources, and fails closed when coverage is incomplete.",
+      "stack": [
+        "Python 3.11+",
+        "Arch Linux",
+        "SQLite",
+        "Ed25519",
+        "libgit2"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/trustsight"
+        },
+        {
+          "label": "Docs",
+          "href": "https://docs.trustsight.org"
+        },
+        {
+          "label": "trustsight.org",
+          "href": "https://trustsight.org"
+        },
+        {
+          "label": "Watcher",
+          "href": "https://watcher.trustsight.org"
+        },
+        {
+          "label": "Harness",
+          "href": "https://harness.trustsight.org"
+        },
+        {
+          "label": "PyPI",
+          "href": "https://pypi.org/project/trustsight/"
+        }
+      ],
+      "url": "https://emiliano-go.com/en/work/trustsight/",
+      "tier": "featured"
+    },
+    {
+      "id": "rypipe",
+      "name": "rypipe",
+      "category": "Data · Ingestion framework",
+      "summary": "Reusable ingestion framework. Rust core, Python bindings. Add a new format by implementing two traits.",
+      "stack": [
+        "Rust 1.78+",
+        "Python 3.10+",
+        "PyO3",
+        "Apache Arrow",
+        "mmap"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/rypipe"
+        },
+        {
+          "label": "Docs",
+          "href": "https://rypipe.emiliano-go.com"
+        },
+        {
+          "label": "PyPI",
+          "href": "https://pypi.org/project/rypipe/"
+        },
+        {
+          "label": "crxml",
+          "href": "https://github.com/emiliano-go/crxml"
+        }
+      ],
+      "url": "https://emiliano-go.com/en/work/rypipe/",
+      "tier": "featured"
+    },
+    {
+      "id": "kestrel",
+      "name": "Kestrel",
+      "category": "Linux distribution · Desktop systems",
+      "summary": "Standalone Arch-based Linux distribution with Hyprland + Quickshell and a kernel-level per-task scheduling bridge.",
+      "stack": [
+        "Arch Linux",
+        "Hyprland",
+        "Quickshell",
+        "sched_ext",
+        "Btrfs",
+        "Shell"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/kestrel-distro/kestrel"
+        },
+        {
+          "label": "ISO",
+          "href": "https://github.com/kestrel-distro/iso"
+        },
+        {
+          "label": "Kernel",
+          "href": "https://github.com/kestrel-distro/kernel"
+        },
+        {
+          "label": "Docs",
+          "href": "https://github.com/kestrel-distro/docs"
+        }
+      ],
+      "url": "https://emiliano-go.com/en/work/kestrel/",
+      "tier": "featured"
+    },
+    {
+      "id": "postal",
+      "name": "postal",
+      "category": "Native desktop · Messaging protocol",
+      "summary": "A standalone native WhatsApp client that speaks the multi-device protocol directly. No webview, no forced history download.",
+      "stack": [
+        "Rust",
+        "Tauri 2",
+        "Svelte 5",
+        "SQLite",
+        "MIT"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/postal"
+        },
+        {
+          "label": "Release v0.1.0",
+          "href": "https://github.com/emiliano-go/postal/releases/tag/v0.1.0"
+        }
+      ],
+      "url": "https://emiliano-go.com/en/work/postal/",
+      "tier": "featured"
+    },
+    {
+      "id": "neurafly",
+      "name": "neurafly",
+      "category": "Terminal audio · Computational neuroscience",
+      "summary": "Real audio in, real neurons firing, real time. A terminal visualizer wired to the actual FlyWire whole-brain connectome.",
+      "stack": [
+        "Rust",
+        "TUI / Braille",
+        "Audio DSP",
+        "FlyWire Connectome",
+        "MIT"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/neurafly"
+        },
+        {
+          "label": "crates.io",
+          "href": "https://crates.io/crates/neurafly"
+        },
+        {
+          "label": "AUR",
+          "href": "https://aur.archlinux.org/packages/neurafly"
+        }
+      ],
+      "url": "https://emiliano-go.com/en/work/neurafly/",
+      "tier": "featured"
+    },
+    {
+      "id": "easeo",
+      "name": "easeo",
+      "category": "SEO metadata · Multi-language SDK",
+      "summary": "A deterministic SEO metadata generator: one Rust core with Python, Node.js, and Rust APIs.",
+      "stack": [
+        "Rust core",
+        "Python",
+        "Node.js",
+        "JSON-LD",
+        "MIT"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/easeo"
+        },
+        {
+          "label": "Docs",
+          "href": "https://easeo.emiliano-go.com/"
+        },
+        {
+          "label": "PyPI",
+          "href": "https://pypi.org/project/easeo/"
+        },
+        {
+          "label": "npm",
+          "href": "https://www.npmjs.com/package/@easeo/core"
+        },
+        {
+          "label": "crates.io",
+          "href": "https://crates.io/crates/easeo-core"
+        }
+      ],
+      "url": "https://emiliano-go.com/en/work/easeo/",
+      "tier": "featured"
+    },
+    {
+      "id": "clickvault",
+      "name": "ClickVault",
+      "category": "Security · Vault plugin",
+      "summary": "HashiCorp Vault database secrets engine plugin for ClickHouse. Dynamic credentials, password rotation, cluster-aware DDL.",
+      "stack": [
+        "Go 1.26+",
+        "Vault SDK",
+        "ClickHouse",
+        "Database secrets"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/clickvault"
+        }
+      ],
+      "url": "https://emiliano-go.com/en/work/clickvault/",
+      "tier": "featured"
+    },
+    {
+      "id": "dsig",
+      "name": "dsig",
+      "category": "Security · Cryptography",
+      "summary": "GPG message signing for Vencord / Vesktop. Authorship attestation for every message.",
+      "stack": [
+        "TypeScript",
+        "GPG / OpenPGP",
+        "Vencord",
+        "Discord"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/dsig"
+        }
+      ],
+      "url": "https://emiliano-go.com/en/work/dsig/",
+      "tier": "featured"
+    },
+    {
+      "id": "xmlstreamer-ng",
+      "name": "xmlstreamer-ng",
+      "category": "Data · XML streaming",
+      "summary": "Fault-isolating XML feed streamer built on rypipe, adapted from carlosplanchon/xmlstreamer. Bounded memory, conservative recovery, explicit partial failures.",
+      "stack": [
+        "Python 3.11+",
+        "Rust (rypipe-core)",
+        "Apache Arrow",
+        "PyO3"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/xmlstreamer-ng"
+        },
+        {
+          "label": "PyPI",
+          "href": "https://pypi.org/project/xmlstreamer-ng/"
+        },
+        {
+          "label": "rypipe",
+          "href": "https://github.com/emiliano-go/rypipe"
+        }
+      ],
+      "url": "https://emiliano-go.com/en/work/xmlstreamer-ng/",
+      "tier": "featured"
+    },
+    {
+      "id": "eclipse",
+      "name": "eclipse",
+      "category": "ML · Distillation research",
+      "summary": "Byte-level distillation rig for Ornith 1.5 9B. Exact EOT targets, a 48M byte student, and a reproducible feasibility study.",
+      "stack": [
+        "Python",
+        "PyTorch",
+        "llama.cpp",
+        "CUDA"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/eclipse"
+        }
+      ],
+      "url": "https://emiliano-go.com/en/work/eclipse/",
+      "tier": "featured"
+    },
+    {
+      "id": "crxml",
+      "name": "crxml",
+      "category": "Package",
+      "summary": "Crystal Reports XML parser built on the rypipe engine. 184 Python tests + 63 Rust tests, differential testing, bounded memory.",
+      "stack": [
+        "Rust",
+        "Python",
+        "XML",
+        "Arrow"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/crxml"
+        },
+        {
+          "label": "PyPI",
+          "href": "https://pypi.org/project/crxml/"
+        }
+      ],
+      "tier": "package"
+    },
+    {
+      "id": "schemap",
+      "name": "schemap",
+      "category": "Package",
+      "summary": "Automatic Pydantic v2 schemas from SQLAlchemy 2.0 ORM models. 149 tests, thorough edge-case coverage.",
+      "stack": [
+        "Python",
+        "Pydantic",
+        "SQLAlchemy"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/schemap"
+        },
+        {
+          "label": "PyPI",
+          "href": "https://pypi.org/project/schemap/"
+        }
+      ],
+      "tier": "package"
+    },
+    {
+      "id": "detrack",
+      "name": "detrack",
+      "category": "Package",
+      "summary": "Strip tracking parameters from URLs. 345 patterns, zero dependencies, 126 tests.",
+      "stack": [
+        "Python"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/detrack"
+        },
+        {
+          "label": "PyPI",
+          "href": "https://pypi.org/project/detrack/"
+        }
+      ],
+      "tier": "package"
+    },
+    {
+      "id": "dbwarden-harness",
+      "name": "dbwarden-harness",
+      "category": "Package",
+      "summary": "Release-certification harness across 5 databases. 189 tests, 12 suites, MCP server.",
+      "stack": [
+        "Python",
+        "Docker",
+        "Testcontainers"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/dbwarden-org/dbwarden-harness"
+        }
+      ],
+      "tier": "package"
+    },
+    {
+      "id": "vigil",
+      "name": "vigil",
+      "category": "Package",
+      "summary": "Self-hosted GitHub activity tracker. Syncs every commit into ClickHouse, serves streaks and breakdowns over a REST API.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "ClickHouse",
+        "Prefect"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/vigil"
+        }
+      ],
+      "tier": "package"
+    },
+    {
+      "id": "mapcreator",
+      "name": "mapcreator",
+      "category": "Package",
+      "summary": "Browser-based multi-floor building map editor with A* pathfinding and JSON export. React 19 + Canvas, live demo.",
+      "stack": [
+        "TypeScript",
+        "React",
+        "Canvas",
+        "A*"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/mapcreator"
+        },
+        {
+          "label": "Demo",
+          "href": "https://mapcreator.emiliano-go.com"
+        }
+      ],
+      "tier": "package"
+    },
+    {
+      "id": "acrresolv",
+      "name": "acrresolv",
+      "category": "Package",
+      "summary": "Hybrid acronym resolver: lookup + rules + T5-small fallback. 95.5% accuracy on unseen data, <1 ms rules path.",
+      "stack": [
+        "Python",
+        "T5-small",
+        "NLP"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/acrresolv"
+        },
+        {
+          "label": "PyPI",
+          "href": "https://pypi.org/project/acrresolv/"
+        }
+      ],
+      "tier": "package"
+    },
+    {
+      "id": "interferon",
+      "name": "interferon",
+      "category": "Package",
+      "summary": "Docker sidecar watcher + Python SDK: container lifecycle events become typed immune signals over HTTP SSE.",
+      "stack": [
+        "Python",
+        "Docker",
+        "SSE"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/interferon"
+        }
+      ],
+      "tier": "package"
+    },
+    {
+      "id": "tagurl",
+      "name": "tagurl",
+      "category": "Package",
+      "summary": "Natural-language query to ranked semantic tags and an SEO URL path. Design spec, implementation in progress.",
+      "stack": [
+        "Python",
+        "NLP",
+        "SEO"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/tagurl"
+        }
+      ],
+      "tier": "package"
+    },
+    {
+      "id": "lambda-compiler",
+      "name": "lambda-compiler",
+      "category": "Package",
+      "summary": "Compile Python lambdas into declarative filter specs via CPython bytecode analysis. Extracted from rypipe.",
+      "stack": [
+        "Python",
+        "Bytecode"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/lambda-compiler"
+        }
+      ],
+      "tier": "package"
+    },
+    {
+      "id": "carpricepredictor",
+      "name": "carpricepredictor",
+      "category": "Package",
+      "summary": "Linear-regression car price predictor: modular pipeline, FastAPI service, and browser front end, all containerized.",
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "FastAPI",
+        "Docker"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/carpricepredictor"
+        }
+      ],
+      "tier": "package"
+    },
+    {
+      "id": "autoimmune-disorder-prediction",
+      "name": "autoimmune-disorder-prediction",
+      "category": "Package",
+      "summary": "ML exploration of the All Autoimmune Disorder 10k dataset: reproducible ingestion/cleaning pipeline plus EDA notebooks.",
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "Jupyter",
+        "pandas"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/autoimmune-disorder-prediction"
+        }
+      ],
+      "tier": "package"
+    },
+    {
+      "id": "portable-oss",
+      "name": "portable-oss",
+      "category": "Package",
+      "summary": "Config-driven dashboard for open source projects. One TOML file drives live GitHub and package stats, themes and generated project pages.",
+      "stack": [
+        "TypeScript",
+        "Astro",
+        "TOML"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/portable-oss"
+        }
+      ],
+      "tier": "package"
+    },
+    {
+      "id": "totem",
+      "name": "totem",
+      "category": "Package",
+      "summary": "Persistent memory layer for engineering agents. MCP server + CLI for decisions, gotchas, invariants and assumptions.",
+      "stack": [
+        "Python",
+        "SQLite",
+        "MCP"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/totem"
+        }
+      ],
+      "tier": "package"
+    },
+    {
+      "id": "RBG",
+      "name": "RBG",
+      "category": "Package",
+      "summary": "Single-LLM control plane for coding agents: deterministic retrieval, verification and small learned models.",
+      "stack": [
+        "Python",
+        "libSQL",
+        "MCP"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/RBG"
+        }
+      ],
+      "tier": "package"
+    },
+    {
+      "id": "gpg-mcp",
+      "name": "gpg-mcp",
+      "category": "Package",
+      "summary": "Security-focused MCP server for GnuPG: sign, verify, encrypt, decrypt and manage keys without exposing private key material to the agent.",
+      "stack": [
+        "Python",
+        "GnuPG",
+        "MCP"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/gpg-mcp"
+        }
+      ],
+      "tier": "package"
+    },
+    {
+      "id": "hestia",
+      "name": "hestia",
+      "category": "Package",
+      "summary": "Self-hostable agentic project cockpit with persistent Totem memory.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Totem"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/hestia"
+        }
+      ],
+      "tier": "package"
+    },
+    {
+      "id": "opencode-bgj",
+      "name": "opencode-bgj",
+      "category": "Package",
+      "summary": "MCP server that gives coding agents supervised background shell jobs without blocking the turn.",
+      "stack": [
+        "TypeScript",
+        "Bun",
+        "MCP"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/opencode-bgj"
+        }
+      ],
+      "tier": "package"
+    },
+    {
+      "id": "panopticon",
+      "name": "panopticon",
+      "category": "Package",
+      "summary": "Read-only index of repositories, Git history, releases, packages and CI metadata, exposed as REST, MCP and a dashboard.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "SQLite",
+        "MCP"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/panopticon"
+        }
+      ],
+      "tier": "package"
+    },
+    {
+      "id": "laya-coding-decisions",
+      "name": "laya-coding-decisions",
+      "category": "Package",
+      "summary": "Training data and tooling for a coding-agent judge used by the Hestia decision engine.",
+      "stack": [
+        "Python",
+        "ML"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/emiliano-go/laya-coding-decisions"
+        }
+      ],
+      "tier": "package"
+    }
+  ]
+}

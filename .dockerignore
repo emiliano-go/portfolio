@@ -8,3 +8,4 @@ dist
 public/i18n
 data
 *.log
+.npmrc

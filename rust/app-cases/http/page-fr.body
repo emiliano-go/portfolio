@@ -1,0 +1,931 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0a0c0e"><link rel="manifest" href="/site.webmanifest"><link rel="preload" href="/_astro/barlow-condensed-latin-700-normal.v1xN8_Wq.69fa7164.woff2" as="font" type="font/woff2" crossorigin><link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt"><link rel="alternate" type="text/markdown" href="/fr/index.md" title="Markdown"><link rel="ai-catalog" href="/.well-known/ai-catalog.json"><link rel="api-catalog" href="/.well-known/api-catalog"><link rel="service-doc" type="text/markdown" href="/api.md"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><title>Emiliano G.O. &gt; Ingénieur Systèmes &amp; Infrastructure</title><meta name="description" content="Ingénieur systèmes et infrastructure construisant des outils fiables pour les données, les bases de données et la sécurité. Montevideo, Uruguay."><link rel="canonical" href="https://emiliano-go.com/fr/"><meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"><!-- hreflang alternates --><link rel="alternate" hreflang="en" href="https://emiliano-go.com/en/"><link rel="alternate" hreflang="es" href="https://emiliano-go.com/es/"><link rel="alternate" hreflang="fr" href="https://emiliano-go.com/fr/"><link rel="alternate" hreflang="x-default" href="https://emiliano-go.com/"><meta property="og:type" content="website"><meta property="og:title" content="Emiliano G.O. > Ingénieur Systèmes &amp; Infrastructure"><meta property="og:description" content="Ingénieur systèmes et infrastructure construisant des outils fiables pour les données, les bases de données et la sécurité. Montevideo, Uruguay."><meta property="og:url" content="https://emiliano-go.com/fr/"><meta property="og:image" content="https://emiliano-go.com/og-image.png"><meta property="og:image:alt" content="Emiliano G.O. - portfolio preview card"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="Emiliano G.O."><meta property="og:locale" content="fr_FR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="es_ES"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Emiliano G.O. > Ingénieur Systèmes &amp; Infrastructure"><meta name="twitter:description" content="Ingénieur systèmes et infrastructure construisant des outils fiables pour les données, les bases de données et la sécurité. Montevideo, Uruguay."><meta name="twitter:image" content="https://emiliano-go.com/og-image.png"><meta name="twitter:site" content="@emiliano_gando"><meta name="twitter:creator" content="@emiliano_gando"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","description":"Ingénieur systèmes et infrastructure construisant des outils fiables pour les données, les bases de données et la sécurité. Montevideo, Uruguay.","image":"https://emiliano-go.com/og-image.png","name":"Emiliano G.O. > Ingénieur Systèmes & Infrastructure","publisher":{"@id":"https://emiliano-go.com/#person"},"url":"https://emiliano-go.com/fr/","@id":"https://emiliano-go.com/#website","inLanguage":"fr"},{"@context":"https://schema.org","@type":"Person","name":"Emiliano Gandini Outeda","givenName":"Emiliano","familyName":"Gandini Outeda","jobTitle":"Ingénieur Systèmes & Infrastructure","url":"https://emiliano-go.com/","image":"https://emiliano-go.com/og-image.png","sameAs":["https://github.com/emiliano-go","https://www.linkedin.com/in/emiliano-go"],"knowsAbout":["Distributed systems","Database internals","Developer tooling","Security engineering","Data engineering"],"worksFor":{"@type":"Organization","name":"Indépendant"},"alumniOf":{"@type":"EducationalOrganization","name":"Universidad de la Republica"},"address":{"@type":"PostalAddress","addressLocality":"Montevideo","addressCountry":"UY"},"@id":"https://emiliano-go.com/#person"},{"@context":"https://schema.org","@type":"WebPage","@id":"https://emiliano-go.com/fr/#webpage","url":"https://emiliano-go.com/fr/","inLanguage":"fr","isPartOf":{"@id":"https://emiliano-go.com/#website"},"publisher":{"@id":"https://emiliano-go.com/#person"},"author":{"@id":"https://emiliano-go.com/#person"},"dateModified":"2026-11-18"}]</script><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="preconnect" href="https://challenges.cloudflare.com"><link rel="preconnect" href="https://blog.emiliano-go.com"><script>
+      (function() {
+        var stored = localStorage.getItem('theme');
+        var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+        if (stored === 'light' || (!stored && prefersLight)) {
+          document.documentElement.classList.add('light');
+        } else {
+          document.documentElement.classList.remove('light');
+        }
+        var a11y = localStorage.getItem('a11y');
+        if (a11y) {
+          try {
+            var s = JSON.parse(a11y);
+            if (s.contrast === 'high') document.documentElement.setAttribute('data-contrast', 'high');
+            if (s.fontsize === 'large' || s.fontsize === 'xlarge') document.documentElement.setAttribute('data-fontsize', s.fontsize);
+          } catch(e) {}
+        }
+        // Remember the effective language: the edge redirect on /, /projects and
+        // /about honours this cookie over Accept-Language, so an explicit choice
+        // through the switcher is never overridden by a guessed locale.
+        function syncLangCookie() {
+          try {
+            document.cookie = 'lang=' + (document.documentElement.lang || 'en')
+              + '; path=/; max-age=31536000; samesite=lax';
+          } catch (e) {}
+        }
+        syncLangCookie();
+        document.addEventListener('astro:page-load', syncLangCookie);
+        if (!window.__astroThemeInit) {
+          window.__astroThemeInit = true;
+          document.addEventListener('astro:page-load', function() {
+            var stored = localStorage.getItem('theme');
+            var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+            if (stored === 'light' || (!stored && prefersLight)) {
+              document.documentElement.classList.add('light');
+            } else {
+              document.documentElement.classList.remove('light');
+            }
+            var a11y = localStorage.getItem('a11y');
+            if (a11y) {
+              try {
+                var s = JSON.parse(a11y);
+                if (s.contrast === 'high') document.documentElement.setAttribute('data-contrast', 'high');
+                if (s.fontsize === 'large' || s.fontsize === 'xlarge') document.documentElement.setAttribute('data-fontsize', s.fontsize);
+              } catch(e) {}
+            }
+          });
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/Layout.EItZR3Ib.410d902a.css"><style>@keyframes nav-fade-in{0%{opacity:0}to{opacity:1}}#nav[data-astro-cid-wpvy4v7s]{animation:.6s ease-out .3s forwards nav-fade-in}
+#hero-ascii[data-astro-cid-ge2uvauf]{-webkit-mask-image:radial-gradient(65% 65% at 30%,#0000 0%,#000 80%);mask-image:radial-gradient(65% 65% at 30%,#0000 0%,#000 80%)}
+</style></head><body class="bg-(--color-bg) font-[family-name:var(--font-body)] text-(--color-text-base) antialiased" data-copied-label="E-mail copié :" data-copy-failed-label="Copie impossible :" data-close-label="Fermer"><a class="skip-link" href="#main">Aller au contenu</a><div id="i18n-wrapper" class="i18n-show"><header data-astro-cid-wpvy4v7s><nav id="nav" aria-label="Principal" class="fixed top-0 left-0 right-0 z-50 border-b border-transparent opacity-0" data-astro-cid-wpvy4v7s><div class="mx-auto w-[85%] md:w-[60%] max-w-none min-w-0 flex items-center justify-between py-5" data-astro-cid-wpvy4v7s><a href="/fr" class="font-[family-name:var(--font-display)] text-xl font-bold tracking-widest uppercase text-(--color-text-head)" data-astro-cid-wpvy4v7s>EMILIANO G.O.</a><ul class="hidden md:flex md:gap-5 lg:gap-7 list-none" data-astro-cid-wpvy4v7s><li data-astro-cid-wpvy4v7s><a href="/fr/about" class="text-[13px] font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>À propos</a></li><li data-astro-cid-wpvy4v7s><a href="/fr/#engineering" class="text-[13px] font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Ingénierie</a></li><li data-astro-cid-wpvy4v7s><a href="/fr/projects" class="text-[13px] font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Projets</a></li><li data-astro-cid-wpvy4v7s><a href="/fr/#studies" class="text-[13px] font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Formation</a></li><li data-astro-cid-wpvy4v7s><a href="https://github.com/emiliano-go" target="_blank" rel="noopener noreferrer" class="text-[13px] font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>GitHub</a></li><li class="flex items-center gap-2" data-astro-cid-wpvy4v7s><div class="relative" id="lang-dd-wrap" data-astro-cid-wpvy4v7s><button type="button" id="lang-dd-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-dd-desk" aria-label="Langue" class="flex items-center gap-1 px-2 py-1 border border-(--color-border) rounded text-xs font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100 cursor-pointer" data-astro-cid-wpvy4v7s>FR <span class="text-xs" aria-hidden="true" data-astro-cid-wpvy4v7s>▾</span></button><div class="absolute right-0 top-full mt-1 min-w-[68px] bg-(--color-bg) border border-(--color-border) shadow-lg opacity-0 pointer-events-none transition-opacity duration-75 z-50" id="lang-dd-desk" inert data-astro-cid-wpvy4v7s><a href="/en" hreflang="en" lang="en" aria-label="English" data-lang="en" class="block px-3 py-1.5 text-xs font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) hover:bg-(--color-border-subtle) transition-colors duration-75" data-astro-cid-wpvy4v7s>EN</a><a href="/es" hreflang="es" lang="es" aria-label="Español" data-lang="es" class="block px-3 py-1.5 text-xs font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) hover:bg-(--color-border-subtle) transition-colors duration-75" data-astro-cid-wpvy4v7s>ES</a></div></div><button id="theme-toggle-desktop" class="flex items-center px-2 py-1 border border-(--color-border) rounded text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100 cursor-pointer" aria-label="Changer de thème" data-astro-cid-wpvy4v7s><svg id="sun-icon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><circle cx="12" cy="12" r="5" data-astro-cid-wpvy4v7s></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" data-astro-cid-wpvy4v7s></path></svg><svg id="moon-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" data-astro-cid-wpvy4v7s></path></svg></button><div class="relative" id="a11y-dd-wrap" data-astro-cid-wpvy4v7s><button id="a11y-btn" class="flex items-center px-2 py-1 border border-(--color-border) rounded text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100 cursor-pointer" aria-label="Réglages d'accessibilité" aria-haspopup="true" aria-expanded="false" data-astro-cid-wpvy4v7s><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-wpvy4v7s><circle cx="12" cy="4.5" r="2.5" data-astro-cid-wpvy4v7s></circle><path d="M12 7v5m0 0l-3 7m3-7l3 7M6 10.5h12" data-astro-cid-wpvy4v7s></path></svg></button><div id="a11y-dd" class="absolute right-0 top-full mt-1 w-40 bg-(--color-bg) border border-(--color-border) shadow-lg opacity-0 pointer-events-none transition-opacity duration-75 z-50" data-astro-cid-wpvy4v7s><div class="p-2.5 space-y-2.5" data-astro-cid-wpvy4v7s><button id="a11y-toggle-contrast" class="flex items-center justify-between w-full text-xs font-mono text-(--color-text-muted) hover:text-(--color-text-bright) cursor-pointer" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>Contraste élevé</span><span id="a11y-contrast-dot" class="w-2 h-2 rounded-full bg-(--color-border)" data-astro-cid-wpvy4v7s></span></button><button id="a11y-toggle-font" class="flex items-center justify-between w-full text-xs font-mono text-(--color-text-muted) hover:text-(--color-text-bright) cursor-pointer" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>Texte plus grand</span><span id="a11y-font-dot" class="w-2 h-2 rounded-full bg-(--color-border)" data-astro-cid-wpvy4v7s></span></button></div></div></div></li></ul><div class="md:hidden flex items-center gap-2" data-astro-cid-wpvy4v7s><button id="theme-toggle-mobile" class="text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100 cursor-pointer" aria-label="Changer de thème" data-astro-cid-wpvy4v7s><svg id="sun-icon-mobile" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><circle cx="12" cy="12" r="5" data-astro-cid-wpvy4v7s></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" data-astro-cid-wpvy4v7s></path></svg><svg id="moon-icon-mobile" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" data-astro-cid-wpvy4v7s></path></svg></button><button id="a11y-btn-mobile" class="text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100 cursor-pointer" aria-label="Réglages d'accessibilité" data-astro-cid-wpvy4v7s><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-wpvy4v7s><circle cx="12" cy="4.5" r="2.5" data-astro-cid-wpvy4v7s></circle><path d="M12 7v5m0 0l-3 7m3-7l3 7M6 10.5h12" data-astro-cid-wpvy4v7s></path></svg></button><button id="menu-btn" class="flex flex-col gap-1.5 p-2 cursor-pointer relative z-10" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu" data-label-open="Ouvrir le menu" data-label-close="Fermer le menu" data-astro-cid-wpvy4v7s><span class="block w-5 h-px bg-(--color-text-muted) transition-[transform,background-color] duration-100" data-astro-cid-wpvy4v7s></span><span class="block w-5 h-px bg-(--color-text-muted) transition-[transform,background-color] duration-100" data-astro-cid-wpvy4v7s></span><span class="block w-5 h-px bg-(--color-text-muted) transition-[transform,background-color] duration-100" data-astro-cid-wpvy4v7s></span></button></div></div></nav><div id="a11y-dd-mobile" class="hidden fixed bottom-20 left-4 right-4 bg-(--color-bg) border border-(--color-border) shadow-lg z-50 p-3" data-astro-cid-wpvy4v7s><p class="text-xs font-mono uppercase tracking-[0.1em] text-(--color-text-dim) mb-2" data-astro-cid-wpvy4v7s>Accessibilité</p><button id="a11y-toggle-contrast-m" class="flex items-center justify-between w-full text-xs font-mono text-(--color-text-muted) py-1.5 cursor-pointer" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>Contraste élevé</span><span id="a11y-contrast-dot-m" class="w-2.5 h-2.5 rounded-full bg-(--color-border)" data-astro-cid-wpvy4v7s></span></button><button id="a11y-toggle-font-m" class="flex items-center justify-between w-full text-xs font-mono text-(--color-text-muted) py-1.5 cursor-pointer" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>Texte plus grand</span><span id="a11y-font-dot-m" class="w-2.5 h-2.5 rounded-full bg-(--color-border)" data-astro-cid-wpvy4v7s></span></button></div><div id="mobile-menu" class="md:hidden fixed inset-0 z-40 pt-20 opacity-0 pointer-events-none transition-opacity duration-300 bg-(--color-bg)" inert data-astro-cid-wpvy4v7s><button id="menu-close" class="absolute top-6 right-[7.5%] md:hidden text-(--color-text-muted) hover:text-(--color-text-bright) text-2xl cursor-pointer" aria-label="Fermer le menu" data-astro-cid-wpvy4v7s>✕</button><ul class="flex flex-col items-center gap-8 pt-16 list-none" data-astro-cid-wpvy4v7s><li data-astro-cid-wpvy4v7s><a href="/fr/about" class="text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>À propos</a></li><li data-astro-cid-wpvy4v7s><a href="/fr/#engineering" class="text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Ingénierie</a></li><li data-astro-cid-wpvy4v7s><a href="/fr/projects" class="text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Projets</a></li><li data-astro-cid-wpvy4v7s><a href="/fr/#studies" class="text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Formation</a></li><li data-astro-cid-wpvy4v7s><a href="https://github.com/emiliano-go" target="_blank" rel="noopener noreferrer" class="text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>GitHub</a></li><li class="flex items-center justify-center gap-4" data-astro-cid-wpvy4v7s><div class="flex items-center gap-2" id="mobile-lang-links" data-astro-cid-wpvy4v7s><a href="/en" hreflang="en" lang="en" aria-label="English" class="inline-flex items-center min-h-[44px] px-3 py-1.5 text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-lang="en" data-astro-cid-wpvy4v7s>EN</a><a href="/es" hreflang="es" lang="es" aria-label="Español" class="inline-flex items-center min-h-[44px] px-3 py-1.5 text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-lang="es" data-astro-cid-wpvy4v7s>ES</a><a href="/fr" hreflang="fr" lang="fr" aria-label="Français" aria-current="true" class="inline-flex items-center min-h-[44px] px-3 py-1.5 text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-lang="fr" data-astro-cid-wpvy4v7s>FR</a></div><button id="theme-toggle-overlay" class="flex items-center gap-2 text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100 cursor-pointer" aria-label="Changer de thème" data-astro-cid-wpvy4v7s><svg id="sun-icon-overlay" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><circle cx="12" cy="12" r="5" data-astro-cid-wpvy4v7s></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" data-astro-cid-wpvy4v7s></path></svg><svg id="moon-icon-overlay" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" data-astro-cid-wpvy4v7s></path></svg></button></li></ul></div></header><script>
+if (!window.__astroNavInit) {
+window.__astroNavInit = true;
+
+  function currentPath() {
+    var p = location.pathname;
+    var m = p.match(/^\/(en|es|fr)(\/.*)?$/);
+    return m ? (m[2] || '/') : p;
+  }
+
+  function retargetLangLinks(root) {
+    if (!root) return;
+    var cp = currentPath();
+    root.querySelectorAll('a[data-lang]').forEach(function(a) {
+      a.href = '/' + a.getAttribute('data-lang') + cp;
+    });
+  }
+
+  function updateIcons() {
+    var isLight = document.documentElement.classList.contains('light');
+    document.querySelectorAll('[id^="sun-icon"]').forEach(function(el) { el.classList.toggle('hidden', !isLight); });
+    document.querySelectorAll('[id^="moon-icon"]').forEach(function(el) { el.classList.toggle('hidden', isLight); });
+  }
+
+  function setTheme(light) {
+    if (light) {
+      document.documentElement.classList.add('light');
+      localStorage.setItem('theme', 'light');
+    } else {
+      document.documentElement.classList.remove('light');
+      localStorage.setItem('theme', 'dark');
+    }
+    updateIcons();
+  }
+
+  function updateDots() {
+    var c = document.documentElement.getAttribute('data-contrast') === 'high';
+    var f = document.documentElement.getAttribute('data-fontsize');
+    var d1 = document.getElementById('a11y-contrast-dot');
+    var d2 = document.getElementById('a11y-font-dot');
+    var d1m = document.getElementById('a11y-contrast-dot-m');
+    var d2m = document.getElementById('a11y-font-dot-m');
+    if (d1) d1.style.background = c ? 'var(--color-accent)' : 'var(--color-border)';
+    if (d2) d2.style.background = f ? 'var(--color-accent)' : 'var(--color-border)';
+    if (d1m) d1m.style.background = c ? 'var(--color-accent)' : 'var(--color-border)';
+    if (d2m) d2m.style.background = f ? 'var(--color-accent)' : 'var(--color-border)';
+  }
+
+  function saveA11y() {
+    localStorage.setItem('a11y', JSON.stringify({
+      contrast: document.documentElement.getAttribute('data-contrast') || 'normal',
+      fontsize: document.documentElement.getAttribute('data-fontsize') || 'normal'
+    }));
+  }
+
+  function toggleContrast() {
+    var el = document.documentElement;
+    if (el.getAttribute('data-contrast') === 'high') el.removeAttribute('data-contrast');
+    else el.setAttribute('data-contrast', 'high');
+    saveA11y(); updateDots();
+  }
+
+  function toggleFont() {
+    var el = document.documentElement;
+    var cur = el.getAttribute('data-fontsize');
+    if (!cur) el.setAttribute('data-fontsize', 'large');
+    else if (cur === 'large') el.setAttribute('data-fontsize', 'xlarge');
+    else el.removeAttribute('data-fontsize');
+    saveA11y(); updateDots();
+  }
+
+  function setMenu(open) {
+    var menuBtn = document.getElementById('menu-btn');
+    var mobileMenu = document.getElementById('mobile-menu');
+    var menuClose = document.getElementById('menu-close');
+    if (!menuBtn || !mobileMenu) return;
+    var bars = menuBtn.querySelectorAll('span');
+    mobileMenu.classList.toggle('opacity-100', open);
+    mobileMenu.classList.toggle('pointer-events-auto', open);
+    mobileMenu.classList.toggle('opacity-0', !open);
+    mobileMenu.classList.toggle('pointer-events-none', !open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', menuBtn.getAttribute(open ? 'data-label-close' : 'data-label-open'));
+    if (open) mobileMenu.removeAttribute('inert');
+    else mobileMenu.setAttribute('inert', '');
+    if (open) {
+      bars[0].style.transform = 'translateY(7px) rotate(45deg)';
+      bars[1].style.transform = 'scaleX(0)';
+      bars[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+      if (menuClose) menuClose.focus();
+    } else {
+      bars.forEach(function(b) { b.style.transform = ''; b.style.backgroundColor = ''; });
+    }
+  }
+
+  function setDesktopDD(open) {
+    var desktopDD = document.getElementById('lang-dd-desk');
+    var ddBtn = document.getElementById('lang-dd-btn');
+    if (!desktopDD || !ddBtn) return;
+    desktopDD.classList.toggle('opacity-100', open);
+    desktopDD.classList.toggle('pointer-events-auto', open);
+    desktopDD.classList.toggle('opacity-0', !open);
+    desktopDD.classList.toggle('pointer-events-none', !open);
+    ddBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) desktopDD.removeAttribute('inert');
+    else desktopDD.setAttribute('inert', '');
+  }
+
+  // Single delegated click handler for ALL interactive elements
+  document.addEventListener('click', function(e) {
+    var t = e.target;
+
+    // Theme toggle (any)
+    if (t.closest('[id^="theme-toggle"]')) {
+      setTheme(!document.documentElement.classList.contains('light'));
+      return;
+    }
+
+    // Desktop language dropdown button
+    if (t.closest('#lang-dd-btn')) {
+      e.stopPropagation();
+      var ddBtn = document.getElementById('lang-dd-btn');
+      setDesktopDD(ddBtn.getAttribute('aria-expanded') !== 'true');
+      return;
+    }
+
+    // Desktop language dropdown: click outside closes
+    var ddWrap = document.getElementById('lang-dd-wrap');
+    if (ddWrap && !ddWrap.contains(t)) {
+      setDesktopDD(false);
+    }
+
+    // Desktop a11y button
+    if (t.closest('#a11y-btn')) {
+      e.stopPropagation();
+      var btn = document.getElementById('a11y-btn');
+      var dd = document.getElementById('a11y-dd');
+      if (btn && dd) {
+        var open = dd.style.opacity === '1';
+        dd.style.opacity = open ? '0' : '1';
+        dd.style.pointerEvents = open ? 'none' : 'auto';
+        btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      }
+      return;
+    }
+
+    // Desktop a11y: click outside closes
+    var a11yDd = document.getElementById('a11y-dd');
+    var a11yBtn = document.getElementById('a11y-btn');
+    if (a11yBtn && a11yDd && !a11yBtn.contains(t) && !a11yDd.contains(t)) {
+      a11yDd.style.opacity = '0';
+      a11yDd.style.pointerEvents = 'none';
+      a11yBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    // Mobile a11y button
+    if (t.closest('#a11y-btn-mobile')) {
+      var ddM = document.getElementById('a11y-dd-mobile');
+      if (ddM) ddM.classList.toggle('hidden');
+      return;
+    }
+
+    // Mobile a11y: click outside closes
+    var btnM = document.getElementById('a11y-btn-mobile');
+    var ddM2 = document.getElementById('a11y-dd-mobile');
+    if (btnM && ddM2 && !btnM.contains(t) && !ddM2.contains(t)) {
+      ddM2.classList.add('hidden');
+    }
+
+    // A11y toggle buttons
+    if (t.closest('#a11y-toggle-contrast') || t.closest('#a11y-toggle-contrast-m')) {
+      toggleContrast();
+      return;
+    }
+    if (t.closest('#a11y-toggle-font') || t.closest('#a11y-toggle-font-m')) {
+      toggleFont();
+      return;
+    }
+
+    // Mobile menu open
+    if (t.closest('#menu-btn')) {
+      var menuBtn = document.getElementById('menu-btn');
+      setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
+      return;
+    }
+
+    // Mobile menu close
+    if (t.closest('#menu-close')) {
+      var menuBtn2 = document.getElementById('menu-btn');
+      setMenu(false);
+      if (menuBtn2) menuBtn2.focus();
+      return;
+    }
+  });
+
+  // Mobile menu links close the menu
+  document.getElementById('mobile-menu')?.addEventListener('click', function(e) {
+    if (e.target.closest('a')) setMenu(false);
+  });
+
+  // Keyboard: Escape closes things
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      var menuBtn = document.getElementById('menu-btn');
+      if (menuBtn && menuBtn.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        menuBtn.focus();
+      }
+      var ddBtn = document.getElementById('lang-dd-btn');
+      if (ddBtn && ddBtn.getAttribute('aria-expanded') === 'true') {
+        setDesktopDD(false);
+        ddBtn.focus();
+      }
+      var a11yDd = document.getElementById('a11y-dd');
+      var a11yBtn = document.getElementById('a11y-btn');
+      if (a11yBtn && a11yDd && a11yBtn.getAttribute('aria-expanded') === 'true') {
+        a11yDd.style.opacity = '0';
+        a11yDd.style.pointerEvents = 'none';
+        a11yBtn.setAttribute('aria-expanded', 'false');
+      }
+    }
+  });
+
+  // At the top the header is fully transparent; it gets a surface and a
+  // hairline once the content scrolls under it.
+  function updateNav() {
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    var scrolled = (window.scrollY || window.pageYOffset) > 40;
+    nav.style.backgroundColor = scrolled ? 'var(--color-bg)' : 'transparent';
+    nav.style.borderBottomColor = scrolled ? 'var(--color-border)' : 'transparent';
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  // Language dropdown focusout
+  var ddWrap = document.getElementById('lang-dd-wrap');
+  if (ddWrap) {
+    ddWrap.addEventListener('focusout', function(e) {
+      if (!ddWrap.contains(e.relatedTarget)) setDesktopDD(false);
+    });
+  }
+
+  // State updates that run on every page load
+  document.addEventListener('astro:page-load', function() {
+    var desktopDD = document.getElementById('lang-dd-desk');
+    retargetLangLinks(desktopDD);
+    var mobileLinks = document.getElementById('mobile-lang-links');
+    retargetLangLinks(mobileLinks);
+    var curLang = document.documentElement.lang || 'en';
+    if (mobileLinks) {
+      mobileLinks.querySelectorAll('a').forEach(function(a) {
+        a.style.fontWeight = a.getAttribute('data-lang') === curLang ? 'bold' : '';
+      });
+    }
+    updateIcons();
+    updateDots();
+    updateNav();
+  });
+}
+</script><main id="main"><section class="relative min-h-[100svh] pt-24 pb-12 flex items-center" data-astro-cid-ge2uvauf><canvas id="hero-ascii" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true" data-astro-cid-ge2uvauf></canvas><div class="mx-auto w-[85%] md:w-[60%] max-w-none min-w-0 relative z-10" data-astro-cid-ge2uvauf><div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center" data-astro-cid-ge2uvauf><!-- Left: hero content --><div data-astro-cid-ge2uvauf><h1 class="font-[family-name:var(--font-display)] text-[clamp(40px,7vw,72px)] font-bold uppercase leading-[0.92] tracking-wide text-(--color-text-head) mb-4" data-astro-cid-ge2uvauf>Emiliano G.O.</h1><p class="text-sm leading-relaxed text-(--color-text-muted) max-w-[540px] mb-3" data-astro-cid-ge2uvauf>Ingénieur systèmes et infrastructure construisant des outils fiables pour les données, les bases de données et la sécurité.</p><p class="text-xs font-mono text-(--color-accent) max-w-[540px] mb-6" data-astro-cid-ge2uvauf>Rust · Python · SQL · Go · Systèmes de données · Sécurité · Infrastructure distribuée</p><p class="text-xs font-mono text-(--color-text-dim) mb-6" data-astro-cid-ge2uvauf>Montevideo, Uruguay</p><div class="flex flex-wrap gap-3 mb-8" data-astro-cid-ge2uvauf><a href="/fr/work/trustsight" class="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 border border-(--color-accent) text-(--color-accent) hover:bg-(--color-accent) hover:text-(--color-bg) transition-colors duration-100" data-astro-cid-ge2uvauf>Projets sélectionnés <span aria-hidden="true" data-astro-cid-ge2uvauf>→</span></a><button type="button" data-copy-email-token="ZUBlbWlsaWFuby1nby5jb20=" aria-label="Copier l'adresse e-mail" class="inline-flex cursor-pointer items-center gap-1.5 text-xs font-mono px-3 py-1.5 border border-(--color-border) text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100" data-astro-cid-ge2uvauf>Contact</button></div></div><!-- Right: activity (desktop only) --><div class="hidden md:block" data-astro-cid-ge2uvauf><p class="text-xs font-mono uppercase tracking-[0.1em] text-(--color-text-dim) mb-4" data-astro-cid-ge2uvauf>Commits récents</p><div id="hero-commits" class="space-y-0 mb-6" data-unavailable="Activité temporairement indisponible" data-astro-cid-ge2uvauf><div class="flex items-center gap-2 py-2 border-b border-(--color-border-subtle)" data-astro-cid-ge2uvauf><span class="inline-block h-3 w-20 bg-(--color-text-dim)/10 rounded animate-pulse" data-astro-cid-ge2uvauf></span><span class="inline-block h-3 w-40 bg-(--color-text-dim)/10 rounded animate-pulse" data-astro-cid-ge2uvauf></span></div><div class="flex items-center gap-2 py-2 border-b border-(--color-border-subtle)" data-astro-cid-ge2uvauf><span class="inline-block h-3 w-16 bg-(--color-text-dim)/10 rounded animate-pulse" data-astro-cid-ge2uvauf></span><span class="inline-block h-3 w-32 bg-(--color-text-dim)/10 rounded animate-pulse" data-astro-cid-ge2uvauf></span></div><div class="flex items-center gap-2 py-2" data-astro-cid-ge2uvauf><span class="inline-block h-3 w-24 bg-(--color-text-dim)/10 rounded animate-pulse" data-astro-cid-ge2uvauf></span><span class="inline-block h-3 w-36 bg-(--color-text-dim)/10 rounded animate-pulse" data-astro-cid-ge2uvauf></span></div></div><p class="text-xs font-mono uppercase tracking-[0.1em] text-(--color-text-dim) mb-3" data-astro-cid-ge2uvauf>Répartition des langages dans les commits suivis</p><div id="hero-lang-bar" data-astro-cid-ge2uvauf></div><p class="text-xs font-mono text-(--color-text-dim) mt-2" data-astro-cid-ge2uvauf>Statistique d&#39;activité, pas de compétence.</p></div></div></div><div id="hero-scroll" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2" style="opacity: 0;" data-astro-cid-ge2uvauf><span class="text-xs font-mono text-(--color-text-dim) tracking-widest uppercase" data-astro-cid-ge2uvauf>défiler</span><svg width="16" height="24" viewBox="0 0 16 24" fill="none" class="text-(--color-text-dim)" data-astro-cid-ge2uvauf><rect x="1" y="1" width="14" height="22" rx="7" stroke="currentColor" stroke-width="1.5" data-astro-cid-ge2uvauf></rect><line x1="8" y1="6" x2="8" y2="10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" data-astro-cid-ge2uvauf></line></svg></div></section><script>
+  (function() {
+    function initHero() {
+      if (window.__astroHeroCleanup) {
+        window.__astroHeroCleanup();
+        window.__astroHeroCleanup = null;
+      }
+
+      var cleanups = [];
+      var raf = 0;
+      var revealTimer = 0;
+
+      var canvas = document.getElementById('hero-ascii');
+
+      // Preferred path: hand the canvas to a worker so the ~16k glyphs a frame
+      // never touch the main thread. Everything below this block stays as the
+      // fallback for browsers without OffscreenCanvas or with reduced motion.
+      var offscreen = null;
+      if (canvas && 'transferControlToOffscreen' in canvas &&
+          !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        try {
+          var surface = canvas.transferControlToOffscreen();
+          var rect0 = canvas.parentElement.getBoundingClientRect();
+          offscreen = new Worker('/hero-ascii.worker.js');
+          offscreen.postMessage({
+            type: 'init', canvas: surface,
+            w: rect0.width, h: rect0.height, dpr: window.devicePixelRatio || 1,
+            light: document.documentElement.classList.contains('light'), animate: true,
+          }, [surface]);
+
+          var sizeQueued = false;
+          var postSize = function () {
+            if (sizeQueued) return;
+            sizeQueued = true;
+            requestAnimationFrame(function () {
+              sizeQueued = false;
+              var r = canvas.parentElement.getBoundingClientRect();
+              offscreen.postMessage({ type: 'resize', w: r.width, h: r.height, dpr: window.devicePixelRatio || 1 });
+            });
+          };
+          window.addEventListener('resize', postSize, { passive: true });
+
+          var themeObserver = new MutationObserver(function () {
+            offscreen.postMessage({ type: 'theme', light: document.documentElement.classList.contains('light') });
+          });
+          themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+          // Stop painting while the tab is hidden or the hero is scrolled away.
+          var syncVisible = function () {
+            var onScreen = !document.hidden &&
+              (!canvas.parentElement || canvas.parentElement.getBoundingClientRect().bottom > 0);
+            offscreen.postMessage({ type: onScreen ? 'resume' : 'pause' });
+          };
+          document.addEventListener('visibilitychange', syncVisible);
+          window.addEventListener('scroll', syncVisible, { passive: true });
+
+          cleanups.push(function () {
+            window.removeEventListener('resize', postSize);
+            window.removeEventListener('scroll', syncVisible);
+            document.removeEventListener('visibilitychange', syncVisible);
+            themeObserver.disconnect();
+            offscreen.terminate();
+          });
+        } catch (err) {
+          offscreen = null;
+        }
+      }
+
+      if (!offscreen && canvas && canvas.getContext) {
+        var ctx = canvas.getContext('2d');
+        var dpr = window.devicePixelRatio || 1;
+        var fontSize = 10;
+        var cellW = fontSize * 0.62;
+        var cellH = fontSize;
+        var cols, rows, dims, phases;
+        var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function resize() {
+          var rect = canvas.parentElement.getBoundingClientRect();
+          canvas.width = rect.width * dpr;
+          canvas.height = rect.height * dpr;
+          canvas.style.width = rect.width + 'px';
+          canvas.style.height = rect.height + 'px';
+          ctx.scale(dpr, dpr);
+          cols = Math.ceil(rect.width / cellW);
+          rows = Math.ceil(rect.height / cellH);
+          dims = [];
+          phases = [];
+          for (var i = 0; i < cols * rows; i++) {
+            dims[i] = 0.2 + Math.random() * 0.8;
+            phases[i] = Math.random() * Math.PI * 2;
+          }
+        }
+
+        var chars = '/\\|_-~=+<>{}[]()#*^:.';
+
+        var LEVELS = 8;          // alpha buckets: one fillStyle change per run, not per cell
+        var ALPHA_FLOOR = 0.035;  // cells dimmer than this are invisible; skip drawing them
+        var MIN_FRAME_MS = 45;    // ~22 fps is enough for a slow shimmer
+        var lastFrame = 0;
+        var running = false;
+
+        function draw(time) {
+          var w = canvas.width / dpr;
+          var h = canvas.height / dpr;
+          ctx.clearRect(0, 0, w, h);
+          var isLight = document.documentElement.classList.contains('light');
+          var color = isLight ? '30,40,55' : '140,160,180';
+          var baseAlpha = isLight ? 0.4 : 0.3;
+          ctx.font = fontSize + 'px monospace';
+          ctx.textBaseline = 'top';
+          var t = time * 0.001;
+          var idx = 0;
+          for (var r = 0; r < rows; r++) {
+            var rowFade = r / rows > 0.7 ? 1 - Math.pow((r / rows - 0.7) / 0.3, 2) : 1;
+            var runLevel = -2;
+            var runStart = 0;
+            var run = '';
+            for (var c = 0; c < cols; c++) {
+              var wave = Math.sin(t * 0.3 + phases[idx]);
+              var ci = Math.floor((wave * 0.5 + 0.5) * chars.length) % chars.length;
+              var a = baseAlpha * dims[idx] * Math.abs(wave) * rowFade;
+              idx++;
+              var level = a < ALPHA_FLOOR ? -1 : Math.min(LEVELS - 1, (a * LEVELS / baseAlpha) | 0);
+              if (level !== runLevel) {
+                if (runLevel >= 0 && run) {
+                  ctx.fillStyle = 'rgba(' + color + ',' + (((runLevel + 0.5) / LEVELS) * baseAlpha) + ')';
+                  ctx.fillText(run, runStart * cellW, r * cellH);
+                }
+                runLevel = level;
+                runStart = c;
+                run = '';
+              }
+              if (level >= 0) run += chars[ci];
+            }
+            if (runLevel >= 0 && run) {
+              ctx.fillStyle = 'rgba(' + color + ',' + (((runLevel + 0.5) / LEVELS) * baseAlpha) + ')';
+              ctx.fillText(run, runStart * cellW, r * cellH);
+            }
+          }
+        }
+
+        function loop(time) {
+          if (!running) return;
+          if (time - lastFrame >= MIN_FRAME_MS) {
+            lastFrame = time;
+            draw(time);
+          }
+          raf = requestAnimationFrame(loop);
+        }
+
+        function start() {
+          if (running || reducedMotion) return;
+          running = true;
+          lastFrame = 0;
+          raf = requestAnimationFrame(loop);
+        }
+
+        function stop() {
+          running = false;
+          if (raf) cancelAnimationFrame(raf);
+          raf = 0;
+        }
+
+        // Never animate while the hero is offscreen or the tab is hidden.
+        function gate() {
+          var visible = !document.hidden && (!canvas.parentElement || canvas.parentElement.getBoundingClientRect().bottom > 0);
+          if (visible) start(); else stop();
+        }
+
+        resize();
+        window.addEventListener('resize', resize);
+        cleanups.push(function() { window.removeEventListener('resize', resize); });
+        if (reducedMotion) {
+          draw(0);
+        } else {
+          function idle(fn) {
+            if (window.requestIdleCallback) window.requestIdleCallback(fn, { timeout: 500 });
+            else setTimeout(fn, 1);
+          }
+          function boot() { gate(); }
+          if (document.readyState === 'complete') idle(boot);
+          else window.addEventListener('load', function () { idle(boot); }, { once: true });
+          document.addEventListener('visibilitychange', gate);
+          window.addEventListener('scroll', gate, { passive: true });
+          window.addEventListener('resize', gate, { passive: true });
+          cleanups.push(function () {
+            stop();
+            document.removeEventListener('visibilitychange', gate);
+            window.removeEventListener('scroll', gate);
+            window.removeEventListener('resize', gate);
+          });
+        }
+      }
+
+      var el = document.getElementById('hero-scroll');
+      if (el) {
+        revealTimer = setTimeout(function() { el.style.transition = 'opacity 0.4s ease'; el.style.opacity = '1'; }, 1500);
+        var hidden = false;
+        var onScroll = function() {
+          var y = window.scrollY || window.pageYOffset;
+          if (!hidden && y > 40) { el.style.opacity = '0'; hidden = true; }
+          else if (hidden && y <= 40) { el.style.opacity = '1'; hidden = false; }
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        cleanups.push(function() { window.removeEventListener('scroll', onScroll); });
+      }
+
+      var commitEl = document.getElementById('hero-commits');
+      var langEl = document.getElementById('hero-lang-bar');
+
+      function ago(iso) {
+        if (!iso) return '';
+        var now = Date.now();
+        var then = new Date(iso.endsWith('Z') ? iso : iso + 'Z').getTime();
+        var diff = now - then;
+        if (diff < 0) return '';
+        if (diff < 60000) return 'just now';
+        var mins = Math.floor(diff / 60000);
+        if (mins < 60) return mins + 'm ago';
+        var hrs = Math.floor(mins / 60);
+        if (hrs < 24) return hrs + 'h ago';
+        var days = Math.floor(hrs / 24);
+        if (days < 7) return days + 'd ago';
+        if (days < 30) return Math.floor(days / 7) + 'w ago';
+        return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      }
+
+      function showUnavailable() {
+        if (!commitEl || !commitEl.isConnected) return;
+        commitEl.innerHTML = '<p class="text-xs text-(--color-text-dim)">' + commitEl.dataset.unavailable + '</p>';
+      }
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, function (char) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char];
+        });
+      }
+
+      function layoutLangChart(chart) {
+        if (!chart || !chart.isConnected) return;
+        var labelsLayer = chart.querySelector('[data-lang-labels]');
+        var svg = chart.querySelector('svg');
+        var bar = chart.querySelector('[data-lang-bar]');
+        if (!labelsLayer || !svg || !bar) return;
+
+        var chartRect = chart.getBoundingClientRect();
+        var barRect = bar.getBoundingClientRect();
+        var width = chartRect.width;
+        var height = chartRect.height;
+        var barTop = barRect.top - chartRect.top;
+        var barBottom = barRect.bottom - chartRect.top;
+        var labels = labelsLayer.querySelectorAll('[data-lang-label]');
+        var sides = { above: [], below: [] };
+
+        for (var i = 0; i < labels.length; i++) {
+          var el = labels[i];
+          sides[el.dataset.side].push({
+            el: el,
+            center: (parseFloat(el.dataset.center) / 100) * width,
+            width: el.offsetWidth,
+          });
+        }
+
+        var lines = '';
+        ['above', 'below'].forEach(function (side) {
+          var items = sides[side].sort(function (a, b) { return a.center - b.center; });
+          var lastEnd = [-9999, -9999];
+          for (var j = 0; j < items.length; j++) {
+            var item = items[j];
+            var desired = item.center - item.width / 2;
+            var left = Math.max(0, Math.min(desired, width - item.width));
+            var row = 0;
+            if (left < lastEnd[0] + 8) row = 1;
+            if (row === 1 && left < lastEnd[1] + 8) row = lastEnd[0] <= lastEnd[1] ? 0 : 1;
+            lastEnd[row] = left + item.width;
+
+            var top = side === 'above'
+              ? barTop - 28 - row * 20 - item.el.offsetHeight
+              : barBottom + 28 + row * 20;
+            item.el.style.left = left + 'px';
+            item.el.style.top = top + 'px';
+
+            var anchorY = side === 'above' ? barTop - 28 - row * 20 : top;
+            lines += '<line x1="' + (left + item.width / 2) + '" y1="' + anchorY
+              + '" x2="' + item.center + '" y2="' + (side === 'above' ? barTop : barBottom)
+              + '" stroke="var(--color-text-dim)" stroke-opacity="0.5" stroke-width="1"/>';
+          }
+        });
+
+        svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+        svg.innerHTML = lines;
+        labelsLayer.style.opacity = '1';
+      }
+
+      function renderLanguages(data) {
+        if (!langEl || !langEl.isConnected) return;
+        var languages = (data && data.languages) || [];
+        if (!languages.length) return;
+
+        var sorted = languages.slice().sort(function (a, b) { return (b.size || 0) - (a.size || 0); });
+        var total = 0;
+        for (var i = 0; i < sorted.length; i++) total += sorted[i].size || 0;
+        if (total <= 0) return;
+
+        var maxLabels = window.matchMedia('(min-width: 1280px)').matches ? 7 : 5;
+        var chosen = sorted.slice(0, maxLabels);
+        if (sorted.length > maxLabels) {
+          chosen = sorted.slice(0, maxLabels - 1);
+          var other = 0;
+          for (var j = maxLabels - 1; j < sorted.length; j++) other += sorted[j].size || 0;
+          chosen.push({ name: 'Other', size: other, color: '#5e6a7e' });
+        }
+
+        var segments = [];
+        var summary = [];
+        var cumulative = 0;
+        for (var k = 0; k < chosen.length; k++) {
+          var lang = chosen[k];
+          var pct = ((lang.size || 0) / total) * 100;
+          var color = lang.name === 'Rust' ? '#D34516' : (/^#[0-9a-fA-F]{3,8}$/.test(lang.color || '') ? lang.color : '#5ba3a8');
+          segments.push({ name: lang.name || 'Other', pct: pct, color: color, center: cumulative + pct / 2 });
+          summary.push((lang.name || 'Other') + ' ' + Math.round(pct) + '%');
+          cumulative += pct;
+        }
+
+        var barHtml = '';
+        var labelsHtml = '';
+        for (var n = 0; n < segments.length; n++) {
+          var segment = segments[n];
+          barHtml += '<div class="h-full" style="width:' + segment.pct + '%;background:' + segment.color + '"></div>';
+          labelsHtml += '<span class="absolute whitespace-nowrap font-mono text-xs leading-4 text-(--color-text-muted)" data-lang-label data-center="' + segment.center + '" data-side="' + (n % 2 === 0 ? 'above' : 'below') + '" style="left:0;top:0">' + escapeHtml(segment.name) + '</span>';
+        }
+
+        langEl.innerHTML =
+          '<div class="relative py-20" data-lang-chart>'
+          + '<svg aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full"/>'
+          + '<div class="relative flex h-1.5 overflow-hidden rounded-sm bg-(--color-border-subtle)" data-lang-bar role="img" aria-label="' + escapeHtml(summary.join(', ')) + '">'
+          + barHtml
+          + '</div>'
+          + '<div class="pointer-events-none absolute inset-0 transition-opacity duration-150" data-lang-labels style="opacity:0" aria-hidden="true">'
+          + labelsHtml
+          + '</div>'
+          + '</div>';
+
+        var chart = langEl.querySelector('[data-lang-chart]');
+        requestAnimationFrame(function () { layoutLangChart(chart); });
+        var onResize = function () { layoutLangChart(chart); };
+        window.addEventListener('resize', onResize);
+        cleanups.push(function () { window.removeEventListener('resize', onResize); });
+      }
+
+      fetch('/api/katib?endpoint=commits')
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          renderLanguages(data);
+          if (!commitEl || !commitEl.isConnected) return;
+          if (!data || !data.commits || data.commits.length === 0) {
+            showUnavailable();
+            return;
+          }
+
+          var html = '';
+          var commits = data.commits.slice(0, 3);
+          for (var i = 0; i < commits.length; i++) {
+            var c = commits[i];
+            var repo = c.repo || '';
+            var msg = (c.message || '').split('\n')[0];
+            var date = c.date || '';
+            var url = c.url || ('https://github.com/emiliano-go/' + repo + '/commit/' + (c.sha || ''));
+            html += '<a href="' + url + '" target="_blank" rel="noopener noreferrer" class="flex items-start gap-3 py-2 border-b border-(--color-border-subtle) hover:bg-(--color-surface) transition-colors duration-75 -mx-2 px-2">';
+            html += '<span class="font-[family-name:var(--font-mono)] text-xs text-(--color-accent) shrink-0 w-20 truncate">' + repo + '</span>';
+            html += '<span class="font-[family-name:var(--font-mono)] text-xs text-(--color-text-muted) flex-1 truncate">' + msg + '</span>';
+            html += '<span class="font-[family-name:var(--font-mono)] text-xs text-(--color-text-dim) shrink-0 whitespace-nowrap">' + (date ? ago(date) : '') + '</span>';
+            html += '</a>';
+          }
+          commitEl.innerHTML = html;
+        })
+        .catch(showUnavailable);
+
+      window.__astroHeroCleanup = function() {
+        if (raf) cancelAnimationFrame(raf);
+        if (revealTimer) clearTimeout(revealTimer);
+        for (var i = 0; i < cleanups.length; i++) cleanups[i]();
+      };
+    }
+
+    document.addEventListener('astro:page-load', initHero);
+    if (document.readyState === 'complete') initHero();
+  })();
+</script><section id="about" class="py-16 border-b border-(--color-border-subtle)"><div class="mx-auto w-[85%] md:w-[60%] max-w-none min-w-0"><div class="flex items-center gap-4 mb-10"><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim) whitespace-nowrap">À propos</h2><div class="flex-1 h-px bg-(--color-border-subtle)"></div></div><div class="grid grid-cols-1 md:grid-cols-2 gap-10"><div><p class="text-sm leading-relaxed text-(--color-text-muted) mb-6">J&#39;aime résoudre des problèmes et j&#39;utilise le code pour exprimer les solutions. Que ce soit en architecture, en conception de systèmes ou en algorithmes, j&#39;aime garder des solutions déterministes, sûres et avec des échecs explicites et visibles.</p><div class="mb-6"><p class="text-xs font-mono uppercase tracking-[0.1em] text-(--color-text-dim) mb-2">Actuellement</p><p class="text-xs leading-relaxed text-(--color-text-muted)">Je dirige <a href="https://librecourse.uy" class="text-(--color-accent) underline underline-offset-2 hover:text-(--color-text-bright)" target="_blank" rel="noopener noreferrer">LibreCourseUY</a>, je construis des outils pour développeurs et je progresse autant que possible.</p></div><div class="mb-6"><p class="text-xs font-mono uppercase tracking-[0.1em] text-(--color-text-dim) mb-2">Loisirs</p><p class="text-xs leading-relaxed text-(--color-text-muted)">La lecture et la salle de sport sont les piliers de mon quotidien et me permettent de rester ancré au milieu du travail.</p></div><div class="mb-6"><p class="text-xs font-mono uppercase tracking-[0.1em] text-(--color-text-dim) mb-2">Intérêts</p><p class="text-xs font-mono leading-relaxed text-(--color-text-muted)">Systèmes de données · bases de données · compilateurs · sécurité · infrastructure de développement</p></div><div class="flex flex-wrap gap-2"><a href="https://github.com/emiliano-go" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 border border-(--color-border) text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100">GitHub <span class="text-xs" aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/emiliano-go" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 border border-(--color-border) text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100">LinkedIn <span class="text-xs" aria-hidden="true">↗</span></a><a href="https://blog.emiliano-go.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 border border-(--color-border) text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100">Blog <span class="text-xs" aria-hidden="true">↗</span></a></div></div><div><p class="text-xs font-mono uppercase tracking-[0.1em] text-(--color-text-dim) mb-4">Technologies</p><div class="grid grid-cols-2 gap-px bg-(--color-border-subtle) border border-(--color-border-subtle)"><div class="bg-(--color-bg) flex items-center gap-2 px-3 py-2.5"><svg fill="currentColor" aria-hidden="true" class="w-4 h-4 shrink-0 text-(--color-text-dim)" viewBox="0 0 24 24"><path d="m23.8 11.7-1-.6v-.3l.9-.8a.3.3 0 0 0-.2-.6l-1-.4-.1-.3.6-1a.3.3 0 0 0-.2-.5L21.7 7l-.2-.3.5-1v-.4l-.3-.1h-1.2l-.2-.2.3-1.2a.3.3 0 0 0-.4-.4l-1.2.3-.2-.2V2.3a.3.3 0 0 0-.5-.3l-1 .5-.3-.2-.2-1.1a.3.3 0 0 0-.5-.2l-1 .6H15L14.6.5a.3.3 0 0 0-.6-.2l-.8.9H13l-.6-1a.3.3 0 0 0-.6 0l-.6 1h-.3L10 .3a.3.3 0 0 0-.6.2l-.4 1-.3.1-1-.6a.3.3 0 0 0-.5.2L7 2.3l-.3.2-1-.5a.3.3 0 0 0-.5.3v1.2l-.2.2-1.2-.3a.3.3 0 0 0-.4.4L3.7 5l-.2.2H2.3a.3.3 0 0 0-.3.5l.5 1-.2.3-1.1.2a.3.3 0 0 0-.2.5l.6 1V9l-1.1.4a.3.3 0 0 0-.2.6l.9.8v.3l-1 .6a.3.3 0 0 0 0 .6l1 .6v.3l-.9.8a.3.3 0 0 0 .2.6l1 .4.1.3-.6 1a.3.3 0 0 0 .2.5l1.1.2.2.2-.5 1.1a.3.3 0 0 0 .3.5h1.2l.2.2-.3 1.2a.3.3 0 0 0 .4.4l1.2-.3.2.2v1.2a.3.3 0 0 0 .5.3l1-.5.3.1.2 1.2a.3.3 0 0 0 .5.2l1-.6H9l.4 1.1a.3.3 0 0 0 .6.2l.8-.9h.3l.6 1a.3.3 0 0 0 .6 0l.6-1h.3l.8.9a.3.3 0 0 0 .6-.2l.4-1 .3-.1 1 .6a.3.3 0 0 0 .5-.2l.2-1.2h.3l1 .4a.3.3 0 0 0 .5-.3v-1.2l.2-.2 1.2.3a.3.3 0 0 0 .4-.4l-.3-1.2.2-.2h1.2a.3.3 0 0 0 .3-.5l-.5-1 .2-.3 1.1-.2a.3.3 0 0 0 .2-.5l-.6-1V15l1.1-.4a.3.3 0 0 0 .2-.6l-.9-.8V13l1-.6a.3.3 0 0 0 0-.6m-6.7 8.4a.7.7 0 0 1 .3-1.4.7.7 0 1 1-.3 1.4m-.3-2.4a.6.6 0 0 0-.8.5l-.4 1.7q-1.6.8-3.6.8a9 9 0 0 1-3.7-.8L8 18.2a.6.6 0 0 0-.8-.5l-1.5.3-.8-.9h7.3v-2.6H10v-1.7h2.3c.2 0 1 0 1.4 1.2l.3 2c.1.4.7 1.2 1.3 1.2H19l-.8 1zM6.8 20a.7.7 0 1 1-.3-1.4.7.7 0 0 1 .3 1.4M4.1 9a.7.7 0 1 1-1.3.6.7.7 0 0 1 1.3-.6m-.8 2 1.5-.7a1 1 0 0 0 .3-.9l-.3-.7h1.3v5.6H3.6a9 9 0 0 1-.3-3.3m6.7-.6V8.8h3c.1 0 1 .2 1 .9 0 .5-.7.7-1.2.7zM20.8 12v.7h-1v.5q-.2 1.3-1.1 1.3t-1-.5c-.3-1.5-.8-1.8-1.5-2.4q1.6-.9 1.8-2.5c0-1.2-.8-2-1.3-2.3q-1.4-.7-2-.6H5.6a9 9 0 0 1 4.9-2.8l1 1.2a.6.6 0 0 0 1 0l1.2-1.2a9 9 0 0 1 6 4.3l-.8 1.9.3.8 1.6.7zm-9.3-9.6a.7.7 0 1 1 1 1 .7.7 0 0 1-1-1M19.8 9a1 1 0 0 1 1-.3.7.7 0 1 1-1 .3"/></svg><span class="text-[13px] text-(--color-text-muted)">Rust</span></div><div class="bg-(--color-bg) flex items-center gap-2 px-3 py-2.5"><svg fill="currentColor" aria-hidden="true" class="w-4 h-4 shrink-0 text-(--color-text-dim)" viewBox="0 0 24 24"><path d="m14.3.2.8.2.8.2.6.3.4.4.4.3.2.3.2.4v.3l.1.2v6.3l-.2.6-.2.4-.2.4-.3.3-.4.3-.3.2-.4.1-.3.1h-.3l-.3.1H8.1l-.6.2-.5.3-.4.2-.3.3-.3.4-.2.4-.2.3v.4l-.1.3v.3l-.1.2v3H2.7l-.3-.2-.4-.2-.4-.2-.3-.4-.4-.4-.3-.6-.3-.8-.2-.9-.1-1v-2.5l.2-1 .2-.9.3-.7.4-.5.4-.5.4-.3.4-.3.4-.1.4-.1H12v-.9H6.2V2l.1-.3.2-.2.2-.3L7 1l.4-.2.5-.2.5-.2H9l.6-.2H11l.8-.1h1.3zm-6.4 2-.2.3v.8l.2.4.4.2H9l.3-.2.3-.4v-.8l-.3-.3-.3-.3h-.8zm13.1 4h.6l.4.3.4.2.3.4.4.5.3.5.3.8.2.9.1 1v2.5l-.2 1-.2.9-.3.7-.4.5-.4.5-.4.3-.4.3-.4.1-.4.1H12v.9h5.8V22l-.1.4-.2.2-.2.3-.3.2-.4.2-.5.2-.5.2h-.5l-.7.2H13l-.8.1h-1.3l-1-.2-1-.2-.7-.2-.6-.3-.4-.4-.4-.3-.2-.3-.2-.4v-.3l-.1-.2v-6.3l.2-.6.2-.4.2-.4.3-.3.4-.3.3-.2.4-.1.3-.1h.3l.3-.1H16l.6-.2.5-.2.4-.3.4-.3.2-.4.2-.4.2-.3v-.4l.1-.3v-.3l.1-.2v-3h2.2zm-6.4 14.2-.3.3v.8l.3.3.3.3h.8l.4-.3.2-.3v-.8l-.2-.3-.4-.3H15z"/></svg><span class="text-[13px] text-(--color-text-muted)">Python</span></div><div class="bg-(--color-bg) flex items-center gap-2 px-3 py-2.5"><svg fill="currentColor" aria-hidden="true" class="w-4 h-4 shrink-0 text-(--color-text-dim)" viewBox="0 0 24 24"><path d="M12 3C7.6 3 4 4.8 4 7v10c0 2.2 3.6 4 8 4s8-1.8 8-4V7c0-2.2-3.6-4-8-4m0 2c3.9 0 6 1.5 6 2s-2.1 2-6 2-6-1.5-6-2 2.1-2 6-2M6 17V9.3a12 12 0 0 0 12 0V17c0 .5-2.1 2-6 2s-6-1.5-6-2m12-6.7a12 12 0 0 1-12 0V7c0 .5 2.1 2 6 2s6-1.5 6-2v1.3z"/></svg><span class="text-[13px] text-(--color-text-muted)">SQL</span></div><div class="bg-(--color-bg) flex items-center gap-2 px-3 py-2.5"><svg fill="currentColor" aria-hidden="true" class="w-4 h-4 shrink-0 text-(--color-text-dim)" viewBox="0 0 254.5 225"><path d="M40.2 101.1q-.6 0-.3-.5l2.1-2.7q.4-.5 1.1-.5h35.7q.6 0 .3.6l-1.7 2.6q-.4.5-1 .6zm-15.1 9.2q-.6 0-.3-.5l2.1-2.7q.4-.5 1.1-.5h45.6q.6 0 .5.6l-.8 2.4q-.2.6-.9.6zm24.2 9.2q-.6 0-.3-.6l1.4-2.5q.4-.5 1-.6h20q.6 0 .6.7l-.2 2.4q-.1.7-.7.7zm103.8-20.2-16.8 4.4c-1.5.4-1.6.5-2.9-1a13 13 0 0 0-4.7-3.8 17 17 0 0 0-18.1 1.5 21 21 0 0 0-10.2 19c.1 8 5.6 14.6 13.5 15.7q10.2 1.2 17-6.6l2.7-3.7h-19.3c-2.1 0-2.6-1.3-1.9-3 1.3-3.1 3.7-8.3 5.1-10.9.3-.6 1-1.6 2.5-1.6h36.4q-.1 4-.6 8.1a43 43 0 0 1-8.2 19.6 42 42 0 0 1-28.5 17 35 35 0 0 1-26.9-6.6 31 31 0 0 1-12.7-22.2A39 39 0 0 1 88 95.9a44 44 0 0 1 28-17.3c9.4-1.7 18.4-.6 26.5 4.9q7.9 5.3 11.6 14.1.8 1.3-1 1.7m33.1 55.3a38 38 0 0 1-24.4-8.8 31 31 0 0 1-10.8-19.3 38 38 0 0 1 8.1-30.2 42 42 0 0 1 28-16.7 37 37 0 0 1 28.5 5.1 31 31 0 0 1 14.1 22.3 39 39 0 0 1-11.5 33.9 46 46 0 0 1-24 12.8q-4 .6-8 .9m23.8-40.4q0-1.9-.3-3.3a16.5 16.5 0 0 0-20.4-13.3q-14 3.2-17.5 17.4c-1.8 7.8 2 15.7 9.2 18.9q8.3 3.5 16.3-.6a22 22 0 0 0 12.7-19.1"/></svg><span class="text-[13px] text-(--color-text-muted)">Go</span></div><div class="bg-(--color-bg) flex items-center gap-2 px-3 py-2.5"><svg fill="currentColor" aria-hidden="true" class="w-4 h-4 shrink-0 text-(--color-text-dim)" viewBox="0 0 24 24"><path d="M23.6 14.7q-.2-.4-1-.2-2.4.3-2.5 0 2-3.3 3-6.9c.3-1 .8-3.5.1-4.7l-.1-.2A7 7 0 0 0 17.5 0c-1.5 0-2.8.3-3.1.5l-.5-.1-1.3-.1q-1.8 0-3 .8c-1-.3-4.9-1.6-7.3 0Q.3 2.7.4 6.4a32 32 0 0 0 2.7 9.3q.8 1.5 1.7 1.8.8.5 1.9-.7l2-2.2 1.3.4-.2.3c-.4.4-.4.5-1.5.7-.3 0-1.2.2-1.2.8l.1.4c.2.4 1 .6 1 .6q2 .4 3.4-.7c0 2.2 0 4.4.3 5.1.3.5.8 1.9 2.5 1.9h.8q2.6-.6 2.9-3l.6-4.2h.7q1.5 0 2.6-.4c.6-.3 1.8-1 1.6-1.7"/></svg><span class="text-[13px] text-(--color-text-muted)">PostgreSQL</span></div><div class="bg-(--color-bg) flex items-center gap-2 px-3 py-2.5"><svg fill="currentColor" aria-hidden="true" class="w-4 h-4 shrink-0 text-(--color-text-dim)" viewBox="0 0 24 24"><path d="M21.7.5q-1.6-1.2-3.5.6l-.6.5c-2 2.2-4 6.4-4.7 9.5l.6 1.6.2.7-.1-.3V13l-.1-.1-.7-1.3-.4 1.2c.5.9.8 2.4.8 2.4l-.2-.5-.7-1.4-.3 1.4.5 1.2.5 2.5v2.9q.2 1.9.5 2.7h.2q-.6-1.7-.4-4 0-3.7 1.6-8.4c1.8-4.5 4.1-8.2 6.3-9.9a39 39 0 0 0-7.4 16.6c.7-2 2.8-2.9 2.8-2.9l2.3-3.1c-.7.1-2 .4-2.3.6l-.8.3s2-1.2 3.6-1.7c2.3-3.6 4.8-8.7 2.3-11M3 1.1a2 2 0 0 0-1.8 1.8v16.6A2 2 0 0 0 3 21.3h9.4v-2.9l-.5-2.3-.4-1.1v-.8l.2-1h.2v-.6l.3-1.2h.2V11a22 22 0 0 1 4.8-9.7q0-.2.2-.2z"/></svg><span class="text-[13px] text-(--color-text-muted)">SQLite</span></div><div class="bg-(--color-bg) flex items-center gap-2 px-3 py-2.5"><svg fill="currentColor" aria-hidden="true" class="w-4 h-4 shrink-0 text-(--color-text-dim)" viewBox="0 0 24 24"><path d="M21.3 10H24v4h-2.7ZM16 1.3h2.7v21.4H16Zm-5.3 0h2.6v21.4h-2.6ZM0 22.7V1.3h2.7v21.4zM5.3 1.3H8v21.4H5.3Z"/></svg><span class="text-[13px] text-(--color-text-muted)">ClickHouse</span></div><div class="bg-(--color-bg) flex items-center gap-2 px-3 py-2.5"><svg fill="currentColor" aria-hidden="true" class="w-4 h-4 shrink-0 text-(--color-text-dim)" viewBox="0 0 24 24"><path d="M14 11h2l.2-.1V9l-.2-.2h-2l-.2.2v2q0 .2.2.2m-3-5.5h2.1l.2-.1v-2l-.2-.1h-2a.2.2 0 0 0-.3.2v1.9zm0 2.8h2.1l.2-.2v-2l-.2-.1h-2a.2.2 0 0 0-.3.2v1.9zm-2.9 0h2.1l.2-.2v-2l-.2-.1H8.1l-.2.2v1.9zm-3 0h2.2l.1-.2v-2l-.1-.1H5l-.1.2v1.9zm6 2.7h2l.2-.2V9l-.2-.2h-2a.2.2 0 0 0-.3.2v2zm-2.9 0h2.1l.2-.2V9l-.2-.2H8.1l-.2.2v2zm-3 0h2.2l.1-.2V9l-.1-.2H5V11zm-2.9 0h2.1l.2-.2V9l-.2-.2h-2A.2.2 0 0 0 2 9v2zM23.9 10c-.1 0-.7-.5-2-.5h-1A4 4 0 0 0 19.1 7l-.4-.2-.2.3-.6 1.5q-.2 1.5.4 2.6c-.6.4-1.5.4-1.7.4H.8a1 1 0 0 0-.8.8 11 11 0 0 0 .7 4A6 6 0 0 0 3 19.6q1.9 1 5.3 1.1 1.5 0 3-.3A12 12 0 0 0 15 19q1.5-.9 2.6-2.2 1.8-2.2 2.6-4.4h.2q2-.1 2.7-1l.7-1z"/></svg><span class="text-[13px] text-(--color-text-muted)">Docker</span></div><div class="bg-(--color-bg) flex items-center gap-2 px-3 py-2.5"><svg fill="currentColor" aria-hidden="true" class="w-4 h-4 shrink-0 text-(--color-text-dim)" viewBox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24m-.8 5.5h7.5l-7.6 5.3h5.2l-11 7.7z"/></svg><span class="text-[13px] text-(--color-text-muted)">FastAPI</span></div><div class="bg-(--color-bg) flex items-center gap-2 px-3 py-2.5"><svg fill="currentColor" aria-hidden="true" class="w-4 h-4 shrink-0 text-(--color-text-dim)" viewBox="0 0 1350 1181.3"><path d="m168.8 168.8 421.8 421.8-421.8 421.9V843.8l253-253.2-253-253.1Zm295.3 0 421.8 421.8-421.8 421.9V843.8l253-253.2-253-253.1Zm295.3 0 421.9 421.8-422 421.9V843.8l253.2-253.2-253.1-253.1Z"/></svg><span class="text-[13px] text-(--color-text-muted)">Arrow</span></div><div class="bg-(--color-bg) flex items-center gap-2 px-3 py-2.5"><svg fill="currentColor" aria-hidden="true" class="w-4 h-4 shrink-0 text-(--color-text-dim)" viewBox="279 0 156 141.7"><path d="M384.2 74.6c2.4 4.7 1.6 11.4-2.4 13.5s-9.9-1.2-12.2-6-1-10 3-12.1 9.3 0 11.6 4.6m17 33.3c3.7-6.2-10.6-14.1-10.6-14.1 7.4-8.7 14.4-7.4 19.7-1.6a25 25 0 0 0 .8-6.8A36.3 36.3 0 0 0 375.3 50a42 42 0 0 0-27 10.7l-22.2 20.2 19.3 25.4 29.6 35.5h-26.5L310.3 95l-9.8 8.6v38.1h-21V29.3h21v46l34-30.7a63 63 0 0 1 40.8-16 57.4 57.4 0 0 1 56.8 56.8 56 56 0 0 1-9.7 31.7 831 831 0 0 0 12.3 24.5c-13-1-23.4-2-32-4-16.6-3.9-25.2-9-30.5-14.4-10.8-10.9-6.4-24.8-6.4-24.8h18.6s5.5 18 14.8 11.5a7 7 0 0 0 2-2"/></svg><span class="text-[13px] text-(--color-text-muted)">TaskIQ</span></div><div class="bg-(--color-bg) flex items-center gap-2 px-3 py-2.5"><svg fill="currentColor" aria-hidden="true" class="w-4 h-4 shrink-0 text-(--color-text-dim)" viewBox="0 0 24 24"><path d="M22.7 13.1c-1.6 2.1-3.4 4.5-7 4.5-3.2 0-4.4-2.8-4.5-5 .7 1.4 2 2.6 4.2 2.5 4.1-.1 7-3.8 7-7.2 0-4-3-7-8.3-7-3.8 0-8.4 1.5-11.5 3.7C2.6 7 4 10 4.3 9.6q4-2.8 6.8-3.7C8.1 9.2 1 17 0 18.4c.1 1.3 1.7 4.7 2.4 4.7q.4 0 .7-.4L8.6 16c.3 3.1 1.8 7 6 7 3.9 0 7.6-2.8 9.4-9 .2-.8-.8-1.4-1.3-.8m-4.3-5c0 2-2 3-3.7 3q-1.5 0-2.3-.6l3.3-5q2.9.6 2.7 2.6"/></svg><span class="text-[13px] text-(--color-text-muted)">Redis</span></div></div></div></div></div></section><section id="engineering" class="py-16 border-b border-(--color-border-subtle)"><div class="mx-auto w-[85%] md:w-[60%] max-w-none min-w-0"><div class="flex items-center gap-4 mb-10"><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim) whitespace-nowrap">Ingénierie</h2><div class="flex-1 h-px bg-(--color-border-subtle)"></div></div><p class="text-sm leading-relaxed text-(--color-text-muted) max-w-[540px] mb-10">Je construis tendanciellement des systèmes autour de quelques principes.</p><div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-(--color-border-subtle) border border-(--color-border-subtle)"><div class="bg-(--color-bg) p-5"><h3 class="font-[family-name:var(--font-mono)] text-xs font-medium text-(--color-text-bright) mb-2">État explicite</h3><p class="text-xs leading-relaxed text-(--color-text-muted)">L&#39;état important doit être inspectable plutôt qu&#39;implicite.</p></div><div class="bg-(--color-bg) p-5"><h3 class="font-[family-name:var(--font-mono)] text-xs font-medium text-(--color-text-bright) mb-2">Déterminisme</h3><p class="text-xs leading-relaxed text-(--color-text-muted)">Les mêmes entrées doivent produire le même résultat chaque fois que c&#39;est pratique.</p></div><div class="bg-(--color-bg) p-5"><h3 class="font-[family-name:var(--font-mono)] text-xs font-medium text-(--color-text-bright) mb-2">Échec en mode fermé</h3><p class="text-xs leading-relaxed text-(--color-text-muted)">L&#39;évidence incomplète ne doit pas devenir silencieusement de la confiance.</p></div><div class="bg-(--color-bg) p-5"><h3 class="font-[family-name:var(--font-mono)] text-xs font-medium text-(--color-text-bright) mb-2">Reproductibilité</h3><p class="text-xs leading-relaxed text-(--color-text-muted)">Une affirmation doit être mesurable et re-exécutable.</p></div><div class="bg-(--color-bg) p-5"><h3 class="font-[family-name:var(--font-mono)] text-xs font-medium text-(--color-text-bright) mb-2">Séparation des responsabilités</h3><p class="text-xs leading-relaxed text-(--color-text-muted)">Le comportement spécifique au format appartient à la frontière; la machinerie générique appartient au cœur.</p></div><div class="bg-(--color-bg) p-5"><h3 class="font-[family-name:var(--font-mono)] text-xs font-medium text-(--color-text-bright) mb-2">Montrer l&#39;évidence</h3><p class="text-xs leading-relaxed text-(--color-text-muted)">Les affirmations sans mesures sont du marketing. Montrer les données.</p></div></div></div></section><section id="work" class="py-16 border-b border-(--color-border-subtle)"><div class="mx-auto w-[85%] md:w-[60%] max-w-none min-w-0"><div class="flex items-center gap-4 mb-10"><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim) whitespace-nowrap">Projets</h2><div class="flex-1 h-px bg-(--color-border-subtle)"></div></div><div class="flex flex-col gap-px bg-(--color-border-subtle) border border-(--color-border-subtle)"><a href="/fr/work/trustsight" class="p-5 sm:p-7 group block transition-none border-l-2 project-accent bg-(--color-bg) hover:bg-(--color-surface)" style="--accent-dark: #0092d2; --accent-light: #006498; border-left-color: var(--accent)"><div class="flex flex-col lg:flex-row lg:items-start gap-4 lg:gap-8"><div class="lg:w-48 shrink-0"><span class="font-[family-name:var(--font-mono)] text-xs" style="color: var(--accent)">01</span><p class="text-xs font-mono uppercase tracking-[0.12em] mt-1 mb-1" style="color: var(--accent)">Sécurité · Analyse statique</p><h3 class="font-[family-name:var(--font-display)] font-bold uppercase tracking-wide transition-none text-2xl md:text-3xl text-(--color-text-head) group-hover:text-[var(--accent,var(--color-accent))]">TrustSight</h3></div><div class="flex-1 min-w-0"><p class="text-xs leading-relaxed text-(--color-text-muted) mb-4 max-w-[480px]">Analyse de sécurité fondée sur des preuves pour les packages AUR. Il n&#39;exécute jamais de code, ne récupère jamais les sources et applique le principe fail-closed lorsque la couverture est incomplète.</p><div class="arch-diagram mb-4 text-xs">PKGBUILD / diff → Analyse statique → Preuve + couverture → Évaluation des risques → Verdict</div><div class="flex flex-wrap items-center gap-2 mb-4"><span class="text-xs font-mono px-2 py-0.5 border text-(--color-text-dim)" style="border-color: color-mix(in srgb, var(--accent) 25%, transparent)">~7 000 essais</span><span class="text-xs font-mono px-2 py-0.5 border text-(--color-text-dim)" style="border-color: color-mix(in srgb, var(--accent) 25%, transparent)">257 règles documentées</span><span class="text-xs font-mono px-2 py-0.5 border text-(--color-text-dim)" style="border-color: color-mix(in srgb, var(--accent) 25%, transparent)">Lignes de base signées</span><span class="text-xs font-mono px-2 py-0.5 border text-(--color-text-dim)" style="border-color: color-mix(in srgb, var(--accent) 25%, transparent)">Fédération IOC</span></div><div class="flex flex-wrap gap-3"><span class="inline-flex items-center gap-1 text-xs font-mono px-3 py-1.5 border transition-none" style="border-color: var(--accent); color: var(--accent)">GitHub <span class="text-xs" aria-hidden="true">↗</span></span><span class="inline-flex items-center gap-1 text-xs font-mono px-3 py-1.5 border transition-none" style="border-color: var(--accent); color: var(--accent)">Documentation <span class="text-xs" aria-hidden="true">↗</span></span><span class="inline-flex items-center gap-1 text-xs font-mono px-3 py-1.5 border transition-none" style="border-color: var(--accent); color: var(--accent)">trustsight.org <span class="text-xs" aria-hidden="true">↗</span></span></div></div></div></a><a href="/fr/work/rypipe" class="p-5 sm:p-7 group block transition-none border-l-2 project-accent bg-(--color-bg) hover:bg-(--color-surface)" style="--accent-dark: #c96a50; --accent-light: #9b4a32; border-left-color: var(--accent)"><div class="flex flex-col lg:flex-row lg:items-start gap-4 lg:gap-8"><div class="lg:w-48 shrink-0"><span class="font-[family-name:var(--font-mono)] text-xs" style="color: var(--accent)">02</span><p class="text-xs font-mono uppercase tracking-[0.12em] mt-1 mb-1" style="color: var(--accent)">Données · Cadre d&#39;ingestion</p><h3 class="font-[family-name:var(--font-display)] font-bold uppercase tracking-wide transition-none text-2xl md:text-3xl text-(--color-text-head) group-hover:text-[var(--accent,var(--color-accent))]">rypipe</h3></div><div class="flex-1 min-w-0"><p class="text-xs leading-relaxed text-(--color-text-muted) mb-4 max-w-[480px]">Framework d&#39;ingestion réutilisable. Cœur Rust, bindings Python. Ajouter un nouveau format en implémentant deux traits.</p><div class="arch-diagram mb-4 text-xs">Adaptateur de format (Splitter + RecordParser) → Moteur parallèle → Plan fusionné → Arrow</div><div class="flex flex-wrap items-center gap-2 mb-4"><span class="text-xs font-mono px-2 py-0.5 border text-(--color-text-dim)" style="border-color: color-mix(in srgb, var(--accent) 25%, transparent)">476 tests</span><span class="text-xs font-mono px-2 py-0.5 border text-(--color-text-dim)" style="border-color: color-mix(in srgb, var(--accent) 25%, transparent)">7,63 Go/s borné</span><span class="text-xs font-mono px-2 py-0.5 border text-(--color-text-dim)" style="border-color: color-mix(in srgb, var(--accent) 25%, transparent)">4,23 Go/s RAM complète</span><span class="text-xs font-mono px-2 py-0.5 border text-(--color-text-dim)" style="border-color: color-mix(in srgb, var(--accent) 25%, transparent)">2,12 Go/s xmlstreamer-ng</span></div><div class="flex flex-wrap gap-3"><span class="inline-flex items-center gap-1 text-xs font-mono px-3 py-1.5 border transition-none" style="border-color: var(--accent); color: var(--accent)">GitHub <span class="text-xs" aria-hidden="true">↗</span></span><span class="inline-flex items-center gap-1 text-xs font-mono px-3 py-1.5 border transition-none" style="border-color: var(--accent); color: var(--accent)">Documentation <span class="text-xs" aria-hidden="true">↗</span></span><span class="inline-flex items-center gap-1 text-xs font-mono px-3 py-1.5 border transition-none" style="border-color: var(--accent); color: var(--accent)">PyPI <span class="text-xs" aria-hidden="true">↗</span></span></div></div></div></a><a href="/fr/work/kestrel" class="p-5 sm:p-7 group block transition-none border-l-2 project-accent bg-(--color-bg) hover:bg-(--color-surface)" style="--accent-dark: #8a7bd8; --accent-light: #4b3d99; border-left-color: var(--accent)"><div class="flex flex-col lg:flex-row lg:items-start gap-4 lg:gap-8"><div class="lg:w-48 shrink-0"><span class="font-[family-name:var(--font-mono)] text-xs" style="color: var(--accent)">03</span><p class="text-xs font-mono uppercase tracking-[0.12em] mt-1 mb-1" style="color: var(--accent)">Distribution Linux · Systèmes de bureau</p><h3 class="font-[family-name:var(--font-display)] font-bold uppercase tracking-wide transition-none text-2xl md:text-3xl text-(--color-text-head) group-hover:text-[var(--accent,var(--color-accent))]">Kestrel</h3></div><div class="flex-1 min-w-0"><p class="text-xs leading-relaxed text-(--color-text-muted) mb-4 max-w-[480px]">Distribution Linux autonome basée sur Arch, avec Hyprland + Quickshell et un pont d&#39;ordonnancement par tâche au niveau du noyau.</p><div class="arch-diagram mb-4 text-xs">Apps / Hyprland / foot → libkestrel-hint → kestrel-broker cgroups → linux-kestrel → scx_kestrel</div><div class="flex flex-wrap items-center gap-2 mb-4"><span class="text-xs font-mono px-2 py-0.5 border text-(--color-text-dim)" style="border-color: color-mix(in srgb, var(--accent) 25%, transparent)">Basée sur Arch</span><span class="text-xs font-mono px-2 py-0.5 border text-(--color-text-dim)" style="border-color: color-mix(in srgb, var(--accent) 25%, transparent)">Hyprland + Quickshell</span><span class="text-xs font-mono px-2 py-0.5 border text-(--color-text-dim)" style="border-color: color-mix(in srgb, var(--accent) 25%, transparent)">indication sched_ext 0–1024</span><span class="text-xs font-mono px-2 py-0.5 border text-(--color-text-dim)" style="border-color: color-mix(in srgb, var(--accent) 25%, transparent)">MIT</span></div><div class="flex flex-wrap gap-3"><span class="inline-flex items-center gap-1 text-xs font-mono px-3 py-1.5 border transition-none" style="border-color: var(--accent); color: var(--accent)">GitHub <span class="text-xs" aria-hidden="true">↗</span></span><span class="inline-flex items-center gap-1 text-xs font-mono px-3 py-1.5 border transition-none" style="border-color: var(--accent); color: var(--accent)">ISO <span class="text-xs" aria-hidden="true">↗</span></span><span class="inline-flex items-center gap-1 text-xs font-mono px-3 py-1.5 border transition-none" style="border-color: var(--accent); color: var(--accent)">Kernel <span class="text-xs" aria-hidden="true">↗</span></span></div></div></div></a><a href="/fr/work/dbwarden" class="p-5 sm:p-7 group block transition-none border-l-2 project-accent bg-(--color-bg) hover:bg-(--color-surface)" style="--accent-dark: #b39d6a; --accent-light: #705f2f; border-left-color: var(--accent)"><div class="flex flex-col lg:flex-row lg:items-start gap-4 lg:gap-8"><div class="lg:w-48 shrink-0"><span class="font-[family-name:var(--font-mono)] text-xs" style="color: var(--accent)">04</span><p class="text-xs font-mono uppercase tracking-[0.12em] mt-1 mb-1" style="color: var(--accent)">Infrastructure de base de données</p><h3 class="font-[family-name:var(--font-display)] font-bold uppercase tracking-wide transition-none text-2xl md:text-3xl text-(--color-text-head) group-hover:text-[var(--accent,var(--color-accent))]">DBWarden</h3></div><div class="flex-1 min-w-0"><p class="text-xs leading-relaxed text-(--color-text-muted) mb-4 max-w-[480px]">Compilateur de schéma déclaratif qui dérive des migrations de bases de données déterministes à partir de modèles SQLAlchemy.</p><div class="arch-diagram mb-4 text-xs">Modèles → IR → Diff → SQL → Vérification</div><div class="flex flex-wrap items-center gap-2 mb-4"><span class="text-xs font-mono px-2 py-0.5 border text-(--color-text-dim)" style="border-color: color-mix(in srgb, var(--accent) 25%, transparent)">63K LOC source</span><span class="text-xs font-mono px-2 py-0.5 border text-(--color-text-dim)" style="border-color: color-mix(in srgb, var(--accent) 25%, transparent)">5 bases de données</span><span class="text-xs font-mono px-2 py-0.5 border text-(--color-text-dim)" style="border-color: color-mix(in srgb, var(--accent) 25%, transparent)">Alpha stable</span><span class="text-xs font-mono px-2 py-0.5 border text-(--color-text-dim)" style="border-color: color-mix(in srgb, var(--accent) 25%, transparent)">Harnais de release</span></div><div class="flex flex-wrap gap-3"><span class="inline-flex items-center gap-1 text-xs font-mono px-3 py-1.5 border transition-none" style="border-color: var(--accent); color: var(--accent)">GitHub <span class="text-xs" aria-hidden="true">↗</span></span><span class="inline-flex items-center gap-1 text-xs font-mono px-3 py-1.5 border transition-none" style="border-color: var(--accent); color: var(--accent)">Documentation <span class="text-xs" aria-hidden="true">↗</span></span><span class="inline-flex items-center gap-1 text-xs font-mono px-3 py-1.5 border transition-none" style="border-color: var(--accent); color: var(--accent)">PyPI <span class="text-xs" aria-hidden="true">↗</span></span></div></div></div></a><a href="/fr/work/xmlstreamer-ng" class="p-5 sm:p-7 group block transition-none border-l-2 project-accent bg-(--color-bg) hover:bg-(--color-surface)" style="--accent-dark: #3f9e8a; --accent-light: #26695c; border-left-color: var(--accent)"><div class="flex flex-col lg:flex-row lg:items-start gap-4 lg:gap-8"><div class="lg:w-48 shrink-0"><span class="font-[family-name:var(--font-mono)] text-xs" style="color: var(--accent)">05</span><p class="text-xs font-mono uppercase tracking-[0.12em] mt-1 mb-1" style="color: var(--accent)">Données · Flux XML</p><h3 class="font-[family-name:var(--font-display)] font-bold uppercase tracking-wide transition-none text-2xl md:text-3xl text-(--color-text-head) group-hover:text-[var(--accent,var(--color-accent))]">xmlstreamer-ng</h3></div><div class="flex-1 min-w-0"><p class="text-xs leading-relaxed text-(--color-text-muted) mb-4 max-w-[480px]">Streamer de flux XML à isolation des défauts construit sur rypipe, adapté de carlosplanchon/xmlstreamer. Mémoire bornée, récupération conservatrice et échecs partiels explicites.</p><div class="arch-diagram mb-4 text-xs">HTTP / GZIP / fichier → tokenizer d&#39;octets → analyseur Rust par élément → enregistrements plats ou lots Arrow</div><div class="flex flex-wrap items-center gap-2 mb-4"><span class="text-xs font-mono px-2 py-0.5 border text-(--color-text-dim)" style="border-color: color-mix(in srgb, var(--accent) 25%, transparent)">15,8M lignes/s</span><span class="text-xs font-mono px-2 py-0.5 border text-(--color-text-dim)" style="border-color: color-mix(in srgb, var(--accent) 25%, transparent)">2,12 Go/s</span><span class="text-xs font-mono px-2 py-0.5 border text-(--color-text-dim)" style="border-color: color-mix(in srgb, var(--accent) 25%, transparent)">10,2M lignes/s borné</span><span class="text-xs font-mono px-2 py-0.5 border text-(--color-text-dim)" style="border-color: color-mix(in srgb, var(--accent) 25%, transparent)">PyPI</span></div><div class="flex flex-wrap gap-3"><span class="inline-flex items-center gap-1 text-xs font-mono px-3 py-1.5 border transition-none" style="border-color: var(--accent); color: var(--accent)">GitHub <span class="text-xs" aria-hidden="true">↗</span></span><span class="inline-flex items-center gap-1 text-xs font-mono px-3 py-1.5 border transition-none" style="border-color: var(--accent); color: var(--accent)">PyPI <span class="text-xs" aria-hidden="true">↗</span></span><span class="inline-flex items-center gap-1 text-xs font-mono px-3 py-1.5 border transition-none" style="border-color: var(--accent); color: var(--accent)">rypipe <span class="text-xs" aria-hidden="true">↗</span></span></div></div></div></a><a href="/fr/work/eclipse" class="p-5 sm:p-7 group block transition-none border-l-2 project-accent bg-(--color-bg) hover:bg-(--color-surface)" style="--accent-dark: #d98a4a; --accent-light: #8f4d1b; border-left-color: var(--accent)"><div class="flex flex-col lg:flex-row lg:items-start gap-4 lg:gap-8"><div class="lg:w-48 shrink-0"><span class="font-[family-name:var(--font-mono)] text-xs" style="color: var(--accent)">06</span><p class="text-xs font-mono uppercase tracking-[0.12em] mt-1 mb-1" style="color: var(--accent)">ML · Recherche sur la distillation</p><h3 class="font-[family-name:var(--font-display)] font-bold uppercase tracking-wide transition-none text-2xl md:text-3xl text-(--color-text-head) group-hover:text-[var(--accent,var(--color-accent))]">eclipse</h3></div><div class="flex-1 min-w-0"><p class="text-xs leading-relaxed text-(--color-text-muted) mb-4 max-w-[480px]">Appareil de distillation au niveau octet pour Ornith 1.5 9B. Cibles EOT exactes, un étudiant de 48 Mo et une étude de faisabilité reproductible.</p><div class="arch-diagram mb-4 text-xs">Logits de l&#39;enseignant (llama.cpp) → trie d&#39;octets → cibles EOT exactes → élève de 48 Mo → évaluation BPB / KL</div><div class="flex flex-wrap items-center gap-2 mb-4"><span class="text-xs font-mono px-2 py-0.5 border text-(--color-text-dim)" style="border-color: color-mix(in srgb, var(--accent) 25%, transparent)">BPB 0.818</span><span class="text-xs font-mono px-2 py-0.5 border text-(--color-text-dim)" style="border-color: color-mix(in srgb, var(--accent) 25%, transparent)">KL 0.317</span><span class="text-xs font-mono px-2 py-0.5 border text-(--color-text-dim)" style="border-color: color-mix(in srgb, var(--accent) 25%, transparent)">top-1 0.865</span><span class="text-xs font-mono px-2 py-0.5 border text-(--color-text-dim)" style="border-color: color-mix(in srgb, var(--accent) 25%, transparent)">26,2M positions</span></div><div class="flex flex-wrap gap-3"><span class="inline-flex items-center gap-1 text-xs font-mono px-3 py-1.5 border transition-none" style="border-color: var(--accent); color: var(--accent)">GitHub <span class="text-xs" aria-hidden="true">↗</span></span></div></div></div></a><a href="/fr/projects" class="p-5 sm:p-7 group block transition-none border-l-2 bg-(--color-surface) hover:bg-(--color-bg) border-l-(--color-border)"><div class="flex flex-col lg:flex-row lg:items-start gap-4 lg:gap-8"><div class="lg:w-48 shrink-0"><span class="font-[family-name:var(--font-mono)] text-xs">→</span><h3 class="font-[family-name:var(--font-display)] font-bold uppercase tracking-wide transition-none text-xl text-(--color-text-muted) group-hover:text-(--color-text-bright) mt-1">Tous les projets</h3></div><div class="flex-1 min-w-0"><p class="text-xs leading-relaxed text-(--color-text-muted) mb-4 max-w-[480px]">DBWarden, postal, neurafly, easeo, ClickVault, dsig et tous les autres projets publics.</p><div class="flex flex-wrap gap-3"><span class="inline-flex items-center gap-1 text-xs font-mono px-3 py-1.5 border transition-none">Tout voir <span class="text-xs" aria-hidden="true">→</span></span></div></div></div></a></div></div></section><section id="studies" class="py-16 border-b border-(--color-border-subtle)"><div class="mx-auto w-[85%] md:w-[60%] max-w-none min-w-0"><div class="flex items-center gap-4 mb-10"><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim) whitespace-nowrap">Formation</h2><div class="flex-1 h-px bg-(--color-border-subtle)"></div></div><div class="flex flex-col gap-px border border-(--color-border-subtle) bg-(--color-border-subtle)"><div class="border-l-2 bg-(--color-bg) p-5 sm:p-7 border-(--color-accent)"><div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-8"><div class="shrink-0 lg:w-48"><p class="font-mono text-xs text-(--color-text-dim)">2026 - En cours</p><p class="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-(--color-text-dim)">Diplômes</p></div><div class="min-w-0 flex-1"><h3 class="font-[family-name:var(--font-display)] text-xl font-bold uppercase tracking-wide text-(--color-text-head) md:text-2xl">Licence en Statistique</h3><p class="mt-2 max-w-[480px] text-xs text-(--color-text-muted)">UdelaR / FCEA · Parcours Technologique</p></div></div></div><div class="border-l-2 bg-(--color-bg) p-5 sm:p-7 border-(--color-accent)"><div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-8"><div class="shrink-0 lg:w-48"><p class="font-mono text-xs text-(--color-text-dim)">2025 - En cours</p><p class="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-(--color-text-dim)">Diplômes</p></div><div class="min-w-0 flex-1"><h3 class="font-[family-name:var(--font-display)] text-xl font-bold uppercase tracking-wide text-(--color-text-head) md:text-2xl">Ingénierie Informatique</h3><p class="mt-2 max-w-[480px] text-xs text-(--color-text-muted)">UdelaR / FING</p></div></div></div><div class="border-l-2 bg-(--color-bg) p-5 sm:p-7 border-(--color-border)"><div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-8"><div class="shrink-0 lg:w-48"><p class="font-mono text-xs text-(--color-text-dim)">2026</p><p class="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-(--color-text-dim)">Programmes</p></div><div class="min-w-0 flex-1"><h3 class="font-[family-name:var(--font-display)] text-xl font-bold uppercase tracking-wide text-(--color-text-head) md:text-2xl">Science des Données et Apprentissage Automatique</h3><p class="mt-2 max-w-[480px] text-xs text-(--color-text-muted)">Université de Tokyo · GCI World 2026</p></div></div></div><div class="border-l-2 bg-(--color-bg) p-5 sm:p-7 border-(--color-border)"><div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-8"><div class="shrink-0 lg:w-48"><p class="font-mono text-xs text-(--color-text-dim)">2026</p><p class="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-(--color-text-dim)">Programmes</p></div><div class="min-w-0 flex-1"><h3 class="font-[family-name:var(--font-display)] text-xl font-bold uppercase tracking-wide text-(--color-text-head) md:text-2xl">Analyse de Données</h3><p class="mt-2 max-w-[480px] text-xs text-(--color-text-muted)">CoderHouse</p></div></div></div><div class="border-l-2 bg-(--color-bg) p-5 sm:p-7 border-(--color-border)"><div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-8"><div class="shrink-0 lg:w-48"><p class="font-mono text-xs text-(--color-text-dim)">2024</p><p class="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-(--color-text-dim)">Certifications</p></div><div class="min-w-0 flex-1"><h3 class="font-[family-name:var(--font-display)] text-xl font-bold uppercase tracking-wide text-(--color-text-head) md:text-2xl">HTML, CSS and Javascript for Web Development</h3><p class="mt-2 max-w-[480px] text-xs text-(--color-text-muted)">Coursera · Johns Hopkins University</p></div></div></div></div></div></section><section id="opensource" class="py-16 border-b border-(--color-border-subtle)"><div class="mx-auto w-[85%] md:w-[60%] max-w-none min-w-0"><div class="flex items-center gap-4 mb-10"><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim) whitespace-nowrap">Open Source</h2><div class="flex-1 h-px bg-(--color-border-subtle)"></div></div><div class="space-y-6"><!-- LibreCourseUY --><div class="border border-(--color-border-subtle) bg-(--color-surface) p-5 sm:p-6"><div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-3"><div><p class="text-xs font-mono uppercase tracking-[0.1em] text-(--color-text-dim) mb-1">OPEN SOURCE · URUGUAY</p><h3 class="font-[family-name:var(--font-display)] text-xl font-bold uppercase tracking-wide text-(--color-text-head)">LibreCourseUY</h3></div><span class="text-xs font-mono px-2 py-0.5 border border-(--color-accent-muted) text-(--color-accent) self-start">Directeur</span></div><p class="text-xs leading-relaxed text-(--color-text-muted) mb-4">Organisation open source dédiée à la promotion de l&#39;écosystème FOSS en Uruguay. Plus de 400 membres. Nous construisons et maintenons des outils, services et infrastructures libres pour la communauté des développeurs uruguayens.</p><div class="flex flex-wrap gap-3"><a href="https://github.com/LibreCourseUY" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono px-3 py-1.5 border border-(--color-border) text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100">GitHub ↗</a><a href="https://librecourse.uy" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono px-3 py-1.5 border border-(--color-border) text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100">Site web ↗</a></div></div><!-- FastAPI-boilerplate --><div class="border border-(--color-border-subtle) bg-(--color-surface) p-5 sm:p-6"><div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-3"><div><p class="text-xs font-mono uppercase tracking-[0.1em] text-(--color-text-dim) mb-1">OPEN SOURCE · PYTHON</p><h3 class="font-[family-name:var(--font-display)] text-xl font-bold uppercase tracking-wide text-(--color-text-head)">FastAPI-boilerplate</h3></div><span class="text-xs font-mono px-2 py-0.5 border border-(--color-accent-muted) text-(--color-accent) self-start">Co-mainteneur</span></div><p class="text-xs leading-relaxed text-(--color-text-muted) mb-4">Starter FastAPI async avec batteries incluses. Auth (sessions, OAuth, clés API), FastCRUD, Alembic, workers Taskiq, cache Redis et limitation de débit par niveau. Co-mainteneur nommé dans la v0.18.0, la release de restructuration pluggable.</p><div class="flex flex-wrap gap-3"><a href="https://github.com/benavlabs/FastAPI-boilerplate" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono px-3 py-1.5 border border-(--color-border) text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100">GitHub ↗</a></div></div></div></div></section><section id="references" class="py-16 border-b border-(--color-border-subtle)"><div class="mx-auto w-[85%] md:w-[60%] max-w-none min-w-0"><div class="flex items-center gap-4 mb-10"><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim) whitespace-nowrap">Références</h2><div class="flex-1 h-px bg-(--color-border-subtle)"></div></div><div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-(--color-border-subtle) border border-(--color-border-subtle)"><div class="bg-(--color-surface) flex"><div class="p-4 flex flex-col w-full"><h3 class="font-[family-name:var(--font-display)] text-base font-bold uppercase tracking-wide text-(--color-text-head) mb-0.5">Igor Benav</h3><p class="text-xs text-(--color-text-dim) leading-snug">Fondateur, <span class="text-(--color-text-muted)">Benav Labs</span></p><p class="text-xs uppercase tracking-[0.1em] text-(--color-accent) mt-2 mb-3">Co-mainteneur, 2025 - Présent</p><a href="https://www.linkedin.com/in/igor-benav/" target="_blank" rel="noopener noreferrer" aria-label="Profil LinkedIn de Igor Benav" class="self-end inline-flex items-center gap-1.5 min-h-[32px] text-[13px] px-3 py-1.5 border border-(--color-border) text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100">LinkedIn</a></div></div><div class="bg-(--color-surface) flex"><div class="p-4 flex flex-col w-full"><h3 class="font-[family-name:var(--font-display)] text-base font-bold uppercase tracking-wide text-(--color-text-head) mb-0.5">Carlos A. Planchon</h3><p class="text-xs text-(--color-text-dim) leading-snug">Lead technique, <span class="text-(--color-text-muted)">Busco Jobs</span></p><p class="text-xs uppercase tracking-[0.1em] text-(--color-accent) mt-2 mb-3">Collègue, 2025 - Présent</p><a href="https://www.linkedin.com/in/carlosplanchon/" target="_blank" rel="noopener noreferrer" aria-label="Profil LinkedIn de Carlos A. Planchon" class="self-end inline-flex items-center gap-1.5 min-h-[32px] text-[13px] px-3 py-1.5 border border-(--color-border) text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100">LinkedIn</a></div></div><div class="bg-(--color-surface) flex"><div class="p-4 flex flex-col w-full"><h3 class="font-[family-name:var(--font-display)] text-base font-bold uppercase tracking-wide text-(--color-text-head) mb-0.5">Maximiliano Schmidt</h3><p class="text-xs text-(--color-text-dim) leading-snug">Développeur full-stack, <span class="text-(--color-text-muted)">Casas Y Mas</span></p><p class="text-xs uppercase tracking-[0.1em] text-(--color-accent) mt-2 mb-3">Collègue, 2026 - Présent</p><a href="https://www.linkedin.com/in/maximiliano-schmidt/" target="_blank" rel="noopener noreferrer" aria-label="Profil LinkedIn de Maximiliano Schmidt" class="self-end inline-flex items-center gap-1.5 min-h-[32px] text-[13px] px-3 py-1.5 border border-(--color-border) text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100">LinkedIn</a></div></div></div></div></section></main><footer class="py-8 border-t border-(--color-border-subtle)"><div class="mx-auto w-[85%] md:w-[60%] max-w-none min-w-0"><div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4"><div><p class="text-sm text-(--color-text-head) mb-1">Emiliano G.O.</p><p class="text-xs font-mono text-(--color-text-dim)">Systèmes / Backend / Ingénierie des données</p></div><div class="flex flex-wrap gap-3"><a href="https://github.com/emiliano-go" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100">GitHub ↗</a><a href="https://www.linkedin.com/in/emiliano-go" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100">LinkedIn ↗</a><a href="https://blog.emiliano-go.com" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100">Blog ↗</a></div></div><p class="text-xs font-mono text-(--color-text-dim) mt-6">© 2026 Emiliano G.O.</p></div></footer></div><script>
+      (function () {
+        if (window.__astroEmailToast) return;
+        window.__astroEmailToast = true;
+
+        function copyText(text, done) {
+          function fallback() {
+            var area = document.createElement('textarea');
+            area.value = text;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.top = '-1000px';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            var ok = false;
+            try {
+              ok = document.execCommand('copy');
+            } catch (error) {
+              ok = false;
+            }
+            document.body.removeChild(area);
+            done(ok);
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(function () {
+              done(true);
+            }, fallback);
+          } else {
+            fallback();
+          }
+        }
+
+        function showToast(email, ok) {
+          var toast = document.getElementById('copy-email-toast');
+          if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'copy-email-toast';
+            toast.className = 'copy-toast fixed bottom-4 left-4 right-4 z-[60] flex items-start gap-3 border border-(--color-border-subtle) border-l-2 bg-(--color-surface)/85 backdrop-blur-md px-4 py-3 text-xs text-(--color-text-muted) shadow-lg sm:bottom-6 sm:left-auto sm:right-6 sm:max-w-[380px]';
+            toast.style.borderLeftColor = 'var(--color-accent)';
+            toast.setAttribute('role', 'status');
+            toast.setAttribute('aria-live', 'polite');
+            toast.innerHTML = '<p class="min-w-0 flex-1 break-all"><span data-toast-label></span> <span class="font-mono text-(--color-text-bright)" data-toast-email></span></p>'
+              + '<button type="button" data-toast-close class="shrink-0 cursor-pointer text-(--color-text-dim) transition-colors duration-150 hover:text-(--color-text-bright)">'
+              + '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>'
+              + '</button>';
+            document.body.appendChild(toast);
+            toast.querySelector('[data-toast-close]').addEventListener('click', function () {
+              toast.remove();
+            });
+          }
+
+          var copiedLabel = document.body.getAttribute('data-copied-label') || '';
+          var failedLabel = document.body.getAttribute('data-copy-failed-label') || '';
+          var closeLabel = document.body.getAttribute('data-close-label') || '';
+          toast.querySelector('[data-toast-label]').textContent = ok ? copiedLabel : failedLabel;
+          var closeButton = toast.querySelector('[data-toast-close]');
+          if (closeButton && closeLabel) closeButton.setAttribute('aria-label', closeLabel);
+          toast.querySelector('[data-toast-email]').textContent = email;
+          var close = toast.querySelector('[data-toast-close]');
+          if (close) close.focus({ preventScroll: true });
+        }
+
+        document.addEventListener('click', function (event) {
+          var target = event.target instanceof Element ? event.target.closest('[data-copy-email-token]') : null;
+          if (!target) return;
+          var token = target.getAttribute('data-copy-email-token') || '';
+          if (!token) return;
+          var email = '';
+          try {
+            email = atob(token);
+          } catch (error) {
+            return;
+          }
+          if (!email) return;
+          event.preventDefault();
+          copyText(email, function (ok) {
+            showToast(email, ok);
+          });
+        });
+      })();
+    </script><!-- WebMCP: expose the site's read-only actions to browser agents. The API is
+         feature-detected (document.modelContext, older builds navigator.modelContext);
+         nothing runs when it is absent. Data comes from /mcp/catalog.json and
+         /llms.txt, the same sources the MCP endpoint uses. --><script>
+      (function () {
+        var mc = (typeof document !== 'undefined' && document.modelContext)
+          || (typeof navigator !== 'undefined' && navigator.modelContext);
+        if (!mc || typeof mc.registerTool !== 'function') return;
+        if (window.__webmcpRegistered) return;
+        window.__webmcpRegistered = true;
+
+        // One signal for the page lifetime (it unregisters the tools when the page
+        // goes away) combined with a per-request deadline via AbortSignal.any.
+        var lifetime = typeof AbortController === 'function' ? new AbortController() : null;
+        if (lifetime) {
+          window.addEventListener('pagehide', function () {
+            lifetime.abort(new DOMException('Page hidden', 'AbortError'));
+          }, { once: true });
+        }
+        var lang = document.documentElement.lang || 'en';
+        var SECTIONS = ['work', 'about', 'engineering', 'studies', 'opensource', 'references'];
+
+        function requestSignal(ms) {
+          if (!lifetime) return AbortSignal.timeout(ms);
+          return AbortSignal.any([lifetime.signal, AbortSignal.timeout(ms)]);
+        }
+
+        function failure(error) {
+          return { ok: false, error: String((error && error.message) || error || 'unknown error') };
+        }
+
+        function register(tool) {
+          function fallback() {
+            try {
+              Promise.resolve(mc.registerTool(tool)).catch(function () {});
+            } catch (error) {}
+          }
+          try {
+            var result = lifetime ? mc.registerTool(tool, { signal: lifetime.signal }) : mc.registerTool(tool);
+            if (result && typeof result.catch === 'function') result.catch(fallback);
+          } catch (error) {
+            fallback();
+          }
+        }
+
+        function catalog() {
+          return fetch('/mcp/catalog.json', {
+            headers: { Accept: 'application/json' },
+            signal: requestSignal(5000)
+          })
+            .then(function (response) {
+              if (!response.ok) throw new Error('catalog request failed: HTTP ' + response.status);
+              return response.json();
+            })
+            .catch(function (error) {
+              throw new Error('Could not load /mcp/catalog.json', { cause: error });
+            });
+        }
+
+        register({
+          name: 'go_to_section',
+          description: 'Scroll the landing page to one section: work, about, engineering, studies, opensource or references.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              section: { type: 'string', enum: SECTIONS, description: 'Section id to scroll to.' }
+            },
+            required: ['section'],
+            additionalProperties: false
+          },
+          execute: function (args) {
+            var section = args && args.section;
+            if (SECTIONS.indexOf(section) === -1) return { ok: false, error: 'Unknown section: ' + section };
+            var target = document.getElementById(section);
+            if (!target) {
+              location.href = '/' + lang + '/#' + section;
+              return { ok: true, navigated: true, url: location.href };
+            }
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            history.replaceState(null, '', '#' + section);
+            return { ok: true, section: section };
+          }
+        });
+
+        register({
+          name: 'list_projects',
+          description: 'List every featured case study and secondary package with its id, name and canonical URL.',
+          inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+          execute: function () {
+            return catalog().then(function (data) {
+              return {
+                ok: true,
+                count: data.projects.length,
+                projects: data.projects.map(function (project) {
+                  return { id: project.id, name: project.name, url: project.url || null, tier: project.tier };
+                })
+              };
+            }).catch(failure);
+          }
+        });
+
+        register({
+          name: 'open_project',
+          description: 'Navigate to the case study of one project, by id or name (for example "trustsight").',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              id: { type: 'string', description: 'Project id, e.g. "trustsight".' }
+            },
+            required: ['id'],
+            additionalProperties: false
+          },
+          execute: function (args) {
+            var wanted = String((args && args.id) || '').trim().toLowerCase();
+            if (!wanted) return { ok: false, error: 'Missing required argument "id".' };
+            return catalog().then(function (data) {
+              var project = data.projects.find(function (item) {
+                return item.id.toLowerCase() === wanted || item.name.toLowerCase() === wanted;
+              });
+              if (!project) return { ok: false, error: 'No project with id ' + wanted };
+              if (!project.url) return { ok: false, error: project.name + ' has no case study page', links: project.links };
+              location.href = project.url;
+              return { ok: true, navigated: true, url: project.url };
+            }).catch(failure);
+          }
+        });
+
+        register({
+          name: 'read_summary',
+          description: 'Return the site summary an agent should read first (llms.txt), with the canonical URLs of the main sections.',
+          inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+          execute: function () {
+            return fetch('/llms.txt', {
+              headers: { Accept: 'text/plain' },
+              signal: requestSignal(5000)
+            })
+              .then(function (response) {
+                if (!response.ok) throw new Error('llms.txt request failed: HTTP ' + response.status);
+                return response.text();
+              })
+              .then(function (text) {
+                return { ok: Boolean(text), url: location.origin + '/llms.txt', text: text };
+              })
+              .catch(failure);
+          }
+        });
+      })();
+    </script></body></html>

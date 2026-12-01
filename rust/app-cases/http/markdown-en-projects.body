@@ -1,0 +1,336 @@
+---
+title: "Projects | Emiliano G.O."
+description: "Open source packages, tools, and experiments."
+image: "https://emiliano-go.com/og-image.png"
+canonical: "https://emiliano-go.com/en/projects/"
+---
+
+# All Projects
+
+Open source packages, tools, and experiments.
+
+### [DBWarden](/en/work/dbwarden)
+
+Declarative schema compiler that derives deterministic database migrations from SQLAlchemy models.
+
+Python 3.12+ SQLAlchemy 2.0 PostgreSQL MySQL MariaDB SQLite ClickHouse
+
+GitHub ↗ Docs ↗ Explore →
+
+### [TrustSight](/en/work/trustsight)
+
+Evidence-driven security analysis for AUR packages. It never executes code, never fetches sources, and fails closed when coverage is incomplete.
+
+Python 3.11+ Arch Linux SQLite Ed25519 libgit2
+
+GitHub ↗ Docs ↗ Explore →
+
+### [rypipe](/en/work/rypipe)
+
+Reusable ingestion framework. Rust core, Python bindings. Add a new format by implementing two traits.
+
+Rust 1.78+ Python 3.10+ PyO3 Apache Arrow mmap
+
+GitHub ↗ Docs ↗ Explore →
+
+### [Kestrel](/en/work/kestrel)
+
+Standalone Arch-based Linux distribution with Hyprland + Quickshell and a kernel-level per-task scheduling bridge.
+
+Arch Linux Hyprland Quickshell sched\_ext Btrfs Shell
+
+GitHub ↗ ISO ↗ Explore →
+
+### [postal](/en/work/postal)
+
+A standalone native WhatsApp client that speaks the multi-device protocol directly. No webview, no forced history download.
+
+Rust Tauri 2 Svelte 5 SQLite MIT
+
+GitHub ↗ Release v0.1.0 ↗ Explore →
+
+### [neurafly](/en/work/neurafly)
+
+Real audio in, real neurons firing, real time. A terminal visualizer wired to the actual FlyWire whole-brain connectome.
+
+Rust TUI / Braille Audio DSP FlyWire Connectome MIT
+
+GitHub ↗ crates.io ↗ Explore →
+
+### [easeo](/en/work/easeo)
+
+A deterministic SEO metadata generator: one Rust core with Python, Node.js, and Rust APIs.
+
+Rust core Python Node.js JSON-LD MIT
+
+GitHub ↗ Docs ↗ Explore →
+
+### [ClickVault](/en/work/clickvault)
+
+HashiCorp Vault database secrets engine plugin for ClickHouse. Dynamic credentials, password rotation, cluster-aware DDL.
+
+Go 1.26+ Vault SDK ClickHouse Database secrets
+
+GitHub ↗ Explore →
+
+### [dsig](/en/work/dsig)
+
+GPG message signing for Vencord / Vesktop. Authorship attestation for every message.
+
+TypeScript GPG / OpenPGP Vencord Discord
+
+GitHub ↗ Explore →
+
+### [xmlstreamer-ng](/en/work/xmlstreamer-ng)
+
+Fault-isolating XML feed streamer built on rypipe, adapted from carlosplanchon/xmlstreamer. Bounded memory, conservative recovery, explicit partial failures.
+
+Python 3.11+ Rust (rypipe-core) Apache Arrow PyO3
+
+GitHub ↗ PyPI ↗ Explore →
+
+### [eclipse](/en/work/eclipse)
+
+Byte-level distillation rig for Ornith 1.5 9B. Exact EOT targets, a 48M byte student, and a reproducible feasibility study.
+
+Python PyTorch llama.cpp CUDA
+
+GitHub ↗ Explore →
+
+### [crxml](https://github.com/emiliano-go/crxml)
+
+Crystal Reports XML parser built on the rypipe engine. 184 Python tests + 63 Rust tests, differential testing, bounded memory.
+
+Rust Python XML Arrow
+
+GitHub ↗
+
+### [totem](https://github.com/emiliano-go/totem)
+
+Persistent memory layer for engineering agents. MCP server + CLI for decisions, gotchas, invariants and assumptions.
+
+Python SQLite MCP
+
+GitHub ↗
+
+### [RBG](https://github.com/emiliano-go/RBG)
+
+Single-LLM control plane for coding agents: deterministic retrieval, verification and small learned models.
+
+Python libSQL MCP
+
+GitHub ↗
+
+### [gpg-mcp](https://github.com/emiliano-go/gpg-mcp)
+
+Security-focused MCP server for GnuPG: sign, verify, encrypt, decrypt and manage keys without exposing private key material to the agent.
+
+Python GnuPG MCP
+
+GitHub ↗
+
+Other projects
+
+### schemap
+
+Automatic Pydantic v2 schemas from SQLAlchemy 2.0 ORM models. 149 tests, thorough edge-case coverage.
+
+Python Pydantic SQLAlchemy
+
+[GitHub ↗](https://github.com/emiliano-go/schemap) [PyPI ↗](https://pypi.org/project/schemap/)
+
+### detrack
+
+Strip tracking parameters from URLs. 345 patterns, zero dependencies, 126 tests.
+
+Python
+
+[GitHub ↗](https://github.com/emiliano-go/detrack) [PyPI ↗](https://pypi.org/project/detrack/)
+
+### dbwarden-harness
+
+Release-certification harness across 5 databases. 189 tests, 12 suites, MCP server.
+
+Python Docker Testcontainers
+
+[GitHub ↗](https://github.com/dbwarden-org/dbwarden-harness)
+
+### vigil
+
+Self-hosted GitHub activity tracker. Syncs every commit into ClickHouse, serves streaks and breakdowns over a REST API.
+
+Python FastAPI ClickHouse Prefect
+
+[GitHub ↗](https://github.com/emiliano-go/vigil)
+
+### mapcreator
+
+Browser-based multi-floor building map editor with A\* pathfinding and JSON export. React 19 + Canvas, live demo.
+
+TypeScript React Canvas A\*
+
+[GitHub ↗](https://github.com/emiliano-go/mapcreator) [Demo ↗](https://mapcreator.emiliano-go.com)
+
+### acrresolv
+
+Hybrid acronym resolver: lookup + rules + T5-small fallback. 95.5% accuracy on unseen data, <1 ms rules path.
+
+Python T5-small NLP
+
+[GitHub ↗](https://github.com/emiliano-go/acrresolv) [PyPI ↗](https://pypi.org/project/acrresolv/)
+
+### interferon
+
+Docker sidecar watcher + Python SDK: container lifecycle events become typed immune signals over HTTP SSE.
+
+Python Docker SSE
+
+[GitHub ↗](https://github.com/emiliano-go/interferon)
+
+### tagurl
+
+Natural-language query to ranked semantic tags and an SEO URL path. Design spec, implementation in progress.
+
+Python NLP SEO
+
+[GitHub ↗](https://github.com/emiliano-go/tagurl)
+
+### lambda-compiler
+
+Compile Python lambdas into declarative filter specs via CPython bytecode analysis. Extracted from rypipe.
+
+Python Bytecode
+
+[GitHub ↗](https://github.com/emiliano-go/lambda-compiler)
+
+### carpricepredictor
+
+Linear-regression car price predictor: modular pipeline, FastAPI service, and browser front end, all containerized.
+
+Python scikit-learn FastAPI Docker
+
+[GitHub ↗](https://github.com/emiliano-go/carpricepredictor)
+
+### autoimmune-disorder-prediction
+
+ML exploration of the All Autoimmune Disorder 10k dataset: reproducible ingestion/cleaning pipeline plus EDA notebooks.
+
+Python scikit-learn Jupyter pandas
+
+[GitHub ↗](https://github.com/emiliano-go/autoimmune-disorder-prediction)
+
+### portable-oss
+
+Config-driven dashboard for open source projects. One TOML file drives live GitHub and package stats, themes and generated project pages.
+
+TypeScript Astro TOML
+
+[GitHub ↗](https://github.com/emiliano-go/portable-oss)
+
+### hestia
+
+Self-hostable agentic project cockpit with persistent Totem memory.
+
+Python FastAPI Totem
+
+[GitHub ↗](https://github.com/emiliano-go/hestia)
+
+### opencode-bgj
+
+MCP server that gives coding agents supervised background shell jobs without blocking the turn.
+
+TypeScript Bun MCP
+
+[GitHub ↗](https://github.com/emiliano-go/opencode-bgj)
+
+### panopticon
+
+Read-only index of repositories, Git history, releases, packages and CI metadata, exposed as REST, MCP and a dashboard.
+
+Python FastAPI SQLite MCP
+
+[GitHub ↗](https://github.com/emiliano-go/panopticon)
+
+### laya-coding-decisions
+
+Training data and tooling for a coding-agent judge used by the Hestia decision engine.
+
+Python ML
+
+[GitHub ↗](https://github.com/emiliano-go/laya-coding-decisions)
+
+## DBWarden Ecosystem
+
+The DBWarden project grew into a full ecosystem: core migration engine, language bindings via libwlite and wlite, plugins for RBAC/types/extensions/seeds/sandbox/FastAPI, and a release-certification harness across 5 databases.
+
+Python · Testing
+
+### dbwarden-harness
+
+Black-box validation harness for releases
+
+Multi-language · SQLite
+
+### wlite
+
+CLI and bindings (C++, Rust, Python, Go, Zig) for libwlite
+
+C · SQLite
+
+### libwlite
+
+C library for SQLite schema management
+
+Python · Redis
+
+### dbwarden-redis
+
+Redis-backed distributed migration locking
+
+Python · FastAPI
+
+### dbwarden-fastapi
+
+FastAPI sessions, health checks, migration routes
+
+Python · ClickHouse
+
+### dbwarden-ch-rbac
+
+ClickHouse role-based access control
+
+Python · PostgreSQL
+
+### dbwarden-pgsql-types
+
+PostgreSQL custom types: ENUMs, domains, composites
+
+Python · PostgreSQL
+
+### dbwarden-pgsql-rbac
+
+PostgreSQL roles, grants, row-level security
+
+Python · PostgreSQL
+
+### dbwarden-pgsql-extensions
+
+PostgreSQL extension management
+
+Python · Scaffolding
+
+### dbwarden-plugin-template
+
+Template for building DBWarden plugins
+
+Python · Data
+
+### dbwarden-seeds
+
+Seed data management across environments
+
+Python · Testing
+
+### dbwarden-sandbox
+
+Sandbox testing against temporary databases

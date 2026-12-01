@@ -1,0 +1,644 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0a0c0e"><link rel="manifest" href="/site.webmanifest"><link rel="preload" href="/_astro/barlow-condensed-latin-700-normal.v1xN8_Wq.69fa7164.woff2" as="font" type="font/woff2" crossorigin><link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt"><link rel="alternate" type="text/markdown" href="/fr/work/xmlstreamer-ng/index.md" title="Markdown"><link rel="ai-catalog" href="/.well-known/ai-catalog.json"><link rel="api-catalog" href="/.well-known/api-catalog"><link rel="service-doc" type="text/markdown" href="/api.md"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><title>xmlstreamer-ng | Emiliano G.O.</title><meta name="description" content="Streamer XML à isolation des fautes sur rypipe, adapté de carlosplanchon/xmlstreamer. Mémoire bornée et récupération conservatrice."><link rel="canonical" href="https://emiliano-go.com/fr/work/xmlstreamer-ng/"><meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"><!-- hreflang alternates --><link rel="alternate" hreflang="en" href="https://emiliano-go.com/en/work/xmlstreamer-ng/"><link rel="alternate" hreflang="es" href="https://emiliano-go.com/es/work/xmlstreamer-ng/"><link rel="alternate" hreflang="fr" href="https://emiliano-go.com/fr/work/xmlstreamer-ng/"><link rel="alternate" hreflang="x-default" href="https://emiliano-go.com/en/work/xmlstreamer-ng/"><meta property="og:type" content="website"><meta property="og:title" content="xmlstreamer-ng | Emiliano G.O."><meta property="og:description" content="Streamer XML à isolation des fautes sur rypipe, adapté de carlosplanchon/xmlstreamer. Mémoire bornée et récupération conservatrice."><meta property="og:url" content="https://emiliano-go.com/fr/work/xmlstreamer-ng/"><meta property="og:image" content="https://emiliano-go.com/og-image.png"><meta property="og:image:alt" content="Emiliano G.O. - portfolio preview card"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="Emiliano G.O."><meta property="og:locale" content="fr_FR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="es_ES"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="xmlstreamer-ng | Emiliano G.O."><meta name="twitter:description" content="Streamer XML à isolation des fautes sur rypipe, adapté de carlosplanchon/xmlstreamer. Mémoire bornée et récupération conservatrice."><meta name="twitter:image" content="https://emiliano-go.com/og-image.png"><meta name="twitter:site" content="@emiliano_gando"><meta name="twitter:creator" content="@emiliano_gando"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","description":"Streamer XML à isolation des fautes sur rypipe, adapté de carlosplanchon/xmlstreamer. Mémoire bornée et récupération conservatrice.","image":"https://emiliano-go.com/og-image.png","name":"xmlstreamer-ng | Emiliano G.O.","publisher":{"@id":"https://emiliano-go.com/#person"},"url":"https://emiliano-go.com/fr/work/xmlstreamer-ng/","@id":"https://emiliano-go.com/fr/work/xmlstreamer-ng/#webpage","inLanguage":"fr","isPartOf":{"@id":"https://emiliano-go.com/#website"},"author":{"@id":"https://emiliano-go.com/#person"},"dateModified":"2026-11-18","breadcrumb":{"@id":"https://emiliano-go.com/fr/work/xmlstreamer-ng/#breadcrumb"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://emiliano-go.com/fr/","name":"EMILIANO G.O.","position":1},{"@type":"ListItem","item":"https://emiliano-go.com/fr/projects/","name":"Projets","position":2},{"@type":"ListItem","item":"https://emiliano-go.com/fr/work/xmlstreamer-ng/","name":"xmlstreamer-ng","position":3}],"@id":"https://emiliano-go.com/fr/work/xmlstreamer-ng/#breadcrumb"},{"@context":"https://schema.org","@type":"Person","name":"Emiliano Gandini Outeda","givenName":"Emiliano","familyName":"Gandini Outeda","jobTitle":"Ingénieur Systèmes & Infrastructure","url":"https://emiliano-go.com/","image":"https://emiliano-go.com/og-image.png","sameAs":["https://github.com/emiliano-go","https://www.linkedin.com/in/emiliano-go"],"knowsAbout":["Distributed systems","Database internals","Developer tooling","Security engineering","Data engineering"],"worksFor":{"@type":"Organization","name":"Indépendant"},"alumniOf":{"@type":"EducationalOrganization","name":"Universidad de la Republica"},"address":{"@type":"PostalAddress","addressLocality":"Montevideo","addressCountry":"UY"},"@id":"https://emiliano-go.com/#person"}]</script><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="preconnect" href="https://challenges.cloudflare.com"><link rel="preconnect" href="https://blog.emiliano-go.com"><script>
+      (function() {
+        var stored = localStorage.getItem('theme');
+        var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+        if (stored === 'light' || (!stored && prefersLight)) {
+          document.documentElement.classList.add('light');
+        } else {
+          document.documentElement.classList.remove('light');
+        }
+        var a11y = localStorage.getItem('a11y');
+        if (a11y) {
+          try {
+            var s = JSON.parse(a11y);
+            if (s.contrast === 'high') document.documentElement.setAttribute('data-contrast', 'high');
+            if (s.fontsize === 'large' || s.fontsize === 'xlarge') document.documentElement.setAttribute('data-fontsize', s.fontsize);
+          } catch(e) {}
+        }
+        // Remember the effective language: the edge redirect on /, /projects and
+        // /about honours this cookie over Accept-Language, so an explicit choice
+        // through the switcher is never overridden by a guessed locale.
+        function syncLangCookie() {
+          try {
+            document.cookie = 'lang=' + (document.documentElement.lang || 'en')
+              + '; path=/; max-age=31536000; samesite=lax';
+          } catch (e) {}
+        }
+        syncLangCookie();
+        document.addEventListener('astro:page-load', syncLangCookie);
+        if (!window.__astroThemeInit) {
+          window.__astroThemeInit = true;
+          document.addEventListener('astro:page-load', function() {
+            var stored = localStorage.getItem('theme');
+            var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+            if (stored === 'light' || (!stored && prefersLight)) {
+              document.documentElement.classList.add('light');
+            } else {
+              document.documentElement.classList.remove('light');
+            }
+            var a11y = localStorage.getItem('a11y');
+            if (a11y) {
+              try {
+                var s = JSON.parse(a11y);
+                if (s.contrast === 'high') document.documentElement.setAttribute('data-contrast', 'high');
+                if (s.fontsize === 'large' || s.fontsize === 'xlarge') document.documentElement.setAttribute('data-fontsize', s.fontsize);
+              } catch(e) {}
+            }
+          });
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/Layout.EItZR3Ib.410d902a.css"><style>@keyframes nav-fade-in{0%{opacity:0}to{opacity:1}}#nav[data-astro-cid-wpvy4v7s]{animation:.6s ease-out .3s forwards nav-fade-in}
+</style></head><body class="bg-(--color-bg) font-[family-name:var(--font-body)] text-(--color-text-base) antialiased" data-copied-label="E-mail copié :" data-copy-failed-label="Copie impossible :" data-close-label="Fermer"><a class="skip-link" href="#main">Aller au contenu</a><div id="i18n-wrapper" class="i18n-show"><header data-astro-cid-wpvy4v7s><nav id="nav" aria-label="Principal" class="fixed top-0 left-0 right-0 z-50 border-b border-transparent opacity-0" data-astro-cid-wpvy4v7s><div class="mx-auto w-[85%] md:w-[60%] max-w-none min-w-0 flex items-center justify-between py-5" data-astro-cid-wpvy4v7s><a href="/fr" class="font-[family-name:var(--font-display)] text-xl font-bold tracking-widest uppercase text-(--color-text-head)" data-astro-cid-wpvy4v7s>EMILIANO G.O.</a><ul class="hidden md:flex md:gap-5 lg:gap-7 list-none" data-astro-cid-wpvy4v7s><li data-astro-cid-wpvy4v7s><a href="/fr/about" class="text-[13px] font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>À propos</a></li><li data-astro-cid-wpvy4v7s><a href="/fr/#engineering" class="text-[13px] font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Ingénierie</a></li><li data-astro-cid-wpvy4v7s><a href="/fr/projects" class="text-[13px] font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Projets</a></li><li data-astro-cid-wpvy4v7s><a href="/fr/#studies" class="text-[13px] font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Formation</a></li><li data-astro-cid-wpvy4v7s><a href="https://github.com/emiliano-go" target="_blank" rel="noopener noreferrer" class="text-[13px] font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>GitHub</a></li><li class="flex items-center gap-2" data-astro-cid-wpvy4v7s><div class="relative" id="lang-dd-wrap" data-astro-cid-wpvy4v7s><button type="button" id="lang-dd-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-dd-desk" aria-label="Langue" class="flex items-center gap-1 px-2 py-1 border border-(--color-border) rounded text-xs font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100 cursor-pointer" data-astro-cid-wpvy4v7s>FR <span class="text-xs" aria-hidden="true" data-astro-cid-wpvy4v7s>▾</span></button><div class="absolute right-0 top-full mt-1 min-w-[68px] bg-(--color-bg) border border-(--color-border) shadow-lg opacity-0 pointer-events-none transition-opacity duration-75 z-50" id="lang-dd-desk" inert data-astro-cid-wpvy4v7s><a href="/en" hreflang="en" lang="en" aria-label="English" data-lang="en" class="block px-3 py-1.5 text-xs font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) hover:bg-(--color-border-subtle) transition-colors duration-75" data-astro-cid-wpvy4v7s>EN</a><a href="/es" hreflang="es" lang="es" aria-label="Español" data-lang="es" class="block px-3 py-1.5 text-xs font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) hover:bg-(--color-border-subtle) transition-colors duration-75" data-astro-cid-wpvy4v7s>ES</a></div></div><button id="theme-toggle-desktop" class="flex items-center px-2 py-1 border border-(--color-border) rounded text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100 cursor-pointer" aria-label="Changer de thème" data-astro-cid-wpvy4v7s><svg id="sun-icon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><circle cx="12" cy="12" r="5" data-astro-cid-wpvy4v7s></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" data-astro-cid-wpvy4v7s></path></svg><svg id="moon-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" data-astro-cid-wpvy4v7s></path></svg></button><div class="relative" id="a11y-dd-wrap" data-astro-cid-wpvy4v7s><button id="a11y-btn" class="flex items-center px-2 py-1 border border-(--color-border) rounded text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100 cursor-pointer" aria-label="Réglages d'accessibilité" aria-haspopup="true" aria-expanded="false" data-astro-cid-wpvy4v7s><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-wpvy4v7s><circle cx="12" cy="4.5" r="2.5" data-astro-cid-wpvy4v7s></circle><path d="M12 7v5m0 0l-3 7m3-7l3 7M6 10.5h12" data-astro-cid-wpvy4v7s></path></svg></button><div id="a11y-dd" class="absolute right-0 top-full mt-1 w-40 bg-(--color-bg) border border-(--color-border) shadow-lg opacity-0 pointer-events-none transition-opacity duration-75 z-50" data-astro-cid-wpvy4v7s><div class="p-2.5 space-y-2.5" data-astro-cid-wpvy4v7s><button id="a11y-toggle-contrast" class="flex items-center justify-between w-full text-xs font-mono text-(--color-text-muted) hover:text-(--color-text-bright) cursor-pointer" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>Contraste élevé</span><span id="a11y-contrast-dot" class="w-2 h-2 rounded-full bg-(--color-border)" data-astro-cid-wpvy4v7s></span></button><button id="a11y-toggle-font" class="flex items-center justify-between w-full text-xs font-mono text-(--color-text-muted) hover:text-(--color-text-bright) cursor-pointer" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>Texte plus grand</span><span id="a11y-font-dot" class="w-2 h-2 rounded-full bg-(--color-border)" data-astro-cid-wpvy4v7s></span></button></div></div></div></li></ul><div class="md:hidden flex items-center gap-2" data-astro-cid-wpvy4v7s><button id="theme-toggle-mobile" class="text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100 cursor-pointer" aria-label="Changer de thème" data-astro-cid-wpvy4v7s><svg id="sun-icon-mobile" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><circle cx="12" cy="12" r="5" data-astro-cid-wpvy4v7s></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" data-astro-cid-wpvy4v7s></path></svg><svg id="moon-icon-mobile" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" data-astro-cid-wpvy4v7s></path></svg></button><button id="a11y-btn-mobile" class="text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100 cursor-pointer" aria-label="Réglages d'accessibilité" data-astro-cid-wpvy4v7s><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-wpvy4v7s><circle cx="12" cy="4.5" r="2.5" data-astro-cid-wpvy4v7s></circle><path d="M12 7v5m0 0l-3 7m3-7l3 7M6 10.5h12" data-astro-cid-wpvy4v7s></path></svg></button><button id="menu-btn" class="flex flex-col gap-1.5 p-2 cursor-pointer relative z-10" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu" data-label-open="Ouvrir le menu" data-label-close="Fermer le menu" data-astro-cid-wpvy4v7s><span class="block w-5 h-px bg-(--color-text-muted) transition-[transform,background-color] duration-100" data-astro-cid-wpvy4v7s></span><span class="block w-5 h-px bg-(--color-text-muted) transition-[transform,background-color] duration-100" data-astro-cid-wpvy4v7s></span><span class="block w-5 h-px bg-(--color-text-muted) transition-[transform,background-color] duration-100" data-astro-cid-wpvy4v7s></span></button></div></div></nav><div id="a11y-dd-mobile" class="hidden fixed bottom-20 left-4 right-4 bg-(--color-bg) border border-(--color-border) shadow-lg z-50 p-3" data-astro-cid-wpvy4v7s><p class="text-xs font-mono uppercase tracking-[0.1em] text-(--color-text-dim) mb-2" data-astro-cid-wpvy4v7s>Accessibilité</p><button id="a11y-toggle-contrast-m" class="flex items-center justify-between w-full text-xs font-mono text-(--color-text-muted) py-1.5 cursor-pointer" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>Contraste élevé</span><span id="a11y-contrast-dot-m" class="w-2.5 h-2.5 rounded-full bg-(--color-border)" data-astro-cid-wpvy4v7s></span></button><button id="a11y-toggle-font-m" class="flex items-center justify-between w-full text-xs font-mono text-(--color-text-muted) py-1.5 cursor-pointer" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>Texte plus grand</span><span id="a11y-font-dot-m" class="w-2.5 h-2.5 rounded-full bg-(--color-border)" data-astro-cid-wpvy4v7s></span></button></div><div id="mobile-menu" class="md:hidden fixed inset-0 z-40 pt-20 opacity-0 pointer-events-none transition-opacity duration-300 bg-(--color-bg)" inert data-astro-cid-wpvy4v7s><button id="menu-close" class="absolute top-6 right-[7.5%] md:hidden text-(--color-text-muted) hover:text-(--color-text-bright) text-2xl cursor-pointer" aria-label="Fermer le menu" data-astro-cid-wpvy4v7s>✕</button><ul class="flex flex-col items-center gap-8 pt-16 list-none" data-astro-cid-wpvy4v7s><li data-astro-cid-wpvy4v7s><a href="/fr/about" class="text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>À propos</a></li><li data-astro-cid-wpvy4v7s><a href="/fr/#engineering" class="text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Ingénierie</a></li><li data-astro-cid-wpvy4v7s><a href="/fr/projects" class="text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Projets</a></li><li data-astro-cid-wpvy4v7s><a href="/fr/#studies" class="text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Formation</a></li><li data-astro-cid-wpvy4v7s><a href="https://github.com/emiliano-go" target="_blank" rel="noopener noreferrer" class="text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>GitHub</a></li><li class="flex items-center justify-center gap-4" data-astro-cid-wpvy4v7s><div class="flex items-center gap-2" id="mobile-lang-links" data-astro-cid-wpvy4v7s><a href="/en" hreflang="en" lang="en" aria-label="English" class="inline-flex items-center min-h-[44px] px-3 py-1.5 text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-lang="en" data-astro-cid-wpvy4v7s>EN</a><a href="/es" hreflang="es" lang="es" aria-label="Español" class="inline-flex items-center min-h-[44px] px-3 py-1.5 text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-lang="es" data-astro-cid-wpvy4v7s>ES</a><a href="/fr" hreflang="fr" lang="fr" aria-label="Français" aria-current="true" class="inline-flex items-center min-h-[44px] px-3 py-1.5 text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-lang="fr" data-astro-cid-wpvy4v7s>FR</a></div><button id="theme-toggle-overlay" class="flex items-center gap-2 text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100 cursor-pointer" aria-label="Changer de thème" data-astro-cid-wpvy4v7s><svg id="sun-icon-overlay" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><circle cx="12" cy="12" r="5" data-astro-cid-wpvy4v7s></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" data-astro-cid-wpvy4v7s></path></svg><svg id="moon-icon-overlay" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" data-astro-cid-wpvy4v7s></path></svg></button></li></ul></div></header><script>
+if (!window.__astroNavInit) {
+window.__astroNavInit = true;
+
+  function currentPath() {
+    var p = location.pathname;
+    var m = p.match(/^\/(en|es|fr)(\/.*)?$/);
+    return m ? (m[2] || '/') : p;
+  }
+
+  function retargetLangLinks(root) {
+    if (!root) return;
+    var cp = currentPath();
+    root.querySelectorAll('a[data-lang]').forEach(function(a) {
+      a.href = '/' + a.getAttribute('data-lang') + cp;
+    });
+  }
+
+  function updateIcons() {
+    var isLight = document.documentElement.classList.contains('light');
+    document.querySelectorAll('[id^="sun-icon"]').forEach(function(el) { el.classList.toggle('hidden', !isLight); });
+    document.querySelectorAll('[id^="moon-icon"]').forEach(function(el) { el.classList.toggle('hidden', isLight); });
+  }
+
+  function setTheme(light) {
+    if (light) {
+      document.documentElement.classList.add('light');
+      localStorage.setItem('theme', 'light');
+    } else {
+      document.documentElement.classList.remove('light');
+      localStorage.setItem('theme', 'dark');
+    }
+    updateIcons();
+  }
+
+  function updateDots() {
+    var c = document.documentElement.getAttribute('data-contrast') === 'high';
+    var f = document.documentElement.getAttribute('data-fontsize');
+    var d1 = document.getElementById('a11y-contrast-dot');
+    var d2 = document.getElementById('a11y-font-dot');
+    var d1m = document.getElementById('a11y-contrast-dot-m');
+    var d2m = document.getElementById('a11y-font-dot-m');
+    if (d1) d1.style.background = c ? 'var(--color-accent)' : 'var(--color-border)';
+    if (d2) d2.style.background = f ? 'var(--color-accent)' : 'var(--color-border)';
+    if (d1m) d1m.style.background = c ? 'var(--color-accent)' : 'var(--color-border)';
+    if (d2m) d2m.style.background = f ? 'var(--color-accent)' : 'var(--color-border)';
+  }
+
+  function saveA11y() {
+    localStorage.setItem('a11y', JSON.stringify({
+      contrast: document.documentElement.getAttribute('data-contrast') || 'normal',
+      fontsize: document.documentElement.getAttribute('data-fontsize') || 'normal'
+    }));
+  }
+
+  function toggleContrast() {
+    var el = document.documentElement;
+    if (el.getAttribute('data-contrast') === 'high') el.removeAttribute('data-contrast');
+    else el.setAttribute('data-contrast', 'high');
+    saveA11y(); updateDots();
+  }
+
+  function toggleFont() {
+    var el = document.documentElement;
+    var cur = el.getAttribute('data-fontsize');
+    if (!cur) el.setAttribute('data-fontsize', 'large');
+    else if (cur === 'large') el.setAttribute('data-fontsize', 'xlarge');
+    else el.removeAttribute('data-fontsize');
+    saveA11y(); updateDots();
+  }
+
+  function setMenu(open) {
+    var menuBtn = document.getElementById('menu-btn');
+    var mobileMenu = document.getElementById('mobile-menu');
+    var menuClose = document.getElementById('menu-close');
+    if (!menuBtn || !mobileMenu) return;
+    var bars = menuBtn.querySelectorAll('span');
+    mobileMenu.classList.toggle('opacity-100', open);
+    mobileMenu.classList.toggle('pointer-events-auto', open);
+    mobileMenu.classList.toggle('opacity-0', !open);
+    mobileMenu.classList.toggle('pointer-events-none', !open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', menuBtn.getAttribute(open ? 'data-label-close' : 'data-label-open'));
+    if (open) mobileMenu.removeAttribute('inert');
+    else mobileMenu.setAttribute('inert', '');
+    if (open) {
+      bars[0].style.transform = 'translateY(7px) rotate(45deg)';
+      bars[1].style.transform = 'scaleX(0)';
+      bars[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+      if (menuClose) menuClose.focus();
+    } else {
+      bars.forEach(function(b) { b.style.transform = ''; b.style.backgroundColor = ''; });
+    }
+  }
+
+  function setDesktopDD(open) {
+    var desktopDD = document.getElementById('lang-dd-desk');
+    var ddBtn = document.getElementById('lang-dd-btn');
+    if (!desktopDD || !ddBtn) return;
+    desktopDD.classList.toggle('opacity-100', open);
+    desktopDD.classList.toggle('pointer-events-auto', open);
+    desktopDD.classList.toggle('opacity-0', !open);
+    desktopDD.classList.toggle('pointer-events-none', !open);
+    ddBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) desktopDD.removeAttribute('inert');
+    else desktopDD.setAttribute('inert', '');
+  }
+
+  // Single delegated click handler for ALL interactive elements
+  document.addEventListener('click', function(e) {
+    var t = e.target;
+
+    // Theme toggle (any)
+    if (t.closest('[id^="theme-toggle"]')) {
+      setTheme(!document.documentElement.classList.contains('light'));
+      return;
+    }
+
+    // Desktop language dropdown button
+    if (t.closest('#lang-dd-btn')) {
+      e.stopPropagation();
+      var ddBtn = document.getElementById('lang-dd-btn');
+      setDesktopDD(ddBtn.getAttribute('aria-expanded') !== 'true');
+      return;
+    }
+
+    // Desktop language dropdown: click outside closes
+    var ddWrap = document.getElementById('lang-dd-wrap');
+    if (ddWrap && !ddWrap.contains(t)) {
+      setDesktopDD(false);
+    }
+
+    // Desktop a11y button
+    if (t.closest('#a11y-btn')) {
+      e.stopPropagation();
+      var btn = document.getElementById('a11y-btn');
+      var dd = document.getElementById('a11y-dd');
+      if (btn && dd) {
+        var open = dd.style.opacity === '1';
+        dd.style.opacity = open ? '0' : '1';
+        dd.style.pointerEvents = open ? 'none' : 'auto';
+        btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      }
+      return;
+    }
+
+    // Desktop a11y: click outside closes
+    var a11yDd = document.getElementById('a11y-dd');
+    var a11yBtn = document.getElementById('a11y-btn');
+    if (a11yBtn && a11yDd && !a11yBtn.contains(t) && !a11yDd.contains(t)) {
+      a11yDd.style.opacity = '0';
+      a11yDd.style.pointerEvents = 'none';
+      a11yBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    // Mobile a11y button
+    if (t.closest('#a11y-btn-mobile')) {
+      var ddM = document.getElementById('a11y-dd-mobile');
+      if (ddM) ddM.classList.toggle('hidden');
+      return;
+    }
+
+    // Mobile a11y: click outside closes
+    var btnM = document.getElementById('a11y-btn-mobile');
+    var ddM2 = document.getElementById('a11y-dd-mobile');
+    if (btnM && ddM2 && !btnM.contains(t) && !ddM2.contains(t)) {
+      ddM2.classList.add('hidden');
+    }
+
+    // A11y toggle buttons
+    if (t.closest('#a11y-toggle-contrast') || t.closest('#a11y-toggle-contrast-m')) {
+      toggleContrast();
+      return;
+    }
+    if (t.closest('#a11y-toggle-font') || t.closest('#a11y-toggle-font-m')) {
+      toggleFont();
+      return;
+    }
+
+    // Mobile menu open
+    if (t.closest('#menu-btn')) {
+      var menuBtn = document.getElementById('menu-btn');
+      setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
+      return;
+    }
+
+    // Mobile menu close
+    if (t.closest('#menu-close')) {
+      var menuBtn2 = document.getElementById('menu-btn');
+      setMenu(false);
+      if (menuBtn2) menuBtn2.focus();
+      return;
+    }
+  });
+
+  // Mobile menu links close the menu
+  document.getElementById('mobile-menu')?.addEventListener('click', function(e) {
+    if (e.target.closest('a')) setMenu(false);
+  });
+
+  // Keyboard: Escape closes things
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      var menuBtn = document.getElementById('menu-btn');
+      if (menuBtn && menuBtn.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        menuBtn.focus();
+      }
+      var ddBtn = document.getElementById('lang-dd-btn');
+      if (ddBtn && ddBtn.getAttribute('aria-expanded') === 'true') {
+        setDesktopDD(false);
+        ddBtn.focus();
+      }
+      var a11yDd = document.getElementById('a11y-dd');
+      var a11yBtn = document.getElementById('a11y-btn');
+      if (a11yBtn && a11yDd && a11yBtn.getAttribute('aria-expanded') === 'true') {
+        a11yDd.style.opacity = '0';
+        a11yDd.style.pointerEvents = 'none';
+        a11yBtn.setAttribute('aria-expanded', 'false');
+      }
+    }
+  });
+
+  // At the top the header is fully transparent; it gets a surface and a
+  // hairline once the content scrolls under it.
+  function updateNav() {
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    var scrolled = (window.scrollY || window.pageYOffset) > 40;
+    nav.style.backgroundColor = scrolled ? 'var(--color-bg)' : 'transparent';
+    nav.style.borderBottomColor = scrolled ? 'var(--color-border)' : 'transparent';
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  // Language dropdown focusout
+  var ddWrap = document.getElementById('lang-dd-wrap');
+  if (ddWrap) {
+    ddWrap.addEventListener('focusout', function(e) {
+      if (!ddWrap.contains(e.relatedTarget)) setDesktopDD(false);
+    });
+  }
+
+  // State updates that run on every page load
+  document.addEventListener('astro:page-load', function() {
+    var desktopDD = document.getElementById('lang-dd-desk');
+    retargetLangLinks(desktopDD);
+    var mobileLinks = document.getElementById('mobile-lang-links');
+    retargetLangLinks(mobileLinks);
+    var curLang = document.documentElement.lang || 'en';
+    if (mobileLinks) {
+      mobileLinks.querySelectorAll('a').forEach(function(a) {
+        a.style.fontWeight = a.getAttribute('data-lang') === curLang ? 'bold' : '';
+      });
+    }
+    updateIcons();
+    updateDots();
+    updateNav();
+  });
+}
+</script><main id="main" class="project-main pt-24" style="--project-accent: #3f9e8a; --project-accent-light: #26695c;"><!-- Dossier hero --><section class="relative overflow-hidden border-b border-(--color-border-subtle)"><div class="project-grid absolute inset-0 opacity-50" aria-hidden="true"></div><div class="pointer-events-none absolute -top-40 right-[4%] h-80 w-80 rounded-full opacity-20 blur-[130px]" style="background: #3f9e8a;" aria-hidden="true"></div><div class="relative mx-auto w-[85%] md:w-[72%] xl:w-[66%] min-w-0 pb-0 pt-8 md:pt-10"><nav aria-label="Fil d’Ariane" class="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.1em] text-(--color-text-dim)"><a href="/fr" class="hover:text-(--color-text-bright) transition-colors duration-100">Accueil</a><span aria-hidden="true">/</span><a href="/fr/projects" class="hover:text-(--color-text-bright) transition-colors duration-100">Projets</a><span aria-hidden="true">/</span><span class="text-(--color-text-muted)" aria-current="page">xmlstreamer-ng</span></nav><div class="project-rise mt-8 grid items-start gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-14"><div class="min-w-0"><div class="mb-4 flex items-center gap-3"><span class="font-mono text-[10px] text-(--color-accent)">09</span><span class="h-px w-10 bg-(--color-accent)" aria-hidden="true"></span><span class="font-mono text-[10px] uppercase tracking-[0.16em] text-(--color-text-dim)">Données · Flux XML</span></div><h1 class="mb-5 text-balance font-[family-name:var(--font-display)] text-[clamp(44px,7vw,84px)] font-bold uppercase leading-[0.9] tracking-wide text-(--color-accent)">xmlstreamer-ng</h1><p class="mb-3 max-w-[560px] text-pretty text-sm leading-relaxed text-(--color-text-muted)">Streamer de flux XML à isolation des défauts construit sur rypipe, adapté de carlosplanchon/xmlstreamer. Mémoire bornée, récupération conservatrice et échecs partiels explicites.</p><p class="mb-6 max-w-[560px] text-pretty text-xs leading-relaxed text-(--color-text-dim)">Une adaptation de carlosplanchon/xmlstreamer basée sur rypipe qui diffuse des flux XML volumineux ou endommagés vers des enregistrements Python sans masquer les éléments corrompus.</p><div class="mb-6 flex flex-wrap gap-1.5"><span class="border border-(--color-border) px-2 py-0.5 font-mono text-[10px] text-(--color-text-dim)">Python 3.11+</span><span class="border border-(--color-border) px-2 py-0.5 font-mono text-[10px] text-(--color-text-dim)">Rust (rypipe-core)</span><span class="border border-(--color-border) px-2 py-0.5 font-mono text-[10px] text-(--color-text-dim)">Apache Arrow</span><span class="border border-(--color-border) px-2 py-0.5 font-mono text-[10px] text-(--color-text-dim)">PyO3</span></div><div class="flex flex-wrap gap-2"><a href="https://github.com/emiliano-go/xmlstreamer-ng" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 border px-3 py-1.5 font-mono text-[10px] transition-colors duration-100 border-(--color-accent) text-(--color-accent) hover:bg-(--color-accent) hover:text-(--color-bg)">GitHub <span class="text-[8px]" aria-hidden="true">↗</span></a><a href="https://pypi.org/project/xmlstreamer-ng/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 border px-3 py-1.5 font-mono text-[10px] transition-colors duration-100 border-(--color-border) text-(--color-text-muted) hover:border-(--color-text-muted) hover:text-(--color-text-bright)">PyPI <span class="text-[8px]" aria-hidden="true">↗</span></a><a href="https://github.com/emiliano-go/rypipe" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 border px-3 py-1.5 font-mono text-[10px] transition-colors duration-100 border-(--color-border) text-(--color-text-muted) hover:border-(--color-text-muted) hover:text-(--color-text-bright)">rypipe <span class="text-[8px]" aria-hidden="true">↗</span></a></div><p class="mt-4 font-mono text-[10px] text-(--color-text-dim)">Mis à jour le <time datetime="2026-11-18">18 novembre 2026</time></p></div><div class="w-full min-w-0"><aside class="dossier w-full"><div class="flex items-center justify-between border-b border-(--color-border-subtle) px-4 py-3"><span class="font-mono text-[9px] uppercase tracking-[0.16em] text-(--color-text-dim)">Architecture</span><span class="font-mono text-[9px] text-(--color-accent)">09</span></div><div class="p-4"><pre class="whitespace-pre-wrap break-words font-[family-name:var(--font-mono)] text-[10px] leading-relaxed text-(--color-text-muted)">HTTP / GZIP / fichier → tokenizer d&#39;octets → analyseur Rust par élément → enregistrements plats ou lots Arrow</pre></div><div class="flex items-center justify-between border-t border-(--color-border-subtle) px-4 py-2.5 font-mono text-[9px] uppercase tracking-[0.1em] text-(--color-text-dim)"><span>Licence · MIT</span><span>4 technologies</span></div></aside><section class="dossier mt-3 w-full" data-project-activity data-repos="emiliano-go/xmlstreamer-ng,emiliano-go/rypipe" data-loading="Chargement des derniers commits…" data-empty="Aucune donnée de commit." data-error="Activité des commits indisponible." data-lang="fr" aria-labelledby="project-activity-heading"><div class="flex items-center justify-between border-b border-(--color-border-subtle) px-4 py-3"><span id="project-activity-heading" class="font-mono text-[9px] uppercase tracking-[0.16em] text-(--color-text-muted)">Dernier commit du dépôt</span></div><div id="project-activity-list" class="max-h-80 overflow-y-auto px-4 py-2" aria-live="polite"><p class="py-2 text-[11px] text-(--color-text-muted)">Chargement des derniers commits…</p></div></section><script data-astro-rerun>
+(function () {
+  var root = document.querySelector('[data-project-activity]');
+  if (!root || !root.dataset.repos || root.dataset.bound) return;
+  root.dataset.bound = '1';
+
+  var list = root.querySelector('[id="project-activity-list"]');
+  var repos = root.dataset.repos.split(',').filter(Boolean);
+  if (!list) return;
+  if (!repos.length) {
+    list.textContent = root.dataset.empty;
+    return;
+  }
+
+  var lang = root.dataset.lang || document.documentElement.lang || 'en';
+  var rtf;
+  try {
+    rtf = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
+  } catch (err) {
+    rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+  }
+
+  function ago(iso) {
+    if (!iso) return '';
+    var diff = (new Date(iso).getTime() - Date.now()) / 1000;
+    var abs = Math.abs(diff);
+    if (abs < 60) return rtf.format(Math.round(diff), 'second');
+    if (abs < 3600) return rtf.format(Math.round(diff / 60), 'minute');
+    if (abs < 86400) return rtf.format(Math.round(diff / 3600), 'hour');
+    if (abs < 2592000) return rtf.format(Math.round(diff / 86400), 'day');
+    if (abs < 31536000) return rtf.format(Math.round(diff / 2592000), 'month');
+    return rtf.format(Math.round(diff / 31536000), 'year');
+  }
+
+  function renderRow(item) {
+    var link = document.createElement('a');
+    link.href = item.url || 'https://github.com/' + item.repo;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.className = 'block border-b border-(--color-border-subtle) py-2.5 last:border-0 hover:bg-(--color-surface) -mx-2 px-2 transition-colors';
+
+    var top = document.createElement('div');
+    top.className = 'mb-0.5 flex items-baseline justify-between gap-2';
+
+    var repo = document.createElement('span');
+    repo.className = 'truncate font-mono text-[10px] text-(--color-accent)';
+    repo.textContent = item.repo;
+
+    var time = document.createElement('span');
+    time.className = 'whitespace-nowrap font-mono text-[9px] text-(--color-text-muted)';
+    time.textContent = item.error ? '' : ago(item.date);
+
+    top.append(repo, time);
+
+    var message = document.createElement('p');
+    message.className = 'truncate text-[11px] leading-snug text-(--color-text-muted)';
+    message.textContent = item.error ? root.dataset.error : item.message;
+
+    link.append(top, message);
+    return link;
+  }
+
+  fetch('/api/katib?endpoint=repo-commits&repos=' + encodeURIComponent(repos.join(',')))
+    .then(function (response) {
+      if (!response.ok) throw new Error('Request failed');
+      return response.json();
+    })
+    .then(function (data) {
+      if (!data || !Array.isArray(data.repos) || !data.repos.length) {
+        list.textContent = root.dataset.empty;
+        return;
+      }
+      var commits = data.repos
+        .filter(function (item) { return !item.error && item.date; })
+        .sort(function (a, b) { return new Date(b.date).getTime() - new Date(a.date).getTime(); });
+      if (!commits.length) {
+        list.textContent = root.dataset.error;
+        return;
+      }
+      list.replaceChildren(renderRow(commits[0]));
+    })
+    .catch(function () {
+      list.textContent = root.dataset.error;
+    });
+})();
+</script></div></div><div class="mt-10 grid grid-cols-2 gap-px border-t border-(--color-border-subtle) bg-(--color-border-subtle) md:grid-cols-4"><div class="bg-(--color-bg) px-4 py-5"><p class="mb-1 font-mono text-[9px] uppercase tracking-[0.12em] text-(--color-text-dim)">Débit parallèle</p><p class="font-[family-name:var(--font-display)] text-2xl font-bold leading-none text-(--color-success)">15,8M lignes/s</p></div><div class="bg-(--color-bg) px-4 py-5"><p class="mb-1 font-mono text-[9px] uppercase tracking-[0.12em] text-(--color-text-dim)">Débit</p><p class="font-[family-name:var(--font-display)] text-2xl font-bold leading-none text-(--color-success)">2,12 Go/s</p></div><div class="bg-(--color-bg) px-4 py-5"><p class="mb-1 font-mono text-[9px] uppercase tracking-[0.12em] text-(--color-text-dim)">Parallèle borné</p><p class="font-[family-name:var(--font-display)] text-2xl font-bold leading-none text-(--color-text-dim)">10,2M lignes/s</p></div><div class="bg-(--color-bg) px-4 py-5"><p class="mb-1 font-mono text-[9px] uppercase tracking-[0.12em] text-(--color-text-dim)">Pic RSS (borné)</p><p class="font-[family-name:var(--font-display)] text-2xl font-bold leading-none text-(--color-text-dim)">202 Mo</p></div></div></div></section><!-- Body --><div class="mx-auto w-[85%] md:w-[72%] xl:w-[66%] min-w-0"><nav aria-label="Sections" class="no-scrollbar flex gap-1 overflow-x-auto border-b border-(--color-border-subtle) py-2.5 lg:hidden"><a href="#probl-me" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">01 Problème</a><a href="#origine" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">02 Origine</a><a href="#pourquoi-c-est-dur" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">03 Pourquoi c&#39;est dur</a><a href="#d-bit" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">04 Débit</a><a href="#r-sultats-du-benchmark" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">05 Résultats du benchmark</a><a href="#d-cisions-cl-s" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">06 Décisions clés</a><a href="#garanties" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">07 Garanties</a><a href="#compromis" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">08 Compromis</a></nav><div class="grid lg:grid-cols-[220px_1fr] lg:gap-10"><aside class="hidden py-12 lg:block"><div class="sticky top-28"><p class="mb-4 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-(--color-text-bright)">Index</p><ol class="border-l border-(--color-border-subtle)"><li><a href="#probl-me" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">01</span>Problème</a></li><li><a href="#origine" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">02</span>Origine</a></li><li><a href="#pourquoi-c-est-dur" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">03</span>Pourquoi c&#39;est dur</a></li><li><a href="#d-bit" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">04</span>Débit</a></li><li><a href="#r-sultats-du-benchmark" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">05</span>Résultats du benchmark</a></li><li><a href="#d-cisions-cl-s" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">06</span>Décisions clés</a></li><li><a href="#garanties" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">07</span>Garanties</a></li><li><a href="#compromis" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">08</span>Compromis</a></li></ol><a href="/fr/projects" class="mt-6 inline-flex items-center gap-1.5 font-mono text-[13px] text-(--color-text-bright) underline underline-offset-2 transition-colors duration-100 hover:text-(--color-accent)"><span aria-hidden="true">←</span> Tous les projets</a></div></aside><div class="min-w-0 divide-y divide-(--color-border-subtle)"><section id="probl-me" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">01</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Problème</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><div class="max-w-[640px] space-y-3"><p class="text-pretty text-sm leading-relaxed text-(--color-text-muted)">Les flux XML volumineux provenant de systèmes distants sont souvent mal formés, mal codés ou interrompus en cours de transit. Un analyseur strict perd l&#39;intégralité du document au profit d&#39;un seul enregistrement brisé ; un analyseur de récupération agressif peut réécrire silencieusement le balisage endommagé dans des enregistrements qui n&#39;ont jamais existé.</p><p class="text-pretty text-sm leading-relaxed text-(--color-text-muted)">xmlstreamer-ng est conçu pour l&#39;espace entre ces deux comportements : livrer chaque élément intact avant et après une corruption localisée, ne jamais inventer d&#39;enregistrements et signaler ce qui a été supprimé au lieu de présenter un traitement incomplet comme un succès.</p></div></section><section id="origine" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">02</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Origine</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><div class="max-w-[640px] space-y-3"><p class="text-pretty text-sm leading-relaxed text-(--color-text-muted)">xmlstreamer-ng est basé sur <a href="https://github.com/carlosplanchon/xmlstreamer" class="text-(--color-accent) underline underline-offset-2 hover:text-(--color-text-bright)" target="_blank" rel="noopener noreferrer">carlosplanchon/xmlstreamer</a> de Carlos A. Planchón (MIT) et conserve son approche de streaming par élément pour les flux XML volumineux ou endommagés. Le moteur d&#39;analyse repose sur <a href="https://github.com/emiliano-go/rypipe" class="text-(--color-accent) underline underline-offset-2 hover:text-(--color-text-bright)" target="_blank" rel="noopener noreferrer">rypipe</a> (rypipe-core), qui fournit le tokenizer d&#39;octets, le splitter, l&#39;analyse par élément et l&#39;exécution Arrow.</p></div></section><section id="pourquoi-c-est-dur" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">03</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Pourquoi c&#39;est dur</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><div class="max-w-[640px] space-y-3"><p class="text-pretty text-sm leading-relaxed text-(--color-text-muted)">La reprise doit être conservatrice sans devenir inutile. Les balises séparatrices doivent être reconnues à l&#39;intérieur des commentaires, CDATA, des instructions de traitement et DOCTYPE sans jamais être inventées par eux. La détection de codage doit vaincre une déclaration XML mensongère sans corrompre un UTF-8 valide. La mémoire limitée doit être conservée tandis que les éléments, les sections de balisage et les descripteurs peuvent chacun être plus grands que le tampon de lecture.</p><p class="text-pretty text-sm leading-relaxed text-(--color-text-muted)">Le chemin en colonnes ajoute un deuxième contrat : le même moteur Rust doit produire des lots Arrow sous projection, filtrage et exécution parallèle, avec une sémantique de suppression d&#39;éléments mal formés identique au chemin de streaming.</p></div></section><section id="d-bit" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">04</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Débit</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><div class="max-w-[640px] space-y-3"><p class="text-pretty text-sm leading-relaxed text-(--color-text-muted)">Derniers benchmarks sur un Ryzen 7 5800X avec un flux de 128 Mio et 951 898 éléments : XmlSource en parallèle (8 threads) atteint 15,8M lignes/s et 2,12 Go/s ; le streaming parallèle borné atteint 10,2M lignes/s et 1,36 Go/s avec 202 Mo de RSS maximal.</p></div></section><section id="r-sultats-du-benchmark" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">05</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Résultats du benchmark</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><div class="max-w-[760px] overflow-x-auto"><table class="w-full border-collapse text-left text-[11px]"><caption class="sr-only">Résultats du benchmark</caption><thead><tr class="border-b border-(--color-border)"><th scope="col" class="whitespace-nowrap px-2 py-2 font-mono text-[9px] uppercase tracking-[0.1em] text-(--color-text-muted)">Moteur</th><th scope="col" class="whitespace-nowrap px-2 py-2 font-mono text-[9px] uppercase tracking-[0.1em] text-(--color-text-muted)">Mode</th><th scope="col" class="whitespace-nowrap px-2 py-2 font-mono text-[9px] uppercase tracking-[0.1em] text-(--color-text-muted)">items/s</th><th scope="col" class="whitespace-nowrap px-2 py-2 font-mono text-[9px] uppercase tracking-[0.1em] text-(--color-text-muted)">Mo/s</th><th scope="col" class="whitespace-nowrap px-2 py-2 font-mono text-[9px] uppercase tracking-[0.1em] text-(--color-text-muted)">RSS max</th></tr></thead><tbody><tr class="border-b border-(--color-border-subtle)"><th scope="row" class="whitespace-nowrap px-2 py-2 font-mono font-medium text-(--color-text-bright)">xmlstreamer-ng</th><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">XmlSource parallèle (8 threads)</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">15,8M</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">2122,6</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">283 Mo</td></tr><tr class="border-b border-(--color-border-subtle)"><th scope="row" class="whitespace-nowrap px-2 py-2 font-mono font-medium text-(--color-text-bright)">xmlstreamer-ng</th><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">Parallèle borné (8 threads)</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">10,2M</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">1364,7</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">202 Mo</td></tr><tr class="border-b border-(--color-border-subtle)"><th scope="row" class="whitespace-nowrap px-2 py-2 font-mono font-medium text-(--color-text-bright)">xmlstreamer-ng</th><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">XmlSource colonnaire</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">4,6M</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">621,6</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">297 Mo</td></tr><tr class="border-b border-(--color-border-subtle)"><th scope="row" class="whitespace-nowrap px-2 py-2 font-mono font-medium text-(--color-text-bright)">quick-xml (natif)</th><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">parse + comptage seulement</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">3,2M</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">433,0</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">14 Mo</td></tr><tr class="border-b border-(--color-border-subtle)"><th scope="row" class="whitespace-nowrap px-2 py-2 font-mono font-medium text-(--color-text-bright)">lxml iterparse</th><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">dicts par élément</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">304k</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">40,8</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">26 Mo</td></tr><tr class="border-b border-(--color-border-subtle)"><th scope="row" class="whitespace-nowrap px-2 py-2 font-mono font-medium text-(--color-text-bright)">xmlstreamer (original)</th><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">dicts par élément</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">103k</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">13,8</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">34 Mo</td></tr></tbody></table><p class="mt-2 text-[10px] leading-relaxed text-(--color-text-muted)">Flux synthétique de 128 Mio, 951 898 éléments, médiane de 5 exécutions sur un Ryzen 7 5800X. Les lignes natives ne font que parser et compter ; elles ne construisent pas d&#39;enregistrements.</p></div></section><section id="d-cisions-cl-s" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">06</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Décisions clés</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"><div class="border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><h3 class="mb-1.5 font-mono text-xs font-medium text-(--color-text-head)">Deux API, un moteur</h3><p class="text-[11px] leading-relaxed text-(--color-text-muted)">StreamInterpreter conserve le contrat de récupération par article ; XmlSource expose la projection, le filtrage et les lots parallèles Arrow à partir du même analyseur Rust.</p></div><div class="border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><h3 class="mb-1.5 font-mono text-xs font-medium text-(--color-text-head)">Comptabilisation des échecs explicites</h3><p class="text-[11px] leading-relaxed text-(--color-text-muted)">Les éléments mal formés sont enregistrés et comptés, jamais réparés en silence. Les statistiques de clôture distinguent les dommages causés au flux des éléments supprimés par le filtre de l&#39;appelant.</p></div><div class="border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><h3 class="mb-1.5 font-mono text-xs font-medium text-(--color-text-head)">Reprise conservatrice</h3><p class="text-[11px] leading-relaxed text-(--color-text-muted)">La corruption contenue à l&#39;intérieur d&#39;un objet ne laisse tomber que cet objet. Les sections qui ne se ferment jamais sont un choix documenté via Sections(on_limit=...), annoncé avec un avertissement.</p></div></div></section><section id="garanties" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">07</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Garanties</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><div class="max-w-[640px]"><div class="proof-panel max-w-[440px]"><div class="label">Contracter</div><div class="item"><span class="key">Article endommagé</span><span class="text-(--color-success)">DROPPED + WARNED</span></div><div class="item"><span class="key">Voisins valides</span><span class="text-(--color-success)">DELIVERED</span></div><div class="item"><span class="key">Des disques inventés</span><span class="text-(--color-success)">NEVER</span></div><div class="item"><span class="key">Mémoire</span><span class="text-(--color-success)">BOUNDED</span></div><div class="item"><span class="key">Encoder les mensonges</span><span class="text-(--color-success)">CONTENT WINS</span></div></div></div></section><section id="compromis" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">08</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Compromis</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><ul class="max-w-[640px] space-y-2"><li class="flex gap-3 text-sm leading-relaxed text-(--color-text-muted)"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-(--color-accent)" aria-hidden="true"></span><span class="text-pretty">La balise de séparation ne doit pas s&#39;emboîter à l&#39;intérieur d&#39;elle-même</span></li><li class="flex gap-3 text-sm leading-relaxed text-(--color-text-muted)"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-(--color-accent)" aria-hidden="true"></span><span class="text-pretty">Les éléments sont construits à partir du texte de l&#39;élément et non des attributs XML.</span></li><li class="flex gap-3 text-sm leading-relaxed text-(--color-text-muted)"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-(--color-accent)" aria-hidden="true"></span><span class="text-pretty">Une entrée non fiable et bien formée peut être mieux servie par lxml.iterparse</span></li><li class="flex gap-3 text-sm leading-relaxed text-(--color-text-muted)"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-(--color-accent)" aria-hidden="true"></span><span class="text-pretty">Le API par article est plus lent que l&#39;adaptateur en colonne/parallèle</span></li></ul></section></div></div></div><!-- Prev / next --><nav aria-label="Navigation entre projets" class="border-t border-(--color-border-subtle)"><div class="mx-auto grid w-[85%] md:w-[72%] xl:w-[66%] sm:grid-cols-2"><a href="/fr/work/dsig" class="group flex flex-col gap-1 border-b border-(--color-border-subtle) py-6 sm:border-b-0 sm:border-r sm:pr-6"><span class="font-mono text-[9px] uppercase tracking-[0.16em] text-(--color-text-dim)">← Précédent</span><span class="font-[family-name:var(--font-display)] text-xl font-bold uppercase tracking-wide text-(--color-text-muted) transition-colors duration-100 group-hover:text-(--color-accent)">dsig</span></a><a href="/fr/work/eclipse" class="group flex flex-col items-start gap-1 py-6 sm:items-end sm:pl-6"><span class="font-mono text-[9px] uppercase tracking-[0.16em] text-(--color-text-dim)">Suivant →</span><span class="font-[family-name:var(--font-display)] text-xl font-bold uppercase tracking-wide text-(--color-text-muted) transition-colors duration-100 group-hover:text-(--color-accent)">eclipse</span></a></div></nav><script data-astro-rerun>
+      (function () {
+        var nodes = document.querySelectorAll('[data-release-repo]');
+        for (var i = 0; i < nodes.length; i++) {
+          var node = nodes[i];
+          if (node.dataset.releaseBound) continue;
+          node.dataset.releaseBound = '1';
+          var repo = node.dataset.releaseRepo;
+          fetch('/api/katib?endpoint=latest-release&repo=' + encodeURIComponent(repo))
+            .then(function (response) {
+              if (!response.ok) throw new Error('Request failed');
+              return response.json();
+            })
+            .then(function (data) {
+              if (data && data.tag) node.textContent = data.tag;
+            })
+            .catch(function () {});
+        }
+      })();
+    </script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","@id":"https://emiliano-go.com/fr/work/xmlstreamer-ng/#software","name":"xmlstreamer-ng","description":"Streamer XML à isolation des fautes sur rypipe, adapté de carlosplanchon/xmlstreamer. Mémoire bornée et récupération conservatrice.","codeRepository":"https://github.com/emiliano-go/xmlstreamer-ng","programmingLanguage":["Python 3.11+","Rust (rypipe-core)"],"keywords":"Python 3.11+, Rust (rypipe-core), Apache Arrow, PyO3","license":"https://opensource.org/licenses/MIT","author":{"@id":"https://emiliano-go.com/#person"},"dateModified":"2026-11-18"}</script></main><footer class="py-8 border-t border-(--color-border-subtle)"><div class="mx-auto w-[85%] md:w-[60%] max-w-none min-w-0"><div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4"><div><p class="text-sm text-(--color-text-head) mb-1">Emiliano G.O.</p><p class="text-xs font-mono text-(--color-text-dim)">Systèmes / Backend / Ingénierie des données</p></div><div class="flex flex-wrap gap-3"><a href="https://github.com/emiliano-go" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100">GitHub ↗</a><a href="https://www.linkedin.com/in/emiliano-go" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100">LinkedIn ↗</a><a href="https://blog.emiliano-go.com" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100">Blog ↗</a></div></div><p class="text-xs font-mono text-(--color-text-dim) mt-6">© 2026 Emiliano G.O.</p></div></footer></div><script>
+      (function () {
+        if (window.__astroEmailToast) return;
+        window.__astroEmailToast = true;
+
+        function copyText(text, done) {
+          function fallback() {
+            var area = document.createElement('textarea');
+            area.value = text;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.top = '-1000px';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            var ok = false;
+            try {
+              ok = document.execCommand('copy');
+            } catch (error) {
+              ok = false;
+            }
+            document.body.removeChild(area);
+            done(ok);
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(function () {
+              done(true);
+            }, fallback);
+          } else {
+            fallback();
+          }
+        }
+
+        function showToast(email, ok) {
+          var toast = document.getElementById('copy-email-toast');
+          if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'copy-email-toast';
+            toast.className = 'copy-toast fixed bottom-4 left-4 right-4 z-[60] flex items-start gap-3 border border-(--color-border-subtle) border-l-2 bg-(--color-surface)/85 backdrop-blur-md px-4 py-3 text-xs text-(--color-text-muted) shadow-lg sm:bottom-6 sm:left-auto sm:right-6 sm:max-w-[380px]';
+            toast.style.borderLeftColor = 'var(--color-accent)';
+            toast.setAttribute('role', 'status');
+            toast.setAttribute('aria-live', 'polite');
+            toast.innerHTML = '<p class="min-w-0 flex-1 break-all"><span data-toast-label></span> <span class="font-mono text-(--color-text-bright)" data-toast-email></span></p>'
+              + '<button type="button" data-toast-close class="shrink-0 cursor-pointer text-(--color-text-dim) transition-colors duration-150 hover:text-(--color-text-bright)">'
+              + '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>'
+              + '</button>';
+            document.body.appendChild(toast);
+            toast.querySelector('[data-toast-close]').addEventListener('click', function () {
+              toast.remove();
+            });
+          }
+
+          var copiedLabel = document.body.getAttribute('data-copied-label') || '';
+          var failedLabel = document.body.getAttribute('data-copy-failed-label') || '';
+          var closeLabel = document.body.getAttribute('data-close-label') || '';
+          toast.querySelector('[data-toast-label]').textContent = ok ? copiedLabel : failedLabel;
+          var closeButton = toast.querySelector('[data-toast-close]');
+          if (closeButton && closeLabel) closeButton.setAttribute('aria-label', closeLabel);
+          toast.querySelector('[data-toast-email]').textContent = email;
+          var close = toast.querySelector('[data-toast-close]');
+          if (close) close.focus({ preventScroll: true });
+        }
+
+        document.addEventListener('click', function (event) {
+          var target = event.target instanceof Element ? event.target.closest('[data-copy-email-token]') : null;
+          if (!target) return;
+          var token = target.getAttribute('data-copy-email-token') || '';
+          if (!token) return;
+          var email = '';
+          try {
+            email = atob(token);
+          } catch (error) {
+            return;
+          }
+          if (!email) return;
+          event.preventDefault();
+          copyText(email, function (ok) {
+            showToast(email, ok);
+          });
+        });
+      })();
+    </script><!-- WebMCP: expose the site's read-only actions to browser agents. The API is
+         feature-detected (document.modelContext, older builds navigator.modelContext);
+         nothing runs when it is absent. Data comes from /mcp/catalog.json and
+         /llms.txt, the same sources the MCP endpoint uses. --><script>
+      (function () {
+        var mc = (typeof document !== 'undefined' && document.modelContext)
+          || (typeof navigator !== 'undefined' && navigator.modelContext);
+        if (!mc || typeof mc.registerTool !== 'function') return;
+        if (window.__webmcpRegistered) return;
+        window.__webmcpRegistered = true;
+
+        // One signal for the page lifetime (it unregisters the tools when the page
+        // goes away) combined with a per-request deadline via AbortSignal.any.
+        var lifetime = typeof AbortController === 'function' ? new AbortController() : null;
+        if (lifetime) {
+          window.addEventListener('pagehide', function () {
+            lifetime.abort(new DOMException('Page hidden', 'AbortError'));
+          }, { once: true });
+        }
+        var lang = document.documentElement.lang || 'en';
+        var SECTIONS = ['work', 'about', 'engineering', 'studies', 'opensource', 'references'];
+
+        function requestSignal(ms) {
+          if (!lifetime) return AbortSignal.timeout(ms);
+          return AbortSignal.any([lifetime.signal, AbortSignal.timeout(ms)]);
+        }
+
+        function failure(error) {
+          return { ok: false, error: String((error && error.message) || error || 'unknown error') };
+        }
+
+        function register(tool) {
+          function fallback() {
+            try {
+              Promise.resolve(mc.registerTool(tool)).catch(function () {});
+            } catch (error) {}
+          }
+          try {
+            var result = lifetime ? mc.registerTool(tool, { signal: lifetime.signal }) : mc.registerTool(tool);
+            if (result && typeof result.catch === 'function') result.catch(fallback);
+          } catch (error) {
+            fallback();
+          }
+        }
+
+        function catalog() {
+          return fetch('/mcp/catalog.json', {
+            headers: { Accept: 'application/json' },
+            signal: requestSignal(5000)
+          })
+            .then(function (response) {
+              if (!response.ok) throw new Error('catalog request failed: HTTP ' + response.status);
+              return response.json();
+            })
+            .catch(function (error) {
+              throw new Error('Could not load /mcp/catalog.json', { cause: error });
+            });
+        }
+
+        register({
+          name: 'go_to_section',
+          description: 'Scroll the landing page to one section: work, about, engineering, studies, opensource or references.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              section: { type: 'string', enum: SECTIONS, description: 'Section id to scroll to.' }
+            },
+            required: ['section'],
+            additionalProperties: false
+          },
+          execute: function (args) {
+            var section = args && args.section;
+            if (SECTIONS.indexOf(section) === -1) return { ok: false, error: 'Unknown section: ' + section };
+            var target = document.getElementById(section);
+            if (!target) {
+              location.href = '/' + lang + '/#' + section;
+              return { ok: true, navigated: true, url: location.href };
+            }
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            history.replaceState(null, '', '#' + section);
+            return { ok: true, section: section };
+          }
+        });
+
+        register({
+          name: 'list_projects',
+          description: 'List every featured case study and secondary package with its id, name and canonical URL.',
+          inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+          execute: function () {
+            return catalog().then(function (data) {
+              return {
+                ok: true,
+                count: data.projects.length,
+                projects: data.projects.map(function (project) {
+                  return { id: project.id, name: project.name, url: project.url || null, tier: project.tier };
+                })
+              };
+            }).catch(failure);
+          }
+        });
+
+        register({
+          name: 'open_project',
+          description: 'Navigate to the case study of one project, by id or name (for example "trustsight").',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              id: { type: 'string', description: 'Project id, e.g. "trustsight".' }
+            },
+            required: ['id'],
+            additionalProperties: false
+          },
+          execute: function (args) {
+            var wanted = String((args && args.id) || '').trim().toLowerCase();
+            if (!wanted) return { ok: false, error: 'Missing required argument "id".' };
+            return catalog().then(function (data) {
+              var project = data.projects.find(function (item) {
+                return item.id.toLowerCase() === wanted || item.name.toLowerCase() === wanted;
+              });
+              if (!project) return { ok: false, error: 'No project with id ' + wanted };
+              if (!project.url) return { ok: false, error: project.name + ' has no case study page', links: project.links };
+              location.href = project.url;
+              return { ok: true, navigated: true, url: project.url };
+            }).catch(failure);
+          }
+        });
+
+        register({
+          name: 'read_summary',
+          description: 'Return the site summary an agent should read first (llms.txt), with the canonical URLs of the main sections.',
+          inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+          execute: function () {
+            return fetch('/llms.txt', {
+              headers: { Accept: 'text/plain' },
+              signal: requestSignal(5000)
+            })
+              .then(function (response) {
+                if (!response.ok) throw new Error('llms.txt request failed: HTTP ' + response.status);
+                return response.text();
+              })
+              .then(function (text) {
+                return { ok: Boolean(text), url: location.origin + '/llms.txt', text: text };
+              })
+              .catch(failure);
+          }
+        });
+      })();
+    </script></body></html>

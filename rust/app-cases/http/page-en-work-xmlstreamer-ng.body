@@ -1,0 +1,644 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0a0c0e"><link rel="manifest" href="/site.webmanifest"><link rel="preload" href="/_astro/barlow-condensed-latin-700-normal.v1xN8_Wq.69fa7164.woff2" as="font" type="font/woff2" crossorigin><link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt"><link rel="alternate" type="text/markdown" href="/en/work/xmlstreamer-ng/index.md" title="Markdown"><link rel="ai-catalog" href="/.well-known/ai-catalog.json"><link rel="api-catalog" href="/.well-known/api-catalog"><link rel="service-doc" type="text/markdown" href="/api.md"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><title>xmlstreamer-ng | Emiliano G.O.</title><meta name="description" content="Fault-isolating XML streamer built on rypipe, adapted from carlosplanchon/xmlstreamer. Bounded memory, conservative recovery."><link rel="canonical" href="https://emiliano-go.com/en/work/xmlstreamer-ng/"><meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"><!-- hreflang alternates --><link rel="alternate" hreflang="en" href="https://emiliano-go.com/en/work/xmlstreamer-ng/"><link rel="alternate" hreflang="es" href="https://emiliano-go.com/es/work/xmlstreamer-ng/"><link rel="alternate" hreflang="fr" href="https://emiliano-go.com/fr/work/xmlstreamer-ng/"><link rel="alternate" hreflang="x-default" href="https://emiliano-go.com/en/work/xmlstreamer-ng/"><meta property="og:type" content="website"><meta property="og:title" content="xmlstreamer-ng | Emiliano G.O."><meta property="og:description" content="Fault-isolating XML streamer built on rypipe, adapted from carlosplanchon/xmlstreamer. Bounded memory, conservative recovery."><meta property="og:url" content="https://emiliano-go.com/en/work/xmlstreamer-ng/"><meta property="og:image" content="https://emiliano-go.com/og-image.png"><meta property="og:image:alt" content="Emiliano G.O. - portfolio preview card"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="Emiliano G.O."><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="fr_FR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="xmlstreamer-ng | Emiliano G.O."><meta name="twitter:description" content="Fault-isolating XML streamer built on rypipe, adapted from carlosplanchon/xmlstreamer. Bounded memory, conservative recovery."><meta name="twitter:image" content="https://emiliano-go.com/og-image.png"><meta name="twitter:site" content="@emiliano_gando"><meta name="twitter:creator" content="@emiliano_gando"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","description":"Fault-isolating XML streamer built on rypipe, adapted from carlosplanchon/xmlstreamer. Bounded memory, conservative recovery.","image":"https://emiliano-go.com/og-image.png","name":"xmlstreamer-ng | Emiliano G.O.","publisher":{"@id":"https://emiliano-go.com/#person"},"url":"https://emiliano-go.com/en/work/xmlstreamer-ng/","@id":"https://emiliano-go.com/en/work/xmlstreamer-ng/#webpage","inLanguage":"en","isPartOf":{"@id":"https://emiliano-go.com/#website"},"author":{"@id":"https://emiliano-go.com/#person"},"dateModified":"2026-11-18","breadcrumb":{"@id":"https://emiliano-go.com/en/work/xmlstreamer-ng/#breadcrumb"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://emiliano-go.com/en/","name":"EMILIANO G.O.","position":1},{"@type":"ListItem","item":"https://emiliano-go.com/en/projects/","name":"Projects","position":2},{"@type":"ListItem","item":"https://emiliano-go.com/en/work/xmlstreamer-ng/","name":"xmlstreamer-ng","position":3}],"@id":"https://emiliano-go.com/en/work/xmlstreamer-ng/#breadcrumb"},{"@context":"https://schema.org","@type":"Person","name":"Emiliano Gandini Outeda","givenName":"Emiliano","familyName":"Gandini Outeda","jobTitle":"Systems & Infrastructure Engineer","url":"https://emiliano-go.com/","image":"https://emiliano-go.com/og-image.png","sameAs":["https://github.com/emiliano-go","https://www.linkedin.com/in/emiliano-go"],"knowsAbout":["Distributed systems","Database internals","Developer tooling","Security engineering","Data engineering"],"worksFor":{"@type":"Organization","name":"Independent"},"alumniOf":{"@type":"EducationalOrganization","name":"Universidad de la Republica"},"address":{"@type":"PostalAddress","addressLocality":"Montevideo","addressCountry":"UY"},"@id":"https://emiliano-go.com/#person"}]</script><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="preconnect" href="https://challenges.cloudflare.com"><link rel="preconnect" href="https://blog.emiliano-go.com"><script>
+      (function() {
+        var stored = localStorage.getItem('theme');
+        var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+        if (stored === 'light' || (!stored && prefersLight)) {
+          document.documentElement.classList.add('light');
+        } else {
+          document.documentElement.classList.remove('light');
+        }
+        var a11y = localStorage.getItem('a11y');
+        if (a11y) {
+          try {
+            var s = JSON.parse(a11y);
+            if (s.contrast === 'high') document.documentElement.setAttribute('data-contrast', 'high');
+            if (s.fontsize === 'large' || s.fontsize === 'xlarge') document.documentElement.setAttribute('data-fontsize', s.fontsize);
+          } catch(e) {}
+        }
+        // Remember the effective language: the edge redirect on /, /projects and
+        // /about honours this cookie over Accept-Language, so an explicit choice
+        // through the switcher is never overridden by a guessed locale.
+        function syncLangCookie() {
+          try {
+            document.cookie = 'lang=' + (document.documentElement.lang || 'en')
+              + '; path=/; max-age=31536000; samesite=lax';
+          } catch (e) {}
+        }
+        syncLangCookie();
+        document.addEventListener('astro:page-load', syncLangCookie);
+        if (!window.__astroThemeInit) {
+          window.__astroThemeInit = true;
+          document.addEventListener('astro:page-load', function() {
+            var stored = localStorage.getItem('theme');
+            var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+            if (stored === 'light' || (!stored && prefersLight)) {
+              document.documentElement.classList.add('light');
+            } else {
+              document.documentElement.classList.remove('light');
+            }
+            var a11y = localStorage.getItem('a11y');
+            if (a11y) {
+              try {
+                var s = JSON.parse(a11y);
+                if (s.contrast === 'high') document.documentElement.setAttribute('data-contrast', 'high');
+                if (s.fontsize === 'large' || s.fontsize === 'xlarge') document.documentElement.setAttribute('data-fontsize', s.fontsize);
+              } catch(e) {}
+            }
+          });
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/Layout.EItZR3Ib.410d902a.css"><style>@keyframes nav-fade-in{0%{opacity:0}to{opacity:1}}#nav[data-astro-cid-wpvy4v7s]{animation:.6s ease-out .3s forwards nav-fade-in}
+</style></head><body class="bg-(--color-bg) font-[family-name:var(--font-body)] text-(--color-text-base) antialiased" data-copied-label="Copied email:" data-copy-failed-label="Copy failed:" data-close-label="Close"><a class="skip-link" href="#main">Skip to content</a><div id="i18n-wrapper" class="i18n-show"><header data-astro-cid-wpvy4v7s><nav id="nav" aria-label="Main" class="fixed top-0 left-0 right-0 z-50 border-b border-transparent opacity-0" data-astro-cid-wpvy4v7s><div class="mx-auto w-[85%] md:w-[60%] max-w-none min-w-0 flex items-center justify-between py-5" data-astro-cid-wpvy4v7s><a href="/en" class="font-[family-name:var(--font-display)] text-xl font-bold tracking-widest uppercase text-(--color-text-head)" data-astro-cid-wpvy4v7s>EMILIANO G.O.</a><ul class="hidden md:flex md:gap-5 lg:gap-7 list-none" data-astro-cid-wpvy4v7s><li data-astro-cid-wpvy4v7s><a href="/en/about" class="text-[13px] font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>About</a></li><li data-astro-cid-wpvy4v7s><a href="/en/#engineering" class="text-[13px] font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Engineering</a></li><li data-astro-cid-wpvy4v7s><a href="/en/projects" class="text-[13px] font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Projects</a></li><li data-astro-cid-wpvy4v7s><a href="/en/#studies" class="text-[13px] font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Studies</a></li><li data-astro-cid-wpvy4v7s><a href="https://github.com/emiliano-go" target="_blank" rel="noopener noreferrer" class="text-[13px] font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>GitHub</a></li><li class="flex items-center gap-2" data-astro-cid-wpvy4v7s><div class="relative" id="lang-dd-wrap" data-astro-cid-wpvy4v7s><button type="button" id="lang-dd-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-dd-desk" aria-label="Language" class="flex items-center gap-1 px-2 py-1 border border-(--color-border) rounded text-xs font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100 cursor-pointer" data-astro-cid-wpvy4v7s>EN <span class="text-xs" aria-hidden="true" data-astro-cid-wpvy4v7s>▾</span></button><div class="absolute right-0 top-full mt-1 min-w-[68px] bg-(--color-bg) border border-(--color-border) shadow-lg opacity-0 pointer-events-none transition-opacity duration-75 z-50" id="lang-dd-desk" inert data-astro-cid-wpvy4v7s><a href="/es" hreflang="es" lang="es" aria-label="Español" data-lang="es" class="block px-3 py-1.5 text-xs font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) hover:bg-(--color-border-subtle) transition-colors duration-75" data-astro-cid-wpvy4v7s>ES</a><a href="/fr" hreflang="fr" lang="fr" aria-label="Français" data-lang="fr" class="block px-3 py-1.5 text-xs font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) hover:bg-(--color-border-subtle) transition-colors duration-75" data-astro-cid-wpvy4v7s>FR</a></div></div><button id="theme-toggle-desktop" class="flex items-center px-2 py-1 border border-(--color-border) rounded text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100 cursor-pointer" aria-label="Toggle theme" data-astro-cid-wpvy4v7s><svg id="sun-icon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><circle cx="12" cy="12" r="5" data-astro-cid-wpvy4v7s></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" data-astro-cid-wpvy4v7s></path></svg><svg id="moon-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" data-astro-cid-wpvy4v7s></path></svg></button><div class="relative" id="a11y-dd-wrap" data-astro-cid-wpvy4v7s><button id="a11y-btn" class="flex items-center px-2 py-1 border border-(--color-border) rounded text-(--color-text-muted) hover:text-(--color-text-bright) hover:border-(--color-text-muted) transition-colors duration-100 cursor-pointer" aria-label="Accessibility settings" aria-haspopup="true" aria-expanded="false" data-astro-cid-wpvy4v7s><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-wpvy4v7s><circle cx="12" cy="4.5" r="2.5" data-astro-cid-wpvy4v7s></circle><path d="M12 7v5m0 0l-3 7m3-7l3 7M6 10.5h12" data-astro-cid-wpvy4v7s></path></svg></button><div id="a11y-dd" class="absolute right-0 top-full mt-1 w-40 bg-(--color-bg) border border-(--color-border) shadow-lg opacity-0 pointer-events-none transition-opacity duration-75 z-50" data-astro-cid-wpvy4v7s><div class="p-2.5 space-y-2.5" data-astro-cid-wpvy4v7s><button id="a11y-toggle-contrast" class="flex items-center justify-between w-full text-xs font-mono text-(--color-text-muted) hover:text-(--color-text-bright) cursor-pointer" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>High contrast</span><span id="a11y-contrast-dot" class="w-2 h-2 rounded-full bg-(--color-border)" data-astro-cid-wpvy4v7s></span></button><button id="a11y-toggle-font" class="flex items-center justify-between w-full text-xs font-mono text-(--color-text-muted) hover:text-(--color-text-bright) cursor-pointer" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>Larger text</span><span id="a11y-font-dot" class="w-2 h-2 rounded-full bg-(--color-border)" data-astro-cid-wpvy4v7s></span></button></div></div></div></li></ul><div class="md:hidden flex items-center gap-2" data-astro-cid-wpvy4v7s><button id="theme-toggle-mobile" class="text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100 cursor-pointer" aria-label="Toggle theme" data-astro-cid-wpvy4v7s><svg id="sun-icon-mobile" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><circle cx="12" cy="12" r="5" data-astro-cid-wpvy4v7s></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" data-astro-cid-wpvy4v7s></path></svg><svg id="moon-icon-mobile" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" data-astro-cid-wpvy4v7s></path></svg></button><button id="a11y-btn-mobile" class="text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100 cursor-pointer" aria-label="Accessibility settings" data-astro-cid-wpvy4v7s><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-wpvy4v7s><circle cx="12" cy="4.5" r="2.5" data-astro-cid-wpvy4v7s></circle><path d="M12 7v5m0 0l-3 7m3-7l3 7M6 10.5h12" data-astro-cid-wpvy4v7s></path></svg></button><button id="menu-btn" class="flex flex-col gap-1.5 p-2 cursor-pointer relative z-10" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-label-open="Open menu" data-label-close="Close menu" data-astro-cid-wpvy4v7s><span class="block w-5 h-px bg-(--color-text-muted) transition-[transform,background-color] duration-100" data-astro-cid-wpvy4v7s></span><span class="block w-5 h-px bg-(--color-text-muted) transition-[transform,background-color] duration-100" data-astro-cid-wpvy4v7s></span><span class="block w-5 h-px bg-(--color-text-muted) transition-[transform,background-color] duration-100" data-astro-cid-wpvy4v7s></span></button></div></div></nav><div id="a11y-dd-mobile" class="hidden fixed bottom-20 left-4 right-4 bg-(--color-bg) border border-(--color-border) shadow-lg z-50 p-3" data-astro-cid-wpvy4v7s><p class="text-xs font-mono uppercase tracking-[0.1em] text-(--color-text-dim) mb-2" data-astro-cid-wpvy4v7s>Accessibility</p><button id="a11y-toggle-contrast-m" class="flex items-center justify-between w-full text-xs font-mono text-(--color-text-muted) py-1.5 cursor-pointer" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>High contrast</span><span id="a11y-contrast-dot-m" class="w-2.5 h-2.5 rounded-full bg-(--color-border)" data-astro-cid-wpvy4v7s></span></button><button id="a11y-toggle-font-m" class="flex items-center justify-between w-full text-xs font-mono text-(--color-text-muted) py-1.5 cursor-pointer" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>Larger text</span><span id="a11y-font-dot-m" class="w-2.5 h-2.5 rounded-full bg-(--color-border)" data-astro-cid-wpvy4v7s></span></button></div><div id="mobile-menu" class="md:hidden fixed inset-0 z-40 pt-20 opacity-0 pointer-events-none transition-opacity duration-300 bg-(--color-bg)" inert data-astro-cid-wpvy4v7s><button id="menu-close" class="absolute top-6 right-[7.5%] md:hidden text-(--color-text-muted) hover:text-(--color-text-bright) text-2xl cursor-pointer" aria-label="Close menu" data-astro-cid-wpvy4v7s>✕</button><ul class="flex flex-col items-center gap-8 pt-16 list-none" data-astro-cid-wpvy4v7s><li data-astro-cid-wpvy4v7s><a href="/en/about" class="text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>About</a></li><li data-astro-cid-wpvy4v7s><a href="/en/#engineering" class="text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Engineering</a></li><li data-astro-cid-wpvy4v7s><a href="/en/projects" class="text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Projects</a></li><li data-astro-cid-wpvy4v7s><a href="/en/#studies" class="text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>Studies</a></li><li data-astro-cid-wpvy4v7s><a href="https://github.com/emiliano-go" target="_blank" rel="noopener noreferrer" class="text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-astro-cid-wpvy4v7s>GitHub</a></li><li class="flex items-center justify-center gap-4" data-astro-cid-wpvy4v7s><div class="flex items-center gap-2" id="mobile-lang-links" data-astro-cid-wpvy4v7s><a href="/en" hreflang="en" lang="en" aria-label="English" aria-current="true" class="inline-flex items-center min-h-[44px] px-3 py-1.5 text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-lang="en" data-astro-cid-wpvy4v7s>EN</a><a href="/es" hreflang="es" lang="es" aria-label="Español" class="inline-flex items-center min-h-[44px] px-3 py-1.5 text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-lang="es" data-astro-cid-wpvy4v7s>ES</a><a href="/fr" hreflang="fr" lang="fr" aria-label="Français" class="inline-flex items-center min-h-[44px] px-3 py-1.5 text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100" data-lang="fr" data-astro-cid-wpvy4v7s>FR</a></div><button id="theme-toggle-overlay" class="flex items-center gap-2 text-lg font-mono tracking-wide text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100 cursor-pointer" aria-label="Toggle theme" data-astro-cid-wpvy4v7s><svg id="sun-icon-overlay" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><circle cx="12" cy="12" r="5" data-astro-cid-wpvy4v7s></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" data-astro-cid-wpvy4v7s></path></svg><svg id="moon-icon-overlay" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" data-astro-cid-wpvy4v7s></path></svg></button></li></ul></div></header><script>
+if (!window.__astroNavInit) {
+window.__astroNavInit = true;
+
+  function currentPath() {
+    var p = location.pathname;
+    var m = p.match(/^\/(en|es|fr)(\/.*)?$/);
+    return m ? (m[2] || '/') : p;
+  }
+
+  function retargetLangLinks(root) {
+    if (!root) return;
+    var cp = currentPath();
+    root.querySelectorAll('a[data-lang]').forEach(function(a) {
+      a.href = '/' + a.getAttribute('data-lang') + cp;
+    });
+  }
+
+  function updateIcons() {
+    var isLight = document.documentElement.classList.contains('light');
+    document.querySelectorAll('[id^="sun-icon"]').forEach(function(el) { el.classList.toggle('hidden', !isLight); });
+    document.querySelectorAll('[id^="moon-icon"]').forEach(function(el) { el.classList.toggle('hidden', isLight); });
+  }
+
+  function setTheme(light) {
+    if (light) {
+      document.documentElement.classList.add('light');
+      localStorage.setItem('theme', 'light');
+    } else {
+      document.documentElement.classList.remove('light');
+      localStorage.setItem('theme', 'dark');
+    }
+    updateIcons();
+  }
+
+  function updateDots() {
+    var c = document.documentElement.getAttribute('data-contrast') === 'high';
+    var f = document.documentElement.getAttribute('data-fontsize');
+    var d1 = document.getElementById('a11y-contrast-dot');
+    var d2 = document.getElementById('a11y-font-dot');
+    var d1m = document.getElementById('a11y-contrast-dot-m');
+    var d2m = document.getElementById('a11y-font-dot-m');
+    if (d1) d1.style.background = c ? 'var(--color-accent)' : 'var(--color-border)';
+    if (d2) d2.style.background = f ? 'var(--color-accent)' : 'var(--color-border)';
+    if (d1m) d1m.style.background = c ? 'var(--color-accent)' : 'var(--color-border)';
+    if (d2m) d2m.style.background = f ? 'var(--color-accent)' : 'var(--color-border)';
+  }
+
+  function saveA11y() {
+    localStorage.setItem('a11y', JSON.stringify({
+      contrast: document.documentElement.getAttribute('data-contrast') || 'normal',
+      fontsize: document.documentElement.getAttribute('data-fontsize') || 'normal'
+    }));
+  }
+
+  function toggleContrast() {
+    var el = document.documentElement;
+    if (el.getAttribute('data-contrast') === 'high') el.removeAttribute('data-contrast');
+    else el.setAttribute('data-contrast', 'high');
+    saveA11y(); updateDots();
+  }
+
+  function toggleFont() {
+    var el = document.documentElement;
+    var cur = el.getAttribute('data-fontsize');
+    if (!cur) el.setAttribute('data-fontsize', 'large');
+    else if (cur === 'large') el.setAttribute('data-fontsize', 'xlarge');
+    else el.removeAttribute('data-fontsize');
+    saveA11y(); updateDots();
+  }
+
+  function setMenu(open) {
+    var menuBtn = document.getElementById('menu-btn');
+    var mobileMenu = document.getElementById('mobile-menu');
+    var menuClose = document.getElementById('menu-close');
+    if (!menuBtn || !mobileMenu) return;
+    var bars = menuBtn.querySelectorAll('span');
+    mobileMenu.classList.toggle('opacity-100', open);
+    mobileMenu.classList.toggle('pointer-events-auto', open);
+    mobileMenu.classList.toggle('opacity-0', !open);
+    mobileMenu.classList.toggle('pointer-events-none', !open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', menuBtn.getAttribute(open ? 'data-label-close' : 'data-label-open'));
+    if (open) mobileMenu.removeAttribute('inert');
+    else mobileMenu.setAttribute('inert', '');
+    if (open) {
+      bars[0].style.transform = 'translateY(7px) rotate(45deg)';
+      bars[1].style.transform = 'scaleX(0)';
+      bars[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+      if (menuClose) menuClose.focus();
+    } else {
+      bars.forEach(function(b) { b.style.transform = ''; b.style.backgroundColor = ''; });
+    }
+  }
+
+  function setDesktopDD(open) {
+    var desktopDD = document.getElementById('lang-dd-desk');
+    var ddBtn = document.getElementById('lang-dd-btn');
+    if (!desktopDD || !ddBtn) return;
+    desktopDD.classList.toggle('opacity-100', open);
+    desktopDD.classList.toggle('pointer-events-auto', open);
+    desktopDD.classList.toggle('opacity-0', !open);
+    desktopDD.classList.toggle('pointer-events-none', !open);
+    ddBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) desktopDD.removeAttribute('inert');
+    else desktopDD.setAttribute('inert', '');
+  }
+
+  // Single delegated click handler for ALL interactive elements
+  document.addEventListener('click', function(e) {
+    var t = e.target;
+
+    // Theme toggle (any)
+    if (t.closest('[id^="theme-toggle"]')) {
+      setTheme(!document.documentElement.classList.contains('light'));
+      return;
+    }
+
+    // Desktop language dropdown button
+    if (t.closest('#lang-dd-btn')) {
+      e.stopPropagation();
+      var ddBtn = document.getElementById('lang-dd-btn');
+      setDesktopDD(ddBtn.getAttribute('aria-expanded') !== 'true');
+      return;
+    }
+
+    // Desktop language dropdown: click outside closes
+    var ddWrap = document.getElementById('lang-dd-wrap');
+    if (ddWrap && !ddWrap.contains(t)) {
+      setDesktopDD(false);
+    }
+
+    // Desktop a11y button
+    if (t.closest('#a11y-btn')) {
+      e.stopPropagation();
+      var btn = document.getElementById('a11y-btn');
+      var dd = document.getElementById('a11y-dd');
+      if (btn && dd) {
+        var open = dd.style.opacity === '1';
+        dd.style.opacity = open ? '0' : '1';
+        dd.style.pointerEvents = open ? 'none' : 'auto';
+        btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      }
+      return;
+    }
+
+    // Desktop a11y: click outside closes
+    var a11yDd = document.getElementById('a11y-dd');
+    var a11yBtn = document.getElementById('a11y-btn');
+    if (a11yBtn && a11yDd && !a11yBtn.contains(t) && !a11yDd.contains(t)) {
+      a11yDd.style.opacity = '0';
+      a11yDd.style.pointerEvents = 'none';
+      a11yBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    // Mobile a11y button
+    if (t.closest('#a11y-btn-mobile')) {
+      var ddM = document.getElementById('a11y-dd-mobile');
+      if (ddM) ddM.classList.toggle('hidden');
+      return;
+    }
+
+    // Mobile a11y: click outside closes
+    var btnM = document.getElementById('a11y-btn-mobile');
+    var ddM2 = document.getElementById('a11y-dd-mobile');
+    if (btnM && ddM2 && !btnM.contains(t) && !ddM2.contains(t)) {
+      ddM2.classList.add('hidden');
+    }
+
+    // A11y toggle buttons
+    if (t.closest('#a11y-toggle-contrast') || t.closest('#a11y-toggle-contrast-m')) {
+      toggleContrast();
+      return;
+    }
+    if (t.closest('#a11y-toggle-font') || t.closest('#a11y-toggle-font-m')) {
+      toggleFont();
+      return;
+    }
+
+    // Mobile menu open
+    if (t.closest('#menu-btn')) {
+      var menuBtn = document.getElementById('menu-btn');
+      setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
+      return;
+    }
+
+    // Mobile menu close
+    if (t.closest('#menu-close')) {
+      var menuBtn2 = document.getElementById('menu-btn');
+      setMenu(false);
+      if (menuBtn2) menuBtn2.focus();
+      return;
+    }
+  });
+
+  // Mobile menu links close the menu
+  document.getElementById('mobile-menu')?.addEventListener('click', function(e) {
+    if (e.target.closest('a')) setMenu(false);
+  });
+
+  // Keyboard: Escape closes things
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      var menuBtn = document.getElementById('menu-btn');
+      if (menuBtn && menuBtn.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        menuBtn.focus();
+      }
+      var ddBtn = document.getElementById('lang-dd-btn');
+      if (ddBtn && ddBtn.getAttribute('aria-expanded') === 'true') {
+        setDesktopDD(false);
+        ddBtn.focus();
+      }
+      var a11yDd = document.getElementById('a11y-dd');
+      var a11yBtn = document.getElementById('a11y-btn');
+      if (a11yBtn && a11yDd && a11yBtn.getAttribute('aria-expanded') === 'true') {
+        a11yDd.style.opacity = '0';
+        a11yDd.style.pointerEvents = 'none';
+        a11yBtn.setAttribute('aria-expanded', 'false');
+      }
+    }
+  });
+
+  // At the top the header is fully transparent; it gets a surface and a
+  // hairline once the content scrolls under it.
+  function updateNav() {
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    var scrolled = (window.scrollY || window.pageYOffset) > 40;
+    nav.style.backgroundColor = scrolled ? 'var(--color-bg)' : 'transparent';
+    nav.style.borderBottomColor = scrolled ? 'var(--color-border)' : 'transparent';
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  // Language dropdown focusout
+  var ddWrap = document.getElementById('lang-dd-wrap');
+  if (ddWrap) {
+    ddWrap.addEventListener('focusout', function(e) {
+      if (!ddWrap.contains(e.relatedTarget)) setDesktopDD(false);
+    });
+  }
+
+  // State updates that run on every page load
+  document.addEventListener('astro:page-load', function() {
+    var desktopDD = document.getElementById('lang-dd-desk');
+    retargetLangLinks(desktopDD);
+    var mobileLinks = document.getElementById('mobile-lang-links');
+    retargetLangLinks(mobileLinks);
+    var curLang = document.documentElement.lang || 'en';
+    if (mobileLinks) {
+      mobileLinks.querySelectorAll('a').forEach(function(a) {
+        a.style.fontWeight = a.getAttribute('data-lang') === curLang ? 'bold' : '';
+      });
+    }
+    updateIcons();
+    updateDots();
+    updateNav();
+  });
+}
+</script><main id="main" class="project-main pt-24" style="--project-accent: #3f9e8a; --project-accent-light: #26695c;"><!-- Dossier hero --><section class="relative overflow-hidden border-b border-(--color-border-subtle)"><div class="project-grid absolute inset-0 opacity-50" aria-hidden="true"></div><div class="pointer-events-none absolute -top-40 right-[4%] h-80 w-80 rounded-full opacity-20 blur-[130px]" style="background: #3f9e8a;" aria-hidden="true"></div><div class="relative mx-auto w-[85%] md:w-[72%] xl:w-[66%] min-w-0 pb-0 pt-8 md:pt-10"><nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.1em] text-(--color-text-dim)"><a href="/en" class="hover:text-(--color-text-bright) transition-colors duration-100">Home</a><span aria-hidden="true">/</span><a href="/en/projects" class="hover:text-(--color-text-bright) transition-colors duration-100">Projects</a><span aria-hidden="true">/</span><span class="text-(--color-text-muted)" aria-current="page">xmlstreamer-ng</span></nav><div class="project-rise mt-8 grid items-start gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-14"><div class="min-w-0"><div class="mb-4 flex items-center gap-3"><span class="font-mono text-[10px] text-(--color-accent)">09</span><span class="h-px w-10 bg-(--color-accent)" aria-hidden="true"></span><span class="font-mono text-[10px] uppercase tracking-[0.16em] text-(--color-text-dim)">Data · XML streaming</span></div><h1 class="mb-5 text-balance font-[family-name:var(--font-display)] text-[clamp(44px,7vw,84px)] font-bold uppercase leading-[0.9] tracking-wide text-(--color-accent)">xmlstreamer-ng</h1><p class="mb-3 max-w-[560px] text-pretty text-sm leading-relaxed text-(--color-text-muted)">Fault-isolating XML feed streamer built on rypipe, adapted from carlosplanchon/xmlstreamer. Bounded memory, conservative recovery, explicit partial failures.</p><p class="mb-6 max-w-[560px] text-pretty text-xs leading-relaxed text-(--color-text-dim)">A rypipe-based adaptation of carlosplanchon/xmlstreamer that streams huge or damaged XML feeds into Python records without hiding corrupted items.</p><div class="mb-6 flex flex-wrap gap-1.5"><span class="border border-(--color-border) px-2 py-0.5 font-mono text-[10px] text-(--color-text-dim)">Python 3.11+</span><span class="border border-(--color-border) px-2 py-0.5 font-mono text-[10px] text-(--color-text-dim)">Rust (rypipe-core)</span><span class="border border-(--color-border) px-2 py-0.5 font-mono text-[10px] text-(--color-text-dim)">Apache Arrow</span><span class="border border-(--color-border) px-2 py-0.5 font-mono text-[10px] text-(--color-text-dim)">PyO3</span></div><div class="flex flex-wrap gap-2"><a href="https://github.com/emiliano-go/xmlstreamer-ng" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 border px-3 py-1.5 font-mono text-[10px] transition-colors duration-100 border-(--color-accent) text-(--color-accent) hover:bg-(--color-accent) hover:text-(--color-bg)">GitHub <span class="text-[8px]" aria-hidden="true">↗</span></a><a href="https://pypi.org/project/xmlstreamer-ng/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 border px-3 py-1.5 font-mono text-[10px] transition-colors duration-100 border-(--color-border) text-(--color-text-muted) hover:border-(--color-text-muted) hover:text-(--color-text-bright)">PyPI <span class="text-[8px]" aria-hidden="true">↗</span></a><a href="https://github.com/emiliano-go/rypipe" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 border px-3 py-1.5 font-mono text-[10px] transition-colors duration-100 border-(--color-border) text-(--color-text-muted) hover:border-(--color-text-muted) hover:text-(--color-text-bright)">rypipe <span class="text-[8px]" aria-hidden="true">↗</span></a></div><p class="mt-4 font-mono text-[10px] text-(--color-text-dim)">Last updated <time datetime="2026-11-18">18 November 2026</time></p></div><div class="w-full min-w-0"><aside class="dossier w-full"><div class="flex items-center justify-between border-b border-(--color-border-subtle) px-4 py-3"><span class="font-mono text-[9px] uppercase tracking-[0.16em] text-(--color-text-dim)">Architecture</span><span class="font-mono text-[9px] text-(--color-accent)">09</span></div><div class="p-4"><pre class="whitespace-pre-wrap break-words font-[family-name:var(--font-mono)] text-[10px] leading-relaxed text-(--color-text-muted)">HTTP / GZIP / file → byte tokenizer → per-item Rust parser → flat records or Arrow batches</pre></div><div class="flex items-center justify-between border-t border-(--color-border-subtle) px-4 py-2.5 font-mono text-[9px] uppercase tracking-[0.1em] text-(--color-text-dim)"><span>License · MIT</span><span>4 technologies</span></div></aside><section class="dossier mt-3 w-full" data-project-activity data-repos="emiliano-go/xmlstreamer-ng,emiliano-go/rypipe" data-loading="Loading latest commits…" data-empty="No commit data available." data-error="Commit activity unavailable." data-lang="en" aria-labelledby="project-activity-heading"><div class="flex items-center justify-between border-b border-(--color-border-subtle) px-4 py-3"><span id="project-activity-heading" class="font-mono text-[9px] uppercase tracking-[0.16em] text-(--color-text-muted)">Latest repository commit</span></div><div id="project-activity-list" class="max-h-80 overflow-y-auto px-4 py-2" aria-live="polite"><p class="py-2 text-[11px] text-(--color-text-muted)">Loading latest commits…</p></div></section><script data-astro-rerun>
+(function () {
+  var root = document.querySelector('[data-project-activity]');
+  if (!root || !root.dataset.repos || root.dataset.bound) return;
+  root.dataset.bound = '1';
+
+  var list = root.querySelector('[id="project-activity-list"]');
+  var repos = root.dataset.repos.split(',').filter(Boolean);
+  if (!list) return;
+  if (!repos.length) {
+    list.textContent = root.dataset.empty;
+    return;
+  }
+
+  var lang = root.dataset.lang || document.documentElement.lang || 'en';
+  var rtf;
+  try {
+    rtf = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
+  } catch (err) {
+    rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+  }
+
+  function ago(iso) {
+    if (!iso) return '';
+    var diff = (new Date(iso).getTime() - Date.now()) / 1000;
+    var abs = Math.abs(diff);
+    if (abs < 60) return rtf.format(Math.round(diff), 'second');
+    if (abs < 3600) return rtf.format(Math.round(diff / 60), 'minute');
+    if (abs < 86400) return rtf.format(Math.round(diff / 3600), 'hour');
+    if (abs < 2592000) return rtf.format(Math.round(diff / 86400), 'day');
+    if (abs < 31536000) return rtf.format(Math.round(diff / 2592000), 'month');
+    return rtf.format(Math.round(diff / 31536000), 'year');
+  }
+
+  function renderRow(item) {
+    var link = document.createElement('a');
+    link.href = item.url || 'https://github.com/' + item.repo;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.className = 'block border-b border-(--color-border-subtle) py-2.5 last:border-0 hover:bg-(--color-surface) -mx-2 px-2 transition-colors';
+
+    var top = document.createElement('div');
+    top.className = 'mb-0.5 flex items-baseline justify-between gap-2';
+
+    var repo = document.createElement('span');
+    repo.className = 'truncate font-mono text-[10px] text-(--color-accent)';
+    repo.textContent = item.repo;
+
+    var time = document.createElement('span');
+    time.className = 'whitespace-nowrap font-mono text-[9px] text-(--color-text-muted)';
+    time.textContent = item.error ? '' : ago(item.date);
+
+    top.append(repo, time);
+
+    var message = document.createElement('p');
+    message.className = 'truncate text-[11px] leading-snug text-(--color-text-muted)';
+    message.textContent = item.error ? root.dataset.error : item.message;
+
+    link.append(top, message);
+    return link;
+  }
+
+  fetch('/api/katib?endpoint=repo-commits&repos=' + encodeURIComponent(repos.join(',')))
+    .then(function (response) {
+      if (!response.ok) throw new Error('Request failed');
+      return response.json();
+    })
+    .then(function (data) {
+      if (!data || !Array.isArray(data.repos) || !data.repos.length) {
+        list.textContent = root.dataset.empty;
+        return;
+      }
+      var commits = data.repos
+        .filter(function (item) { return !item.error && item.date; })
+        .sort(function (a, b) { return new Date(b.date).getTime() - new Date(a.date).getTime(); });
+      if (!commits.length) {
+        list.textContent = root.dataset.error;
+        return;
+      }
+      list.replaceChildren(renderRow(commits[0]));
+    })
+    .catch(function () {
+      list.textContent = root.dataset.error;
+    });
+})();
+</script></div></div><div class="mt-10 grid grid-cols-2 gap-px border-t border-(--color-border-subtle) bg-(--color-border-subtle) md:grid-cols-4"><div class="bg-(--color-bg) px-4 py-5"><p class="mb-1 font-mono text-[9px] uppercase tracking-[0.12em] text-(--color-text-dim)">Parallel throughput</p><p class="font-[family-name:var(--font-display)] text-2xl font-bold leading-none text-(--color-success)">15.8M rows/s</p></div><div class="bg-(--color-bg) px-4 py-5"><p class="mb-1 font-mono text-[9px] uppercase tracking-[0.12em] text-(--color-text-dim)">Throughput</p><p class="font-[family-name:var(--font-display)] text-2xl font-bold leading-none text-(--color-success)">2.12 GB/s</p></div><div class="bg-(--color-bg) px-4 py-5"><p class="mb-1 font-mono text-[9px] uppercase tracking-[0.12em] text-(--color-text-dim)">Bounded parallel</p><p class="font-[family-name:var(--font-display)] text-2xl font-bold leading-none text-(--color-text-dim)">10.2M rows/s</p></div><div class="bg-(--color-bg) px-4 py-5"><p class="mb-1 font-mono text-[9px] uppercase tracking-[0.12em] text-(--color-text-dim)">Peak RSS (bounded)</p><p class="font-[family-name:var(--font-display)] text-2xl font-bold leading-none text-(--color-text-dim)">202 MB</p></div></div></div></section><!-- Body --><div class="mx-auto w-[85%] md:w-[72%] xl:w-[66%] min-w-0"><nav aria-label="Sections" class="no-scrollbar flex gap-1 overflow-x-auto border-b border-(--color-border-subtle) py-2.5 lg:hidden"><a href="#problem" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">01 Problem</a><a href="#origin" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">02 Origin</a><a href="#why-it-s-hard" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">03 Why it&#39;s hard</a><a href="#performance" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">04 Performance</a><a href="#benchmark-results" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">05 Benchmark results</a><a href="#key-decisions" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">06 Key decisions</a><a href="#guarantees" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">07 Guarantees</a><a href="#tradeoffs" class="shrink-0 border border-(--color-border-subtle) px-2.5 py-1.5 font-mono text-[11px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)">08 Tradeoffs</a></nav><div class="grid lg:grid-cols-[220px_1fr] lg:gap-10"><aside class="hidden py-12 lg:block"><div class="sticky top-28"><p class="mb-4 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-(--color-text-bright)">Index</p><ol class="border-l border-(--color-border-subtle)"><li><a href="#problem" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">01</span>Problem</a></li><li><a href="#origin" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">02</span>Origin</a></li><li><a href="#why-it-s-hard" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">03</span>Why it&#39;s hard</a></li><li><a href="#performance" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">04</span>Performance</a></li><li><a href="#benchmark-results" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">05</span>Benchmark results</a></li><li><a href="#key-decisions" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">06</span>Key decisions</a></li><li><a href="#guarantees" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">07</span>Guarantees</a></li><li><a href="#tradeoffs" class="group -ml-px block border-l-2 border-transparent py-1.5 pl-3 font-mono text-[13px] text-(--color-text-base) transition-colors duration-100 hover:border-(--color-accent) hover:text-(--color-text-bright)"><span class="mr-2 text-(--color-accent)">08</span>Tradeoffs</a></li></ol><a href="/en/projects" class="mt-6 inline-flex items-center gap-1.5 font-mono text-[13px] text-(--color-text-bright) underline underline-offset-2 transition-colors duration-100 hover:text-(--color-accent)"><span aria-hidden="true">←</span> All projects</a></div></aside><div class="min-w-0 divide-y divide-(--color-border-subtle)"><section id="problem" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">01</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Problem</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><div class="max-w-[640px] space-y-3"><p class="text-pretty text-sm leading-relaxed text-(--color-text-muted)">Large XML feeds from remote systems are often malformed, mis-encoded, or interrupted in transit. A strict parser loses the whole document to one broken record; an aggressive recovery parser can silently rewrite damaged markup into records that never existed.</p><p class="text-pretty text-sm leading-relaxed text-(--color-text-muted)">xmlstreamer-ng is built for the space between those two behaviours: deliver every intact item before and after localized corruption, never invent records, and report what was dropped instead of presenting incomplete processing as success.</p></div></section><section id="origin" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">02</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Origin</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><div class="max-w-[640px] space-y-3"><p class="text-pretty text-sm leading-relaxed text-(--color-text-muted)">xmlstreamer-ng is based on <a href="https://github.com/carlosplanchon/xmlstreamer" class="text-(--color-accent) underline underline-offset-2 hover:text-(--color-text-bright)" target="_blank" rel="noopener noreferrer">carlosplanchon/xmlstreamer</a> by Carlos A. Planchón (MIT), and keeps its streaming, item-based approach to large or malformed XML feeds. The parsing engine is built on <a href="https://github.com/emiliano-go/rypipe" class="text-(--color-accent) underline underline-offset-2 hover:text-(--color-text-bright)" target="_blank" rel="noopener noreferrer">rypipe</a> (rypipe-core), which provides the byte tokenizer, splitter, per-item parsing and Arrow execution.</p></div></section><section id="why-it-s-hard" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">03</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Why it&#39;s hard</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><div class="max-w-[640px] space-y-3"><p class="text-pretty text-sm leading-relaxed text-(--color-text-muted)">Recovery has to be conservative without becoming useless. Separator tags must be recognized inside comments, CDATA, processing instructions and DOCTYPE while never being invented by them. Encoding detection must win over a lying XML declaration without corrupting valid UTF-8. Bounded memory must hold while items, markup sections and descriptors can each be larger than the read buffer.</p><p class="text-pretty text-sm leading-relaxed text-(--color-text-muted)">The columnar path adds a second contract: the same Rust engine has to produce Arrow batches under projection, filtering and parallel execution, with malformed-item drop semantics identical to the streaming path.</p></div></section><section id="performance" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">04</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Performance</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><div class="max-w-[640px] space-y-3"><p class="text-pretty text-sm leading-relaxed text-(--color-text-muted)">Latest benchmarks on a Ryzen 7 5800X over a 128 MiB feed with 951,898 items: the parallel XmlSource (8 threads) reaches 15.8M rows/s and 2.12 GB/s; bounded parallel streaming reaches 10.2M rows/s and 1.36 GB/s at 202 MB peak RSS.</p></div></section><section id="benchmark-results" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">05</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Benchmark results</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><div class="max-w-[760px] overflow-x-auto"><table class="w-full border-collapse text-left text-[11px]"><caption class="sr-only">Benchmark results</caption><thead><tr class="border-b border-(--color-border)"><th scope="col" class="whitespace-nowrap px-2 py-2 font-mono text-[9px] uppercase tracking-[0.1em] text-(--color-text-muted)">Engine</th><th scope="col" class="whitespace-nowrap px-2 py-2 font-mono text-[9px] uppercase tracking-[0.1em] text-(--color-text-muted)">Mode</th><th scope="col" class="whitespace-nowrap px-2 py-2 font-mono text-[9px] uppercase tracking-[0.1em] text-(--color-text-muted)">items/s</th><th scope="col" class="whitespace-nowrap px-2 py-2 font-mono text-[9px] uppercase tracking-[0.1em] text-(--color-text-muted)">MB/s</th><th scope="col" class="whitespace-nowrap px-2 py-2 font-mono text-[9px] uppercase tracking-[0.1em] text-(--color-text-muted)">Peak RSS</th></tr></thead><tbody><tr class="border-b border-(--color-border-subtle)"><th scope="row" class="whitespace-nowrap px-2 py-2 font-mono font-medium text-(--color-text-bright)">xmlstreamer-ng</th><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">XmlSource parallel (8 threads)</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">15.8M</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">2122.6</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">283 MB</td></tr><tr class="border-b border-(--color-border-subtle)"><th scope="row" class="whitespace-nowrap px-2 py-2 font-mono font-medium text-(--color-text-bright)">xmlstreamer-ng</th><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">Bounded parallel (8 threads)</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">10.2M</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">1364.7</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">202 MB</td></tr><tr class="border-b border-(--color-border-subtle)"><th scope="row" class="whitespace-nowrap px-2 py-2 font-mono font-medium text-(--color-text-bright)">xmlstreamer-ng</th><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">XmlSource columnar</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">4.6M</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">621.6</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">297 MB</td></tr><tr class="border-b border-(--color-border-subtle)"><th scope="row" class="whitespace-nowrap px-2 py-2 font-mono font-medium text-(--color-text-bright)">quick-xml (native)</th><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">parse + count only</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">3.2M</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">433.0</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">14 MB</td></tr><tr class="border-b border-(--color-border-subtle)"><th scope="row" class="whitespace-nowrap px-2 py-2 font-mono font-medium text-(--color-text-bright)">lxml iterparse</th><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">per-item dicts</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">304k</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">40.8</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">26 MB</td></tr><tr class="border-b border-(--color-border-subtle)"><th scope="row" class="whitespace-nowrap px-2 py-2 font-mono font-medium text-(--color-text-bright)">xmlstreamer (original)</th><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">per-item dicts</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">103k</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">13.8</td><td class="whitespace-nowrap px-2 py-2 font-mono text-(--color-text-muted)">34 MB</td></tr></tbody></table><p class="mt-2 text-[10px] leading-relaxed text-(--color-text-muted)">128 MiB synthetic feed, 951,898 items, median of 5 runs on a Ryzen 7 5800X. Native rows parse and count only; they do not build records.</p></div></section><section id="key-decisions" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">06</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Key decisions</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"><div class="border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><h3 class="mb-1.5 font-mono text-xs font-medium text-(--color-text-head)">Two APIs, one engine</h3><p class="text-[11px] leading-relaxed text-(--color-text-muted)">StreamInterpreter keeps the per-item recovery contract; XmlSource exposes Arrow projection, filtering and parallel batches from the same Rust parser.</p></div><div class="border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><h3 class="mb-1.5 font-mono text-xs font-medium text-(--color-text-head)">Explicit failure accounting</h3><p class="text-[11px] leading-relaxed text-(--color-text-muted)">Malformed items are logged and counted, never silently repaired. The closing stats distinguish feed damage from items removed by the caller&#39;s filter.</p></div><div class="border border-(--color-border-subtle) bg-(--color-surface) p-4 transition-colors duration-100 hover:border-(--color-accent)"><h3 class="mb-1.5 font-mono text-xs font-medium text-(--color-text-head)">Conservative recovery</h3><p class="text-[11px] leading-relaxed text-(--color-text-muted)">Corruption contained inside an item drops that item only. Sections that never close are a documented choice via Sections(on_limit=...), announced with a warning.</p></div></div></section><section id="guarantees" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">07</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Guarantees</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><div class="max-w-[640px]"><div class="proof-panel max-w-[440px]"><div class="label">Contract</div><div class="item"><span class="key">Damaged item</span><span class="text-(--color-success)">DROPPED + WARNED</span></div><div class="item"><span class="key">Valid neighbours</span><span class="text-(--color-success)">DELIVERED</span></div><div class="item"><span class="key">Invented records</span><span class="text-(--color-success)">NEVER</span></div><div class="item"><span class="key">Memory</span><span class="text-(--color-success)">BOUNDED</span></div><div class="item"><span class="key">Encoding lies</span><span class="text-(--color-success)">CONTENT WINS</span></div></div></div></section><section id="tradeoffs" class="project-section scroll-mt-28 py-12"><div class="mb-6 flex items-baseline gap-4"><span class="font-mono text-[10px] text-(--color-accent)">08</span><h2 class="font-[family-name:var(--font-display)] text-[13px] font-semibold uppercase tracking-[0.12em] text-(--color-text-dim)">Tradeoffs</h2><div class="h-px flex-1 bg-(--color-border-subtle)" aria-hidden="true"></div></div><ul class="max-w-[640px] space-y-2"><li class="flex gap-3 text-sm leading-relaxed text-(--color-text-muted)"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-(--color-accent)" aria-hidden="true"></span><span class="text-pretty">Separator tag must not nest inside itself</span></li><li class="flex gap-3 text-sm leading-relaxed text-(--color-text-muted)"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-(--color-accent)" aria-hidden="true"></span><span class="text-pretty">Items are built from element text, not XML attributes</span></li><li class="flex gap-3 text-sm leading-relaxed text-(--color-text-muted)"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-(--color-accent)" aria-hidden="true"></span><span class="text-pretty">Untrusted, well-formed input may be better served by lxml.iterparse</span></li><li class="flex gap-3 text-sm leading-relaxed text-(--color-text-muted)"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-(--color-accent)" aria-hidden="true"></span><span class="text-pretty">Per-item API is slower than the columnar/parallel adapter</span></li></ul></section></div></div></div><!-- Prev / next --><nav aria-label="Project navigation" class="border-t border-(--color-border-subtle)"><div class="mx-auto grid w-[85%] md:w-[72%] xl:w-[66%] sm:grid-cols-2"><a href="/en/work/dsig" class="group flex flex-col gap-1 border-b border-(--color-border-subtle) py-6 sm:border-b-0 sm:border-r sm:pr-6"><span class="font-mono text-[9px] uppercase tracking-[0.16em] text-(--color-text-dim)">← Previous</span><span class="font-[family-name:var(--font-display)] text-xl font-bold uppercase tracking-wide text-(--color-text-muted) transition-colors duration-100 group-hover:text-(--color-accent)">dsig</span></a><a href="/en/work/eclipse" class="group flex flex-col items-start gap-1 py-6 sm:items-end sm:pl-6"><span class="font-mono text-[9px] uppercase tracking-[0.16em] text-(--color-text-dim)">Next →</span><span class="font-[family-name:var(--font-display)] text-xl font-bold uppercase tracking-wide text-(--color-text-muted) transition-colors duration-100 group-hover:text-(--color-accent)">eclipse</span></a></div></nav><script data-astro-rerun>
+      (function () {
+        var nodes = document.querySelectorAll('[data-release-repo]');
+        for (var i = 0; i < nodes.length; i++) {
+          var node = nodes[i];
+          if (node.dataset.releaseBound) continue;
+          node.dataset.releaseBound = '1';
+          var repo = node.dataset.releaseRepo;
+          fetch('/api/katib?endpoint=latest-release&repo=' + encodeURIComponent(repo))
+            .then(function (response) {
+              if (!response.ok) throw new Error('Request failed');
+              return response.json();
+            })
+            .then(function (data) {
+              if (data && data.tag) node.textContent = data.tag;
+            })
+            .catch(function () {});
+        }
+      })();
+    </script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","@id":"https://emiliano-go.com/en/work/xmlstreamer-ng/#software","name":"xmlstreamer-ng","description":"Fault-isolating XML streamer built on rypipe, adapted from carlosplanchon/xmlstreamer. Bounded memory, conservative recovery.","codeRepository":"https://github.com/emiliano-go/xmlstreamer-ng","programmingLanguage":["Python 3.11+","Rust (rypipe-core)"],"keywords":"Python 3.11+, Rust (rypipe-core), Apache Arrow, PyO3","license":"https://opensource.org/licenses/MIT","author":{"@id":"https://emiliano-go.com/#person"},"dateModified":"2026-11-18"}</script></main><footer class="py-8 border-t border-(--color-border-subtle)"><div class="mx-auto w-[85%] md:w-[60%] max-w-none min-w-0"><div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4"><div><p class="text-sm text-(--color-text-head) mb-1">Emiliano G.O.</p><p class="text-xs font-mono text-(--color-text-dim)">Systems / Backend / Data Engineering</p></div><div class="flex flex-wrap gap-3"><a href="https://github.com/emiliano-go" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100">GitHub ↗</a><a href="https://www.linkedin.com/in/emiliano-go" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100">LinkedIn ↗</a><a href="https://blog.emiliano-go.com" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-(--color-text-muted) hover:text-(--color-text-bright) transition-colors duration-100">Blog ↗</a></div></div><p class="text-xs font-mono text-(--color-text-dim) mt-6">© 2026 Emiliano G.O.</p></div></footer></div><script>
+      (function () {
+        if (window.__astroEmailToast) return;
+        window.__astroEmailToast = true;
+
+        function copyText(text, done) {
+          function fallback() {
+            var area = document.createElement('textarea');
+            area.value = text;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.top = '-1000px';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            var ok = false;
+            try {
+              ok = document.execCommand('copy');
+            } catch (error) {
+              ok = false;
+            }
+            document.body.removeChild(area);
+            done(ok);
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(function () {
+              done(true);
+            }, fallback);
+          } else {
+            fallback();
+          }
+        }
+
+        function showToast(email, ok) {
+          var toast = document.getElementById('copy-email-toast');
+          if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'copy-email-toast';
+            toast.className = 'copy-toast fixed bottom-4 left-4 right-4 z-[60] flex items-start gap-3 border border-(--color-border-subtle) border-l-2 bg-(--color-surface)/85 backdrop-blur-md px-4 py-3 text-xs text-(--color-text-muted) shadow-lg sm:bottom-6 sm:left-auto sm:right-6 sm:max-w-[380px]';
+            toast.style.borderLeftColor = 'var(--color-accent)';
+            toast.setAttribute('role', 'status');
+            toast.setAttribute('aria-live', 'polite');
+            toast.innerHTML = '<p class="min-w-0 flex-1 break-all"><span data-toast-label></span> <span class="font-mono text-(--color-text-bright)" data-toast-email></span></p>'
+              + '<button type="button" data-toast-close class="shrink-0 cursor-pointer text-(--color-text-dim) transition-colors duration-150 hover:text-(--color-text-bright)">'
+              + '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>'
+              + '</button>';
+            document.body.appendChild(toast);
+            toast.querySelector('[data-toast-close]').addEventListener('click', function () {
+              toast.remove();
+            });
+          }
+
+          var copiedLabel = document.body.getAttribute('data-copied-label') || '';
+          var failedLabel = document.body.getAttribute('data-copy-failed-label') || '';
+          var closeLabel = document.body.getAttribute('data-close-label') || '';
+          toast.querySelector('[data-toast-label]').textContent = ok ? copiedLabel : failedLabel;
+          var closeButton = toast.querySelector('[data-toast-close]');
+          if (closeButton && closeLabel) closeButton.setAttribute('aria-label', closeLabel);
+          toast.querySelector('[data-toast-email]').textContent = email;
+          var close = toast.querySelector('[data-toast-close]');
+          if (close) close.focus({ preventScroll: true });
+        }
+
+        document.addEventListener('click', function (event) {
+          var target = event.target instanceof Element ? event.target.closest('[data-copy-email-token]') : null;
+          if (!target) return;
+          var token = target.getAttribute('data-copy-email-token') || '';
+          if (!token) return;
+          var email = '';
+          try {
+            email = atob(token);
+          } catch (error) {
+            return;
+          }
+          if (!email) return;
+          event.preventDefault();
+          copyText(email, function (ok) {
+            showToast(email, ok);
+          });
+        });
+      })();
+    </script><!-- WebMCP: expose the site's read-only actions to browser agents. The API is
+         feature-detected (document.modelContext, older builds navigator.modelContext);
+         nothing runs when it is absent. Data comes from /mcp/catalog.json and
+         /llms.txt, the same sources the MCP endpoint uses. --><script>
+      (function () {
+        var mc = (typeof document !== 'undefined' && document.modelContext)
+          || (typeof navigator !== 'undefined' && navigator.modelContext);
+        if (!mc || typeof mc.registerTool !== 'function') return;
+        if (window.__webmcpRegistered) return;
+        window.__webmcpRegistered = true;
+
+        // One signal for the page lifetime (it unregisters the tools when the page
+        // goes away) combined with a per-request deadline via AbortSignal.any.
+        var lifetime = typeof AbortController === 'function' ? new AbortController() : null;
+        if (lifetime) {
+          window.addEventListener('pagehide', function () {
+            lifetime.abort(new DOMException('Page hidden', 'AbortError'));
+          }, { once: true });
+        }
+        var lang = document.documentElement.lang || 'en';
+        var SECTIONS = ['work', 'about', 'engineering', 'studies', 'opensource', 'references'];
+
+        function requestSignal(ms) {
+          if (!lifetime) return AbortSignal.timeout(ms);
+          return AbortSignal.any([lifetime.signal, AbortSignal.timeout(ms)]);
+        }
+
+        function failure(error) {
+          return { ok: false, error: String((error && error.message) || error || 'unknown error') };
+        }
+
+        function register(tool) {
+          function fallback() {
+            try {
+              Promise.resolve(mc.registerTool(tool)).catch(function () {});
+            } catch (error) {}
+          }
+          try {
+            var result = lifetime ? mc.registerTool(tool, { signal: lifetime.signal }) : mc.registerTool(tool);
+            if (result && typeof result.catch === 'function') result.catch(fallback);
+          } catch (error) {
+            fallback();
+          }
+        }
+
+        function catalog() {
+          return fetch('/mcp/catalog.json', {
+            headers: { Accept: 'application/json' },
+            signal: requestSignal(5000)
+          })
+            .then(function (response) {
+              if (!response.ok) throw new Error('catalog request failed: HTTP ' + response.status);
+              return response.json();
+            })
+            .catch(function (error) {
+              throw new Error('Could not load /mcp/catalog.json', { cause: error });
+            });
+        }
+
+        register({
+          name: 'go_to_section',
+          description: 'Scroll the landing page to one section: work, about, engineering, studies, opensource or references.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              section: { type: 'string', enum: SECTIONS, description: 'Section id to scroll to.' }
+            },
+            required: ['section'],
+            additionalProperties: false
+          },
+          execute: function (args) {
+            var section = args && args.section;
+            if (SECTIONS.indexOf(section) === -1) return { ok: false, error: 'Unknown section: ' + section };
+            var target = document.getElementById(section);
+            if (!target) {
+              location.href = '/' + lang + '/#' + section;
+              return { ok: true, navigated: true, url: location.href };
+            }
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            history.replaceState(null, '', '#' + section);
+            return { ok: true, section: section };
+          }
+        });
+
+        register({
+          name: 'list_projects',
+          description: 'List every featured case study and secondary package with its id, name and canonical URL.',
+          inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+          execute: function () {
+            return catalog().then(function (data) {
+              return {
+                ok: true,
+                count: data.projects.length,
+                projects: data.projects.map(function (project) {
+                  return { id: project.id, name: project.name, url: project.url || null, tier: project.tier };
+                })
+              };
+            }).catch(failure);
+          }
+        });
+
+        register({
+          name: 'open_project',
+          description: 'Navigate to the case study of one project, by id or name (for example "trustsight").',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              id: { type: 'string', description: 'Project id, e.g. "trustsight".' }
+            },
+            required: ['id'],
+            additionalProperties: false
+          },
+          execute: function (args) {
+            var wanted = String((args && args.id) || '').trim().toLowerCase();
+            if (!wanted) return { ok: false, error: 'Missing required argument "id".' };
+            return catalog().then(function (data) {
+              var project = data.projects.find(function (item) {
+                return item.id.toLowerCase() === wanted || item.name.toLowerCase() === wanted;
+              });
+              if (!project) return { ok: false, error: 'No project with id ' + wanted };
+              if (!project.url) return { ok: false, error: project.name + ' has no case study page', links: project.links };
+              location.href = project.url;
+              return { ok: true, navigated: true, url: project.url };
+            }).catch(failure);
+          }
+        });
+
+        register({
+          name: 'read_summary',
+          description: 'Return the site summary an agent should read first (llms.txt), with the canonical URLs of the main sections.',
+          inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+          execute: function () {
+            return fetch('/llms.txt', {
+              headers: { Accept: 'text/plain' },
+              signal: requestSignal(5000)
+            })
+              .then(function (response) {
+                if (!response.ok) throw new Error('llms.txt request failed: HTTP ' + response.status);
+                return response.text();
+              })
+              .then(function (text) {
+                return { ok: Boolean(text), url: location.origin + '/llms.txt', text: text };
+              })
+              .catch(failure);
+          }
+        });
+      })();
+    </script></body></html>

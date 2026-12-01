@@ -6,3 +6,11 @@
 .env
 
 /.wrangler
+
+# rust-anything working notes: session state, not part of the project
+rust/MAP.md
+rust/PORT_MAP.md
+rust/DECISIONS.md
+rust/HANDOFF.md
+rust/GLOSSARY.md
+rust/research/

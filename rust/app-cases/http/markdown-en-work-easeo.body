@@ -1,0 +1,109 @@
+---
+title: "easeo | Emiliano G.O."
+description: "Deterministic SEO metadata from one Rust core with Python and Node.js bindings. Byte-for-byte identical output across languages."
+image: "https://emiliano-go.com/og-image.png"
+canonical: "https://emiliano-go.com/en/work/easeo/"
+---
+
+06 SEO metadata · Multi-language SDK
+
+# easeo
+
+A deterministic SEO metadata generator: one Rust core with Python, Node.js, and Rust APIs.
+
+Takes an entity, route, and site config, and returns canonical URL, title, description, robots, Open Graph, Twitter Cards, and JSON-LD.
+
+Rust core Python Node.js JSON-LD MIT
+
+[GitHub ↗](https://github.com/emiliano-go/easeo) [Docs ↗](https://easeo.emiliano-go.com/) [PyPI ↗](https://pypi.org/project/easeo/) [npm ↗](https://www.npmjs.com/package/@easeo/core) [crates.io ↗](https://crates.io/crates/easeo-core)
+
+Last updated 18 November 2026
+
+Tests
+
+310
+
+Entity types
+
+11
+
+Integrations
+
+10
+
+Docs pages
+
+64
+
+01
+
+## Problem
+
+SEO libraries tend to mix metadata generation with scoring, keyword analysis, and content rewriting. The output varies run to run, which makes it hard to snapshot-test, hash, cache, or diff. Platforms that render in more than one language end up with subtly different payloads per stack.
+
+02
+
+## Key decisions
+
+### One core, three bindings
+
+All logic lives in easeo-core. Python and Node.js wrap the same engine, and the cross-language conformance suite asserts byte-for-byte identical output.
+
+### Pure determinism
+
+No timestamps, randomness, environment reads, or hidden I/O. The same inputs always produce the same payload, so output can be hashed and committed.
+
+### SEO contracts for CI
+
+build\_seo\_contract emits machine-readable SEO intent that can be committed and validated as code, catching metadata regressions in review.
+
+### Scoped extension registries
+
+HookRegistry and SchemaRegistry add post-processing and custom JSON-LD without touching the core, scoped to a config rather than global.
+
+03
+
+## The same bytes from three runtimes
+
+All the logic lives in easeo-core, a Rust crate with no I/O dependencies. The Python package wraps it through maturin and re-exports idiomatic snake\_case symbols; the JavaScript package wraps the same crate through napi-rs as \`@easeo/core\`. Nothing is reimplemented in a binding, because a second implementation is a second set of edge cases.
+
+The claim is tested rather than asserted: \`tests/conformance/test\_conformance.py\` builds the same payloads from the Rust, Python and JavaScript APIs and compares the rendered output byte for byte. If a binding marshals an argument differently, the conformance run fails before a release does. This site uses easeo for its own manifest and sitemap, which is how the deterministic claim gets exercised in anger.
+
+04
+
+## What one payload contains
+
+| Output | Detail |
+| --- | --- |
+| Canonical URL | HTTPS enforcement, lowercase paths, trailing-slash policy, duplicate-slash collapse and tracking-parameter removal applied as a URL policy, not as string concatenation. |
+| Title and description | Resolved through fallback chains from entity fields, with length validation before the payload is accepted. |
+| Robots directives | index/noindex, follow/nofollow, max-snippet, max-image-preview, max-video-preview. |
+| Open Graph | og:type, title, description, image, locale, plus audio and video where the entity has them. |
+| Twitter Cards | summary\_large\_image by default, with image alt, site and creator. |
+| JSON-LD | WebSite, WebPage, Article, Product, Organization, LocalBusiness, BreadcrumbList, plus custom generators through a schema registry. |
+| SEO contract | A machine-readable statement of intent that can be committed and validated in CI. |
+| Hash and ETag | SHA-256 of the payload, so caching and change detection do not depend on diffing rendered HTML. |
+
+05
+
+## Determinism is the product
+
+Because the payload is a pure function of its inputs, the useful question stops being "did the metadata change" and becomes "did we mean it to". Snapshot tests assert against expected payloads, hashes give stable ETags, results memoize safely, and a build can diff metadata instead of guessing what a deploy did.
+
+Contracts push that further. \`build\_seo\_contract\` emits the SEO intent of a route — canonical, robots, required tags — as data, so a pull request that silently drops a canonical or widens an index directive fails CI rather than shipping and being discovered in Search Console weeks later.
+
+06
+
+## Adapters, not frameworks
+
+- JavaScript: \`@easeo/next\` returns a Next.js Metadata object, \`@easeo/astro\` runs at build time and emits contracts, \`@easeo/vite\` hooks \`transformIndexHtml\`, \`@easeo/nuxt\` exposes \`useEaseoSeo()\`, \`@easeo/sveltekit\` provides \`buildEaseoPayload()\` and \`<EaseoHead />\`, \`@easeo/react\` ships the component alone.
+- Python: \`easeo.adapters.fastapi\`, \`.django\`, \`.flask\`, plus a Zensical extension for generating documentation metadata.
+- Published as \`easeo\` on PyPI, \`@easeo/core\` on npm and \`easeo-core\` on crates.io, with the docs site exposing \`llms.txt\` and \`llms-full.txt\` so agents can read the same reference humans do.
+
+07
+
+## Tradeoffs
+
+- Not a framework: adapters marshal inputs, they do not own application lifecycle
+- Not a scoring, keyword-analysis, crawling, or content-rewriting tool
+- Renders a head snippet, not a full document; alpha release status
