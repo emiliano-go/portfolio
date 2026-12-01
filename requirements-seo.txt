@@ -2,3 +2,4 @@
 # and validates the built HTML. Not shipped to the browser.
 easeo==0.2.0
 fonttools==4.68.0
+brotli==1.2.1

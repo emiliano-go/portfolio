@@ -52,8 +52,13 @@ def used_codepoints() -> set[int]:
 def main() -> int:
     try:
         from fontTools import subset
-    except ImportError:
-        print("subset_fonts: fontTools missing; shipping full fonts.", file=sys.stderr)
+        import brotli  # noqa: F401  (fontTools needs it to read and write woff2)
+    except ImportError as exc:
+        print(
+            f"subset_fonts: {exc.name} missing; shipping full fonts. "
+            "Install build requirements: pip install -r requirements-seo.txt",
+            file=sys.stderr,
+        )
         return 0
 
     fonts = sorted(DIST.glob("_astro/*.woff2"))
