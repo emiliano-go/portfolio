@@ -17,5 +17,11 @@ if ! command -v "$PY" >/dev/null 2>&1; then
   exit 0
 fi
 
+if command -v node >/dev/null 2>&1 && [ -d node_modules/svgo ]; then
+  node scripts/minify_svg.mjs dist
+else
+  echo "postbuild: svgo not installed; inline SVG stays unminified." >&2
+fi
+
 "$PY" scripts/generate_markdown.py
 "$PY" scripts/subset_fonts.py

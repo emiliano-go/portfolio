@@ -17,8 +17,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 
-# One subsetted face is 9-19 KB; the unsubsetted fontsource faces total 119 KB.
-MAX_TOTAL_KB = 100
+# Four subsetted faces (two Inter, two Barlow Condensed) total ~60 KB; the
+# unsubsetted fontsource faces total 74 KB without IBM Plex Mono.
+MAX_TOTAL_KB = 80
 
 
 def main() -> int:

@@ -22,7 +22,7 @@
   --color-fail: #d07a7a;
   --font-body: 'Inter', system-ui, sans-serif;
   --font-display: 'Barlow Condensed', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 }
 
 html.light {
@@ -47,7 +47,7 @@ html.light {
   --color-fail: #7a3a3a;
   --font-body: 'Inter', system-ui, sans-serif;
   --font-display: 'Barlow Condensed', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 }
 
 /* High contrast mode — WCAG AAA (7:1+ for all text) */
