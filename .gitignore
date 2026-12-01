@@ -14,3 +14,5 @@ rust/DECISIONS.md
 rust/HANDOFF.md
 rust/GLOSSARY.md
 rust/research/
+rust/app/target/
+rust/app-cases/replay-report.md

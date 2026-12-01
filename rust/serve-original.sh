@@ -1,9 +1,10 @@
 #!/bin/sh
 # Starts the original site the way production serves it: the nginx image built
 # from this repository, which is what scripts/bench and the recording compare
-# against. rust-anything passes the port in PORT.
+# against. rust-anything passes the port as the first argument (from {port})
+# or in PORT.
 set -eu
-PORT="${PORT:-8080}"
+PORT="${1:-${PORT:-8080}}"
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 
 if ! docker image inspect portfolio-orig >/dev/null 2>&1; then

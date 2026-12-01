@@ -3,11 +3,11 @@
   "name": "serve-original",
   "run": [
     "sh",
-    "rust/serve-original.sh"
+    "rust/serve-original.sh",
+    "{port}"
   ],
   "timeout_secs": 30,
   "http": {
-    "port": 8080,
     "ready_secs": 120,
     "ready_request": "GET /en/"
   },
