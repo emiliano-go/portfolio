@@ -117,6 +117,12 @@ const emailToken = btoa(email);
 
         var chars = '/\\|_-~=+<>{}[]()#*^:.';
 
+        var LEVELS = 8;          // alpha buckets: one fillStyle change per run, not per cell
+        var ALPHA_FLOOR = 0.035;  // cells dimmer than this are invisible; skip drawing them
+        var MIN_FRAME_MS = 45;    // ~22 fps is enough for a slow shimmer
+        var lastFrame = 0;
+        var running = false;
+
         function draw(time) {
           var w = canvas.width / dpr;
           var h = canvas.height / dpr;
@@ -130,20 +136,59 @@ const emailToken = btoa(email);
           var idx = 0;
           for (var r = 0; r < rows; r++) {
             var rowFade = r / rows > 0.7 ? 1 - Math.pow((r / rows - 0.7) / 0.3, 2) : 1;
+            var runLevel = -2;
+            var runStart = 0;
+            var run = '';
             for (var c = 0; c < cols; c++) {
               var wave = Math.sin(t * 0.3 + phases[idx]);
               var ci = Math.floor((wave * 0.5 + 0.5) * chars.length) % chars.length;
-              var fadeAlpha = Math.abs(wave);
-              ctx.fillStyle = 'rgba(' + color + ',' + (baseAlpha * dims[idx] * fadeAlpha * rowFade) + ')';
-              ctx.fillText(chars[ci], c * cellW, r * cellH);
+              var a = baseAlpha * dims[idx] * Math.abs(wave) * rowFade;
               idx++;
+              var level = a < ALPHA_FLOOR ? -1 : Math.min(LEVELS - 1, (a * LEVELS / baseAlpha) | 0);
+              if (level !== runLevel) {
+                if (runLevel >= 0 && run) {
+                  ctx.fillStyle = 'rgba(' + color + ',' + (((runLevel + 0.5) / LEVELS) * baseAlpha) + ')';
+                  ctx.fillText(run, runStart * cellW, r * cellH);
+                }
+                runLevel = level;
+                runStart = c;
+                run = '';
+              }
+              if (level >= 0) run += chars[ci];
+            }
+            if (runLevel >= 0 && run) {
+              ctx.fillStyle = 'rgba(' + color + ',' + (((runLevel + 0.5) / LEVELS) * baseAlpha) + ')';
+              ctx.fillText(run, runStart * cellW, r * cellH);
             }
           }
         }
 
         function loop(time) {
-          draw(time);
-          if (!reducedMotion) raf = requestAnimationFrame(loop);
+          if (!running) return;
+          if (time - lastFrame >= MIN_FRAME_MS) {
+            lastFrame = time;
+            draw(time);
+          }
+          raf = requestAnimationFrame(loop);
+        }
+
+        function start() {
+          if (running || reducedMotion) return;
+          running = true;
+          lastFrame = 0;
+          raf = requestAnimationFrame(loop);
+        }
+
+        function stop() {
+          running = false;
+          if (raf) cancelAnimationFrame(raf);
+          raf = 0;
+        }
+
+        // Never animate while the hero is offscreen or the tab is hidden.
+        function gate() {
+          var visible = !document.hidden && (!canvas.parentElement || canvas.parentElement.getBoundingClientRect().bottom > 0);
+          if (visible) start(); else stop();
         }
 
         resize();
@@ -152,7 +197,22 @@ const emailToken = btoa(email);
         if (reducedMotion) {
           draw(0);
         } else {
-          raf = requestAnimationFrame(loop);
+          function idle(fn) {
+            if (window.requestIdleCallback) window.requestIdleCallback(fn, { timeout: 500 });
+            else setTimeout(fn, 1);
+          }
+          function boot() { gate(); }
+          if (document.readyState === 'complete') idle(boot);
+          else window.addEventListener('load', function () { idle(boot); }, { once: true });
+          document.addEventListener('visibilitychange', gate);
+          window.addEventListener('scroll', gate, { passive: true });
+          window.addEventListener('resize', gate, { passive: true });
+          cleanups.push(function () {
+            stop();
+            document.removeEventListener('visibilitychange', gate);
+            window.removeEventListener('scroll', gate);
+            window.removeEventListener('resize', gate);
+          });
         }
       }
 

@@ -18,7 +18,8 @@
     "preview": "NODE_OPTIONS='--no-deprecation' astro preview",
     "check": "astro check",
     "test": "python3 scripts/check_content.py && python3 scripts/check_contrast.py && python3 scripts/check_discovery.py && python3 scripts/check_fonts.py && node scripts/check_functions.mjs",
-    "astro": "astro"
+    "astro": "astro",
+    "bench": "sh scripts/bench/run.sh"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.2.8",
