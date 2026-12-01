@@ -14,6 +14,8 @@ Usage: python3 scripts/subset_fonts.py [dist_dir]
 """
 from __future__ import annotations
 
+import hashlib
+import re
 import sys
 from pathlib import Path
 
@@ -68,6 +70,7 @@ def main() -> int:
     codepoints = used_codepoints()
 
     before = after = 0
+    renamed: dict[str, str] = {}
     for font in fonts:
         before += font.stat().st_size
         options = subset.Options()
@@ -87,12 +90,33 @@ def main() -> int:
             tt.close()
         after += font.stat().st_size
 
+        # The build rewrites these files in place, so a filename that never
+        # changes would keep the old, larger body in any immutable cache
+        # (Cloudflare caches /_astro/* for a year). Hash the new content into
+        # the name and rewrite the references below.
+        digest = hashlib.sha256(font.read_bytes()).hexdigest()[:8]
+        hashed = font.with_name(f"{font.stem}.{digest}{font.suffix}")
+        font.rename(hashed)
+        renamed[font.name] = hashed.name
+
     # The .woff twins are only fetched by browsers without woff2 support; every
     # evergreen browser takes the woff2, so the older format is dead deploy weight.
     dropped = 0
     for legacy in DIST.glob("_astro/*.woff"):
         dropped += legacy.stat().st_size
         legacy.unlink()
+
+    dead_src = re.compile(r',\s*url\([^)]*\.woff\)\s*format\(["\']woff["\']\)')
+    for target in list(DIST.rglob("*.css")) + list(DIST.rglob("*.html")):
+        text = target.read_text(encoding="utf-8")
+        updated = text
+        for old, new in renamed.items():
+            updated = updated.replace(old, new)
+        # The .woff twins are gone; drop their @font-face fallback so the sheet
+        # carries no reference to a file that no longer exists.
+        updated = dead_src.sub("", updated)
+        if updated != text:
+            target.write_text(updated, encoding="utf-8")
 
     pct = 100 * (1 - after / before) if before else 0
     print(
