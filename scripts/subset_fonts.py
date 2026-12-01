@@ -106,11 +106,20 @@ def main() -> int:
         dropped += legacy.stat().st_size
         legacy.unlink()
 
+    # Same trap for the stylesheet: this step rewrites its font URLs, so its
+    # content changes while Vite's name does not. Hash the final bytes.
+    css_renamed: dict[str, str] = {}
+    for css in sorted(DIST.glob("_astro/*.css")):
+        digest = hashlib.sha256(css.read_bytes()).hexdigest()[:8]
+        hashed = css.with_name(f"{css.stem}.{digest}{css.suffix}")
+        css.rename(hashed)
+        css_renamed[css.name] = hashed.name
+
     dead_src = re.compile(r',\s*url\([^)]*\.woff\)\s*format\(["\']woff["\']\)')
     for target in list(DIST.rglob("*.css")) + list(DIST.rglob("*.html")):
         text = target.read_text(encoding="utf-8")
         updated = text
-        for old, new in renamed.items():
+        for old, new in {**renamed, **css_renamed}.items():
             updated = updated.replace(old, new)
         # The .woff twins are gone; drop their @font-face fallback so the sheet
         # carries no reference to a file that no longer exists.
