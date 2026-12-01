@@ -89,7 +89,62 @@ const emailToken = btoa(email);
       var revealTimer = 0;
 
       var canvas = document.getElementById('hero-ascii');
-      if (canvas && canvas.getContext) {
+
+      // Preferred path: hand the canvas to a worker so the ~16k glyphs a frame
+      // never touch the main thread. Everything below this block stays as the
+      // fallback for browsers without OffscreenCanvas or with reduced motion.
+      var offscreen = null;
+      if (canvas && 'transferControlToOffscreen' in canvas &&
+          !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        try {
+          var surface = canvas.transferControlToOffscreen();
+          var rect0 = canvas.parentElement.getBoundingClientRect();
+          offscreen = new Worker('/hero-ascii.worker.js');
+          offscreen.postMessage({
+            type: 'init', canvas: surface,
+            w: rect0.width, h: rect0.height, dpr: window.devicePixelRatio || 1,
+            light: document.documentElement.classList.contains('light'), animate: true,
+          }, [surface]);
+
+          var sizeQueued = false;
+          var postSize = function () {
+            if (sizeQueued) return;
+            sizeQueued = true;
+            requestAnimationFrame(function () {
+              sizeQueued = false;
+              var r = canvas.parentElement.getBoundingClientRect();
+              offscreen.postMessage({ type: 'resize', w: r.width, h: r.height, dpr: window.devicePixelRatio || 1 });
+            });
+          };
+          window.addEventListener('resize', postSize, { passive: true });
+
+          var themeObserver = new MutationObserver(function () {
+            offscreen.postMessage({ type: 'theme', light: document.documentElement.classList.contains('light') });
+          });
+          themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+          // Stop painting while the tab is hidden or the hero is scrolled away.
+          var syncVisible = function () {
+            var onScreen = !document.hidden &&
+              (!canvas.parentElement || canvas.parentElement.getBoundingClientRect().bottom > 0);
+            offscreen.postMessage({ type: onScreen ? 'resume' : 'pause' });
+          };
+          document.addEventListener('visibilitychange', syncVisible);
+          window.addEventListener('scroll', syncVisible, { passive: true });
+
+          cleanups.push(function () {
+            window.removeEventListener('resize', postSize);
+            window.removeEventListener('scroll', syncVisible);
+            document.removeEventListener('visibilitychange', syncVisible);
+            themeObserver.disconnect();
+            offscreen.terminate();
+          });
+        } catch (err) {
+          offscreen = null;
+        }
+      }
+
+      if (!offscreen && canvas && canvas.getContext) {
         var ctx = canvas.getContext('2d');
         var dpr = window.devicePixelRatio || 1;
         var fontSize = 10;
