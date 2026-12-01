@@ -1,0 +1,26 @@
+name = "portfolio-rust"
+main = "src/worker.js"
+compatibility_date = "2025-11-01"
+
+[[containers]]
+class_name = "PortfolioSite"
+image = "registry.cloudflare.com/c1caf470929aad9f6c6f706be191847f/portfolio-rust:7c9c61b"
+max_instances = 2
+
+[[durable_objects.bindings]]
+name = "SITE"
+class_name = "PortfolioSite"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["PortfolioSite"]
+
+# Intercept the real hostnames. A route runs before the Pages origin, so the
+# existing DNS records stay as they are.
+[[routes]]
+pattern = "emiliano-go.com/*"
+zone_name = "emiliano-go.com"
+
+[[routes]]
+pattern = "www.emiliano-go.com/*"
+zone_name = "emiliano-go.com"
